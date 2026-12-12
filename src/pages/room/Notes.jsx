@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
-import { notes } from '../../data/site'
+import { notes, wip } from '../../data/site'
+import Wip from '../../components/room/Wip'
 import NotFound from './NotFound'
 
 export function NotesList() {
@@ -9,7 +10,8 @@ export function NotesList() {
     <Box title="notes" innerClass="log">
       <Crumb trail={[{ label: 'notes' }]} />
       <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
-      {notes.map((n) => (
+      {wip.notes && <Wip>my notes are still being written. check back soon (｡•̀ᴗ-)✧</Wip>}
+      {!wip.notes && notes.map((n) => (
         <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
       ))}
       <div style={{ clear: 'both', border: 0, padding: 0 }} />
@@ -20,7 +22,7 @@ export function NotesList() {
 function Note() {
   const { slug } = useParams()
   const i = notes.findIndex((n) => n.slug === slug)
-  if (i < 0) return <NotFound />
+  if (wip.notes || i < 0) return <NotFound />
   const N = notes[i]
   const older = notes[i + 1]
   const newer = notes[i - 1]

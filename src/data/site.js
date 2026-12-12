@@ -1,26 +1,30 @@
 // Everything the redesigned site shows, in one place.
 // Lines marked "(sample)" are stand-ins until Seven writes her own.
 
+// sections still being built: true shows "under construction" instead of unfinished content.
+// flip one to false once it has real things in it.
+export const wip = { food: true, notes: true, shelves: true }
+
 export const works = [
   {
     slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg',
     desc: 'The Rental Listing Anomaly Detection Research Project. Developed a full stack ML system for detecting suspicious rental listings using an ensemble of Isolation Forest, DBSCAN, and Local Outlier Factor (LOF). Features web scraping, feature engineering (price ratios, geographic clustering, text analysis), and anomaly scoring for 2,100+ Florida listings.',
     used: 'Python, Scikit-learn, FastAPI, React, Selenium, BeautifulSoup, SQLite',
-    hi: 'Ensemble ML (IF, DBSCAN, LOF), automated web scraping, feature engineering, geospatial and text analysis, full stack',
+    hi: 'I liked taking it all the way from scraping real listings to a web app that flags the sketchy ones.',
     github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
   },
   {
     slug: 'gather', name: 'Gather', what: 'waste image classifier', img: '/img/work-gather.jpg',
     desc: 'A computer vision project I built to learn ML engineering from the ground up. Classifies waste images into 12 categories using transfer learning with MobileNetV2. Started with an overly ambitious dataset, learned to scope down, and focused on understanding the fundamentals: data preprocessing, model training, and deployment. Taught me a lot about the ML pipeline.',
     used: 'TensorFlow, MobileNetV2, image classification',
-    hi: 'Computer vision, mobile optimization, environmental tech',
+    hi: 'It taught me to scope down and really learn the ML pipeline, from preparing the data to deploying the model.',
     github: 'https://github.com/svnsvnsvn/Gather', simple: 'waste image classifier', tag: 'tensorflow'
   },
   {
     slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog-wide.jpg',
     desc: 'Cog learns from decisions you felt good about and uses that history to guide your next move. One of my first design projects, made with Kenna Chhoeng and Belle Chhoeng for FigBuild 2026. You tell it a decision by text or voice, rate how you felt about the choice afterward, and it uses those satisfaction scores to suggest options that worked out well before, so everyday choices wear you out a little less.',
     used: 'Figma (interactive prototype), React',
-    hi: 'Satisfaction scoring, an analytics dashboard that shows your patterns over time, and safeguards so it never makes high stakes decisions for you',
+    hi: 'I made it in a weekend with friends for Figma\'s FigBuild designathon. It was my first designathon and so much fun, and it let me practice prototyping.',
     github: null, devpost: 'https://devpost.com/software/cog-figbuild-2026-vp16rh', deck: 'https://www.figma.com/deck/tpyO0Mni9RDAkqZn3I72AT/COG_Slides',
     simple: 'decision helper prototype, FigBuild 2026', tag: 'figma'
   },
@@ -28,28 +32,28 @@ export const works = [
     slug: 'help-me-pick', name: 'Help Me Pick!', what: 'decision picker', img: '/img/work-hmp.jpg',
     desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
     used: 'React, Framer Motion, Figma',
-    hi: 'UI/UX design, interactive animations, user feedback',
+    hi: 'I liked implementing the spinning wheel.',
     github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   },
   {
     slug: 'k4s', name: 'K4S Ment Care', what: 'mentorship tracker', img: '/img/work-k4s.jpg',
     desc: 'A web based mentorship tracking system developed for Kumpin 4 Success, supporting underserved youth through structured mentorship programs. This semester long project was completed in collaboration with two other students. The system includes role based authentication, user management, service and section management, attendance tracking, and student enrollment. Built as part of The Sunflower Network initiative.',
     used: 'ASP.NET, C#',
-    hi: 'Social impact, full stack development, community service',
+    hi: 'It was fun, and it let me practice using the stack.',
     github: 'https://github.com/svnsvnsvn/K4S-System-Enhancement-Project', simple: 'mentorship tracker', tag: 'asp.net'
   },
   {
     slug: 'ada', name: 'Ada', what: 'team doc assistant, senior capstone', img: '/img/work-ada.jpg',
     desc: 'Ada is an internal assistant for a team\'s own documents, built as my senior capstone with Brittany Lee and Eltonia Leonard. Teams upload files into shared workspaces and ask questions, and Ada answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
     used: 'React, FastAPI, PostgreSQL with pgvector, Celery and Redis, Sentence Transformers, Docker',
-    hi: '(sample) what you are proud of',
+    hi: 'It got me exposure to the whole shebang, the full build and the design pipeline.',
     github: 'https://github.com/DigitalAssistantAda/DigitalAssistant_Lee_Leonard_Ubaka', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
     slug: 'svn7svn', name: 'svn7svn', what: 'this site, designed + built by me', img: '/img/work-svn7svn.jpg',
     desc: '(sample) this site! your own words about designing, drawing and building it go here.',
     used: 'React, Vite, hand-written CSS, Spotify API, Vercel',
-    hi: '(sample) what you are proud of',
+    hi: 'I have fun making it, and it lets me look back on what I\'ve accomplished.',
     github: 'https://github.com/svnsvnsvn/annfolio', simple: 'designed, drawn and built by me', tag: 'react'
   }
 ]
@@ -100,15 +104,21 @@ export const simpleSections = [
   { title: 'WORK', rows: [
     { a: 'MITRE', b: 'TSAI engineer', when: 'up next' },
     { a: 'MITRE', b: 'AI software engineer', when: 'Jun 2026 to present' },
-    { a: 'Dun & Bradstreet', b: 'AI security intern', when: 'Aug 2025 to May 2026' }
+    { a: 'Dun & Bradstreet', b: 'AI security intern', when: 'Aug 2025 to May 2026' },
+    { a: 'Abt Global', b: 'AI Studio fellow, power outage prediction with Break Through Tech', when: 'Aug to Dec 2025' },
+    { a: 'Dun & Bradstreet', b: 'cybersecurity GRC engineering intern', when: 'Jun to Aug 2025' }
   ] },
   { title: 'EDUCATION', rows: [
     { a: 'Purdue University', b: 'MS computer science, GEM Fellow', when: 'expected May 2028' },
     { a: 'Jacksonville University', b: 'BS computer science', when: 'May 2026' }
   ] },
+  { title: 'FELLOWSHIPS + LEADERSHIP', id: 'leadership', rows: [
+    { a: 'Break Through Tech AI at Cornell Tech', b: 'AI fellow', when: 'Jan 2025 to present' },
+    { a: 'JU ACM', b: 'president', when: '2024 to 2026' }
+  ] },
   { title: 'RESEARCH', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
   { title: 'PROJECTS', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
-  { title: 'NOTES', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }
+  ...(wip.notes ? [] : [{ title: 'NOTES', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }])
 ]
 
 // the message form is paused (it got something inappropriate). set to true to turn it back on.
@@ -124,7 +134,7 @@ export const links = {
 
 // true while the newest note is fresh enough for the "new!" badge
 export function hasNewNote(today = new Date()) {
-  if (!notes.length) return false
+  if (wip.notes || !notes.length) return false
   const [y, m, d] = notes[0].d.split('.').map(Number)
   return (today - new Date(y, m - 1, d)) / 86400000 <= NEW_NOTE_DAYS
 }

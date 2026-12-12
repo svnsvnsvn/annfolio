@@ -11,7 +11,7 @@ function Research() {
         <div key={r.title}>
           <div className="sub">{r.year}: {r.title}</div>
           <p>{r.desc}</p>
-          <p className="tags">{r.award ? `${r.award}, ${r.where}` : r.where}{r.paper && <> ・ <a href={r.paper} target="_blank" rel="noreferrer">read the paper »</a></>}{r.link && <> ・ <a href={r.link} target="_blank" rel="noreferrer">see the code »</a></>}</p>
+          <p className="tags">{r.award ? `${r.award}, ${r.where}` : r.where}{r.paper && <a className="tl" href={r.paper} target="_blank" rel="noreferrer">read the paper »</a>}{r.link && <a className="tl" href={r.link} target="_blank" rel="noreferrer">see the code »</a>}</p>
         </div>
       ))}
       <div style={{ clear: 'both' }} />

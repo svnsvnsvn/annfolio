@@ -104,7 +104,7 @@ function RoomLayout({ children }) {
           </div>
 
           <div className="foot" style={{ margin: '4px 12px 0', padding: '8px 0 12px', borderTop: '1px dashed #E795AB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7A6B5B' }}>
-            <span className="muted">© 2026 svn7svn ・ drawings by me</span>
+            <span className="muted">© 2026 svn7svn, drawings by me</span>
             <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" style={{ width: 30, height: 30 }} />
           </div>
         </div>

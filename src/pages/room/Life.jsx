@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
 import { shelves, ratingScale, statusWords } from '../../data/watchlist'
+import { wip } from '../../data/site'
+import Wip from '../../components/room/Wip'
 
 const order = { now: 0, done: 1, next: 2 }
 import spotifyService from '../../services/spotifyService'
@@ -29,7 +31,8 @@ function Life() {
     <Box title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
       <div className="post-t">what i&apos;m watching, playing and listening to</div>
-      {shelves.filter((g) => g.items.length).map((g) => (
+      {wip.shelves && <><div className="sub">watching, playing and reading</div><Wip>my shelves are still being stocked (・ω・)</Wip></>}
+      {!wip.shelves && shelves.filter((g) => g.items.length).map((g) => (
         <div key={g.kind} className={`shelf-k k-${g.kind}`}>
           <div className="sub">{g.kind} <span className="kjp">{g.jp}</span></div>
           <div className="covs">
@@ -61,7 +64,6 @@ function Life() {
           </Row>
         )
       })}
-      <div className="rec">(sample titles until you add your own)</div>
     </Box>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { simpleSections, works, notes, contactOpen } from '../../data/site'
+import { simpleSections, works, notes, contactOpen, wip } from '../../data/site'
 import { ContactForm } from '../../pages/room/Contact'
 
 export function SimpleHome() {
@@ -53,7 +53,7 @@ export function SimpleWork() {
 
 export function SimpleNote() {
   const { slug } = useParams()
-  const n = notes.find((x) => x.slug === slug)
+  const n = !wip.notes && notes.find((x) => x.slug === slug)
   if (!n) return <SimpleMissing />
   return (
     <section>
