@@ -12,12 +12,13 @@ function Home() {
       </Box>
 
       <Box title="recent works" innerClass="works">
-        {works.map((w) => (
+        {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
             <img className="pic" src={w.img} alt={`${w.name} screenshot`} />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}
+        {works.length > 6 && <div style={{ gridColumn: '1 / -1', textAlign: 'right' }}><Link to="/works">see all works »</Link></div>}
       </Box>
 
       <Box title="research corner" innerClass="log">

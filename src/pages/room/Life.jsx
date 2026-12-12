@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
-import { lifeGroups } from '../../data/site'
+import { watchGroups, ratingScale } from '../../data/watchlist'
 import spotifyService from '../../services/spotifyService'
 
 function ago(iso) {
@@ -27,14 +27,19 @@ function Life() {
     <Box title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
       <div className="post-t">what i&apos;m watching, playing and listening to</div>
-      {lifeGroups.map((g) => (
+      {watchGroups.map((g) => (
         <div key={g.name}>
           <div className="sub">{g.name}</div>
           <div className="covs">
             {g.items.map((w, k) => (
               <div className="cov" key={k}>
-                <div className="poster"><span className="kind">{w.kind}</span></div>
+                <div className="poster">
+                  {w.cover && <img src={w.cover} alt={`${w.title} cover`} />}
+                  <span className="kind">{w.kind}</span>
+                </div>
                 <b>{w.title}</b><span className="sm">{w.status}</span>
+                {w.rating && ratingScale[w.rating] && <span className="rate">{ratingScale[w.rating]}</span>}
+                {w.note && <span className="sm">{w.note}</span>}
               </div>
             ))}
           </div>
@@ -54,7 +59,7 @@ function Life() {
           </Row>
         )
       })}
-      <div className="rec">(sample titles until it reads from your apps)</div>
+      <div className="rec">(sample titles until you add your own)</div>
     </Box>
   )
 }

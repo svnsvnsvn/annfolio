@@ -17,6 +17,14 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/Gather', simple: 'waste image classifier', tag: 'tensorflow'
   },
   {
+    slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog.jpg', wide: '/img/work-cog-wide.jpg',
+    desc: 'Cog learns from decisions you felt good about and uses that history to guide your next move. One of my first design projects, made with Kenna Chhoeng and Belle Chhoeng for FigBuild 2026. You tell it a decision by text or voice, rate how you felt about the choice afterward, and it uses those satisfaction scores to suggest options that worked out well before, so everyday choices wear you out a little less.',
+    used: 'Figma (interactive prototype), React',
+    hi: 'Satisfaction scoring, an analytics dashboard that shows your patterns over time, and safeguards so it never makes high stakes decisions for you',
+    github: null, devpost: 'https://devpost.com/software/cog-figbuild-2026-vp16rh', deck: 'https://www.figma.com/deck/tpyO0Mni9RDAkqZn3I72AT/COG_Slides',
+    simple: 'decision helper prototype, FigBuild 2026', tag: 'figma'
+  },
+  {
     slug: 'help-me-pick', name: 'Help Me Pick!', what: 'decision picker', img: '/img/work-hmp.jpg',
     desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
     used: 'React, Framer Motion, Figma',
@@ -73,22 +81,6 @@ export const foods = [
   { slug: '2026-12-10', t: 'dish name', d: '2026.12.10', w: 'homemade', photo: null },
   { slug: '2026-12-06', t: 'dish name', d: '2026.12.06', w: 'eating out', photo: null },
   { slug: '2026-11-29', t: 'dish name', d: '2026.11.29', w: 'a little treat', photo: null }
-]
-
-// life outside of work (sample titles until it reads from her apps)
-export const lifeGroups = [
-  { name: 'watching and playing now', items: [
-    { kind: 'game', title: 'GTA San Andreas', status: 'playing' },
-    { kind: 'anime', title: 'anime title', status: 'ep 4 of 12' }
-  ] },
-  { name: 'finished lately', items: [
-    { kind: 'show', title: 'show title', status: 'finished 2026.11' },
-    { kind: 'movie', title: 'movie title', status: 'watched 2026.11' }
-  ] },
-  { name: 'up next', items: [
-    { kind: 'anime', title: 'anime title', status: '' },
-    { kind: 'movie', title: 'movie title', status: '' }
-  ] }
 ]
 
 export const characters = [
