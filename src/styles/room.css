@@ -120,8 +120,8 @@
 .room .hdr{flex-direction:column;align-items:flex-start!important;gap:4px}
 .room .hdr>div:last-child{text-align:left!important}
 .room .logo{font-size:34px!important}
-.room .cols{flex-direction:column}
-.room .cols>div{width:auto!important}
+.room .cols{flex-direction:column;align-items:stretch!important}
+.room .cols>div{width:auto!important;min-width:0}
 .room .works{grid-template-columns:repeat(2,1fr)}
 .room .fcols{grid-template-columns:1fr}
 .room .pic.r{max-width:38%}
@@ -223,3 +223,4 @@
 .room.dark .shelf-k .poster{background:#1F2542;border-color:var(--k)}
 .room .wip{margin:4px 0 6px;padding:3px 0;text-align:center;font-family:'DotGothic16',monospace;font-size:10px;color:#4A3340;background:repeating-linear-gradient(-45deg,#F2D46B 0 8px,#FFFBF4 8px 16px);border:1px solid #D9B441;border-radius:3px;text-shadow:0 0 3px #FFFBF4,0 0 3px #FFFBF4}
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,#262D50 8px 16px);border-color:#C9A63A;color:#FFF6F8;text-shadow:0 0 3px #262D50,0 0 3px #262D50}
+.room .tags .tl{margin-left:10px}

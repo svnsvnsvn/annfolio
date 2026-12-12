@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
-import { foods } from '../../data/site'
+import { foods, wip } from '../../data/site'
+import Wip from '../../components/room/Wip'
 import NotFound from './NotFound'
 
 export function FoodPhoto({ food, big }) {
@@ -17,14 +18,15 @@ export function FoodList() {
       <Crumb trail={[{ label: 'yummy eats' }]} />
       <div className="post-t">yummy eats</div>
       <p className="sm">not every meal, just the ones worth sharing (๑ᵔ⤙ᵔ๑)</p>
-      <div className="foods" style={{ marginTop: 6 }}>
+      {wip.food && <Wip>the first yummy eats are on their way (๑ᵔ⤙ᵔ๑)</Wip>}
+      {!wip.food && <div className="foods" style={{ marginTop: 6 }}>
         {foods.map((f) => (
           <Link key={f.slug} to={`/food/${f.slug}`}>
             <FoodPhoto food={f} />
             <b>{f.t}</b><span className="sm">{f.d}, {f.w}</span>
           </Link>
         ))}
-      </div>
+      </div>}
     </Box>
   )
 }
@@ -32,7 +34,7 @@ export function FoodList() {
 function Food() {
   const { slug } = useParams()
   const i = foods.findIndex((f) => f.slug === slug)
-  if (i < 0) return <NotFound />
+  if (wip.food || i < 0) return <NotFound />
   const F = foods[i]
   const older = foods[i + 1]
   const newer = foods[i - 1]

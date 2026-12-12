@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { links } from '../../data/site'
+import { links, wip } from '../../data/site'
 import spotifyService from '../../services/spotifyService'
 
 const sparkles = [
@@ -55,14 +55,13 @@ function SimpleLayout({ children }) {
             </span>
           </div>
           <nav aria-label="Sections">
-            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link><Link to="/#notes">notes</Link><Link to="/contact">let&apos;s connect</Link>
+            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{!wip.notes && <Link to="/#notes">notes</Link>}<Link to="/contact">let&apos;s connect</Link>
           </nav>
         </header>
         {children}
         <footer>
           <a href={links.github} target="_blank" rel="noreferrer">github</a>
           <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-          <Link to="/contact">let&apos;s connect</Link>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <Listening />
             <span className="mn-sub">drawings by me</span>

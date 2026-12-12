@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Box from '../../components/room/Box'
-import { works, notes, foods } from '../../data/site'
+import { works, notes, foods, wip } from '../../data/site'
+import Wip from '../../components/room/Wip'
 import { FoodPhoto } from './Food'
 
 function Home() {
@@ -30,27 +31,28 @@ function Home() {
 
       <Box title="notes + updates" innerClass="log">
         <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
-        {notes.slice(0, 4).map((n) => (
+        {wip.notes ? <Wip>notes are coming soon!</Wip> : notes.slice(0, 4).map((n) => (
           <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
         ))}
         <div style={{ clear: 'both', border: 0, padding: 0 }} />
       </Box>
 
       <Box title="yummy eats">
-        <div className="foods">
-          {foods.slice(0, 3).map((f) => (
-            <Link key={f.slug} to={`/food/${f.slug}`}>
-              <FoodPhoto food={f} />
-              <b>{f.t}</b><span className="sm">{f.d}, {f.w}</span>
-            </Link>
-          ))}
-        </div>
-        <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">more yummy eats »</Link></div>
+        {wip.food ? <Wip>the first yummy eats are on their way!</Wip> : <>
+          <div className="foods">
+            {foods.slice(0, 3).map((f) => (
+              <Link key={f.slug} to={`/food/${f.slug}`}>
+                <FoodPhoto food={f} />
+                <b>{f.t}</b><span className="sm">{f.d}, {f.w}</span>
+              </Link>
+            ))}
+          </div>
+          <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">more yummy eats »</Link></div>
+        </>}
       </Box>
 
       <Box title="guestbook" innerClass="gb">
-        <div className="wip">⚒ under construction ⚒</div>
-        <div style={{ border: 0 }}>the guestbook is still being built. check back soon!</div>
+        <Wip>the guestbook is still being built. check back soon!</Wip>
       </Box>
     </>
   )
