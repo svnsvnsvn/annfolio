@@ -14,6 +14,12 @@ export function NotesList() {
       {!wip.notes && notes.map((n) => (
         <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
       ))}
+      {!wip.notes && (
+        <div className="rss-row">
+          {/* a plain link, not a router Link: the feed is a file, not a page of the app */}
+          <a className="rss" href="/feed.xml" title="follow my notes in a feed reader">rss</a> follow my notes in any feed reader
+        </div>
+      )}
       <div style={{ clear: 'both', border: 0, padding: 0 }} />
     </Box>
   )
