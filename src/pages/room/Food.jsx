@@ -13,9 +13,10 @@ export function FoodPhoto({ food, big }) {
 
 export function FoodList() {
   return (
-    <Box title="food diary">
-      <Crumb trail={[{ label: 'food diary' }]} />
-      <div className="post-t">every meal so far</div>
+    <Box title="yummy eats">
+      <Crumb trail={[{ label: 'yummy eats' }]} />
+      <div className="post-t">yummy eats</div>
+      <p className="sm">not every meal, just the ones worth sharing (๑ᵔ⤙ᵔ๑)</p>
       <div className="foods" style={{ marginTop: 6 }}>
         {foods.map((f) => (
           <Link key={f.slug} to={`/food/${f.slug}`}>
@@ -36,17 +37,17 @@ function Food() {
   const older = foods[i + 1]
   const newer = foods[i - 1]
   return (
-    <Box title="food diary">
-      <Crumb trail={[{ label: 'food diary', to: '/food' }, { label: F.t }]} />
+    <Box title="yummy eats">
+      <Crumb trail={[{ label: 'yummy eats', to: '/food' }, { label: F.t }]} />
       <div className="post-t">{F.t}</div>
       <div className="post-d">{F.d}, {F.w}</div>
       <FoodPhoto food={F} big />
-      <p>(sample) a few words about the meal: what it was, who made it and whether you would have it again.</p>
+      <p>(sample) a few words about it: what it was, where it was from and whether you would have it again.</p>
       <p>verdict: would eat again (๑ᵔ⤙ᵔ๑)</p>
       <div className="pager">
-        {older ? <Link to={`/food/${older.slug}`}>« older meal</Link> : <span />}
+        {older ? <Link to={`/food/${older.slug}`}>« older</Link> : <span />}
         <Link to="/">back to home</Link>
-        {newer ? <Link to={`/food/${newer.slug}`}>newer meal »</Link> : <span />}
+        {newer ? <Link to={`/food/${newer.slug}`}>newer »</Link> : <span />}
       </div>
     </Box>
   )

@@ -136,9 +136,62 @@
 .room button.lk{background:none;border:0;padding:0;font:inherit;color:#B4537A;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:#E795AB;text-underline-offset:2px}
 .room.dark button.lk{color:#F2B8C9}
 .room .song .art img{width:100%;height:100%;object-fit:cover;display:block}
-.room .np-art{width:38px;height:38px;flex:none;background:#EFE3CC;border:1px solid #CDBB9A;overflow:hidden}
-.room .np-art img{width:100%;height:100%;object-fit:cover;display:block}
-.room.dark .np-art{background:#1F2542;border-color:#4A5788}
+/* now playing: a little MD player */
+.room .np-hero{position:relative;margin-bottom:7px}
+.room .np-hero .pic{width:100%}
+.room .np-sticker{position:absolute;top:-5px;right:-4px;transform:rotate(8deg);background:#F2D46B;color:#4A3340;font-family:'DotGothic16',monospace;font-size:9px;line-height:1;padding:3px 4px;border:1px solid #fff;border-radius:3px;box-shadow:1px 1px 0 #E795AB}
+.room .np.on .np-sticker{animation:npwob 1.6s ease-in-out infinite}
+@keyframes npwob{50%{transform:rotate(-4deg) scale(1.08)}}
+.room .np-note{position:absolute;bottom:18%;font-style:normal;font-size:13px;color:#B4537A;text-shadow:1px 1px 0 #fff;opacity:0;animation:npfloat 3s ease-out infinite;pointer-events:none}
+.room .np-note.n1{left:8%}
+.room .np-note.n2{left:46%;color:#93A86A;animation-delay:1s}
+.room .np-note.n3{right:8%;color:#7FA3D1;animation-delay:2s}
+@keyframes npfloat{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) rotate(15deg)}}
+.room .np-deck{background:linear-gradient(#FFE9F0,#F7CFDC);border:1px solid #E795AB;border-radius:10px;padding:6px 6px 4px;box-shadow:inset 0 1px 0 #fff,0 2px 0 #E9B5C5}
+.room .np-top{display:flex;gap:6px;align-items:center}
+.room .np-disc{position:relative;width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;background:conic-gradient(#E0E4F2,#F7D8E4,#D8EED8,#F7F0C8,#D9E2F7,#E0E4F2);border:1px solid #CDBB9A;box-shadow:0 0 0 2px #fff}
+.room .np-disc img{width:100%;height:100%;object-fit:cover;display:block}
+.room .np-hole{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE9F0;border:2px solid rgba(255,255,255,.85);box-sizing:border-box}
+.room .np-disc{transition:transform .4s ease-out}
+.room .np-disc:hover{animation:npspin 3s linear infinite}
+.room a.np-disc{display:block;cursor:pointer}
+@keyframes npspin{to{transform:rotate(360deg)}}
+.room .np-lcd{flex:1;min-width:0;background:#C9DBA6;border:1px solid #8FA26B;border-radius:3px;box-shadow:inset 1px 1px 0 #9FB37A;padding:2px 4px;color:#2F3B22;font-family:'DotGothic16',monospace;font-size:9.5px;line-height:1.3}
+.room .np-stat{display:flex;justify-content:space-between;align-items:flex-end}
+.room .np-eq{display:inline-flex;gap:1px;align-items:flex-end;height:9px}
+.room .np-eq b{width:2px;height:2px;background:#2F3B22}
+.room .np.on .np-eq b{animation:npeq .8s ease-in-out infinite alternate}
+.room .np.on .np-eq b:nth-child(2){animation-delay:-.3s}
+.room .np.on .np-eq b:nth-child(3){animation-delay:-.6s}
+.room .np.on .np-eq b:nth-child(4){animation-delay:-.15s}
+.room .np.on .np-eq b:nth-child(5){animation-delay:-.45s}
+@keyframes npeq{from{height:2px}to{height:9px}}
+.room .np-scroll{overflow:hidden;white-space:nowrap}
+.room .np-scroll .mq{animation-duration:14s}
+.room .np:not(.on) .np-scroll .mq{animation-duration:30s}
+.room .np-keys{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.room .np-keys>*{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:15px;padding:0 3px;box-sizing:border-box;background:#FFFBF4;border:1px solid #E795AB;border-radius:8px;font-size:7.5px;letter-spacing:-1px;color:#B4537A;box-shadow:0 1px 0 #E9B5C5;text-decoration:none!important}
+.room .np-keys .np-play{background:#F2D46B;color:#4A3340;font-size:8.5px}
+.room .np-keys a:hover{transform:translateY(1px);box-shadow:none}
+.room .np-heart{color:#E46F95!important}
+.room .np.on .np-heart{animation:npbeat 1s ease-in-out infinite}
+@keyframes npbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.room .np-foot{text-align:center;font-family:'Hachi Maru Pop',cursive;font-size:9px;color:#B4537A;margin-top:3px}
+
+.room .np-deck{position:relative}
+.room.dark .np-deck{background:linear-gradient(#EDB3C6,#C98AA0 55%,#B47690);border-color:#F7C9D8;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 12px rgba(242,184,201,.35),0 2px 0 #11152B}
+.room.dark .np-deck::before{content:'';position:absolute;left:8px;right:8px;top:2px;height:10px;border-radius:8px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+.room.dark .np-deck::after{content:'✦';position:absolute;top:1px;right:5px;font-size:8px;color:#fff;text-shadow:0 0 4px #fff;animation:nptw 2.4s ease-in-out infinite}
+@keyframes nptw{50%{opacity:.25;transform:scale(.7)}}
+.room.dark .np-disc{border-color:#F7C9D8;box-shadow:0 0 0 2px #FBE3EC,0 0 8px rgba(255,255,255,.5)}
+.room.dark .np-hole{background:#D898AE}
+.room.dark .np-lcd{background:radial-gradient(ellipse at 50% 40%,#D2F4FF,#86D2EE);border-color:#2E3F6E;box-shadow:inset 0 0 4px rgba(255,255,255,.8),0 0 9px rgba(134,210,238,.85);color:#1F2542;text-shadow:none}
+.room.dark .np-eq b{background:#1F2542}
+.room.dark .np-keys>*{background:#FFF0F5;border-color:#F7C9D8;color:#B4537A;box-shadow:0 1px 0 #8E5A70}
+.room.dark .np-keys .np-play{background:#F2D46B;color:#4A3340}
+.room.dark .np-foot{color:#FFF6F8;text-shadow:0 0 4px #E46F95}
+.room.dark .np-note{text-shadow:1px 1px 0 #1F2542}
+@media (prefers-reduced-motion:reduce){.room .np *{animation:none!important}.room .np-note{display:none}}
 .room .form label{display:block;font-size:10.5px;color:#7A6B5B;margin-top:6px}
 .room .form input,.room .form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:11.5px;color:#4A3340;background:#fff;border:1px solid #CDBB9A;border-radius:4px;padding:4px 6px}
 .room .form textarea{min-height:110px;resize:vertical}
@@ -155,3 +208,18 @@
 .room.dark .cov .poster .kind{background:#262D50}
 .room .cov .rate{font-size:10px;color:#B4537A}
 .room.dark .cov .rate{color:#F2B8C9}
+.room .kjp{font-family:'DotGothic16',monospace;font-size:9.5px;color:#7A6B5B;margin-left:3px}
+.room.dark .kjp{color:#B9C3DE}
+/* every shelf gets its own colour, so they read as separate shelves */
+.room .shelf-k{--k:#E795AB;--kb:#FFF0F5}
+.room .k-shows{--k:#7FA3D1;--kb:#EEF4FB}
+.room .k-movies{--k:#D9B441;--kb:#FBF5DD}
+.room .k-games{--k:#93A86A;--kb:#F1F5E8}
+.room .k-books{--k:#A58AC9;--kb:#F4EFFA}
+.room .shelf-k .sub{border-bottom:2px dotted var(--k)}
+.room .shelf-k .poster{background:var(--kb);border-color:var(--k)}
+.room .shelf-k .poster .kind{color:var(--k);border:1px solid var(--k);font-family:'DotGothic16',monospace;font-size:9px}
+.room .shelf-k .poster .kind.st-now::before{content:'● ';font-size:7px}
+.room.dark .shelf-k .poster{background:#1F2542;border-color:var(--k)}
+.room .wip{margin:4px 0 6px;padding:3px 0;text-align:center;font-family:'DotGothic16',monospace;font-size:10px;color:#4A3340;background:repeating-linear-gradient(-45deg,#F2D46B 0 8px,#FFFBF4 8px 16px);border:1px solid #D9B441;border-radius:3px;text-shadow:0 0 3px #FFFBF4,0 0 3px #FFFBF4}
+.room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,#262D50 8px 16px);border-color:#C9A63A;color:#FFF6F8;text-shadow:0 0 3px #262D50,0 0 3px #262D50}

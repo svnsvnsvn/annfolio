@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
-import { watchGroups, ratingScale } from '../../data/watchlist'
+import { shelves, ratingScale, statusWords } from '../../data/watchlist'
+
+const order = { now: 0, done: 1, next: 2 }
 import spotifyService from '../../services/spotifyService'
 
 function ago(iso) {
@@ -27,17 +29,17 @@ function Life() {
     <Box title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
       <div className="post-t">what i&apos;m watching, playing and listening to</div>
-      {watchGroups.map((g) => (
-        <div key={g.name}>
-          <div className="sub">{g.name}</div>
+      {shelves.filter((g) => g.items.length).map((g) => (
+        <div key={g.kind} className={`shelf-k k-${g.kind}`}>
+          <div className="sub">{g.kind} <span className="kjp">{g.jp}</span></div>
           <div className="covs">
-            {g.items.map((w, k) => (
+            {[...g.items].sort((a, b) => order[a.status] - order[b.status]).map((w, k) => (
               <div className="cov" key={k}>
                 <div className="poster">
                   {w.cover && <img src={w.cover} alt={`${w.title} cover`} />}
-                  <span className="kind">{w.kind}</span>
+                  <span className={`kind st-${w.status}`}>{(statusWords[g.kind] || {})[w.status] || w.status}</span>
                 </div>
-                <b>{w.title}</b><span className="sm">{w.status}</span>
+                <b>{w.title}</b>{w.when && <span className="sm">{w.when}</span>}
                 {w.rating && ratingScale[w.rating] && <span className="rate">{ratingScale[w.rating]}</span>}
                 {w.note && <span className="sm">{w.note}</span>}
               </div>

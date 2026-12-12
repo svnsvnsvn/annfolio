@@ -17,7 +17,7 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/Gather', simple: 'waste image classifier', tag: 'tensorflow'
   },
   {
-    slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog.jpg', wide: '/img/work-cog-wide.jpg',
+    slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog-wide.jpg',
     desc: 'Cog learns from decisions you felt good about and uses that history to guide your next move. One of my first design projects, made with Kenna Chhoeng and Belle Chhoeng for FigBuild 2026. You tell it a decision by text or voice, rate how you felt about the choice afterward, and it uses those satisfaction scores to suggest options that worked out well before, so everyday choices wear you out a little less.',
     used: 'Figma (interactive prototype), React',
     hi: 'Satisfaction scoring, an analytics dashboard that shows your patterns over time, and safeguards so it never makes high stakes decisions for you',
@@ -40,19 +40,23 @@ export const works = [
   },
   {
     slug: 'ada', name: 'Ada', what: 'team doc assistant, senior capstone', img: '/img/work-ada.jpg',
-    desc: '(sample) an assistant that answers questions from a team\'s own documents, built as my senior capstone. your own words go here.',
-    used: '(sample) FastAPI and what else you used',
+    desc: 'Ada is an internal assistant for a team\'s own documents, built as my senior capstone with Brittany Lee and Eltonia Leonard. Teams upload files into shared workspaces and ask questions, and Ada answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
+    used: 'React, FastAPI, PostgreSQL with pgvector, Celery and Redis, Sentence Transformers, Docker',
     hi: '(sample) what you are proud of',
-    github: null, simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
+    github: 'https://github.com/DigitalAssistantAda/DigitalAssistant_Lee_Leonard_Ubaka', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
     slug: 'svn7svn', name: 'svn7svn', what: 'this site, designed + built by me', img: '/img/work-svn7svn.jpg',
     desc: '(sample) this site! your own words about designing, drawing and building it go here.',
-    used: 'React, Vite, Tailwind, Spotify API, Vercel',
+    used: 'React, Vite, hand-written CSS, Spotify API, Vercel',
     hi: '(sample) what you are proud of',
     github: 'https://github.com/svnsvnsvn/annfolio', simple: 'designed, drawn and built by me', tag: 'react'
   }
 ]
+
+// the "new!" badge on notes shows only while the newest note is this many days old
+export const NEW_NOTE_DAYS = 14
+// a note can have its own picture: pic: { src: '/img/....jpg', alt: 'what it shows' }. no pic, no picture.
 
 // newest first
 export const notes = [
@@ -68,15 +72,15 @@ export const notes = [
 ]
 
 export const research = [
-  { year: '2025', title: 'Florida work zone crash analysis', award: '1st place poster', where: 'JU Research Symposium',
-    desc: 'Analyzed 7+ years of FDOT crash data to uncover temporal and spatial patterns in work zone safety across Florida. Applied machine learning clustering techniques to identify high-risk zones and developed predictive models for crash severity. Research findings submitted for peer review at CRC conference. Awarded 1st Place Poster at the 2025 JU Research Symposium.',
-    link: null },
-  { year: '2024', title: 'Adversarial evaluation of YOLO-P for self-driving', where: 'Mid-SURE',
+  { year: '2026', when: 'Jan 2025 to May 2026', title: 'Florida work zone crash analysis', award: 'published at CRC 2026', where: '1st place poster at the JU Research Symposium',
+    desc: 'Analyzed 7+ years of FDOT crash data to uncover temporal and spatial patterns in work zone safety across Florida. Applied machine learning clustering techniques to identify high-risk zones and developed predictive models for crash severity. Published as first author in the Construction Research Congress 2026 proceedings (ASCE) as "Construction Work Zone Safety: Identifying Critical Crash Factors and Patterns in Florida", with Abdallah Alsammani, Mohamed Khalafalla and Doreen Kobelo Regalado. Awarded 1st Place Poster at the 2025 JU Research Symposium.',
+    link: null, paper: 'https://doi.org/10.1061/9780784486993.087' },
+  { year: '2024', when: 'May to Jul 2024', title: 'Adversarial evaluation of YOLO-P for self-driving', where: 'Mid-SURE',
     desc: 'Designed adversarial pipelines using NVIDIA Pix2Pix to evaluate the robustness of YOLO-P in autonomous driving scenarios. Presented findings at the Mid-SURE 2024 research symposium.',
     link: 'https://github.com/svnsvnsvn/REU-2024-YOLOP' }
 ]
 
-// food diary, newest first (sample until real photos arrive)
+// yummy eats: not every meal, just the good ones. newest first (sample until real photos arrive)
 export const foods = [
   { slug: '2026-12-10', t: 'dish name', d: '2026.12.10', w: 'homemade', photo: null },
   { slug: '2026-12-06', t: 'dish name', d: '2026.12.06', w: 'eating out', photo: null },
@@ -95,19 +99,32 @@ export const characters = [
 export const simpleSections = [
   { title: 'WORK', rows: [
     { a: 'MITRE', b: 'TSAI engineer', when: 'up next' },
-    { a: 'MITRE', b: 'AI software engineer', when: 'May 2026 to present' },
-    { a: 'Dun & Bradstreet', b: 'AI security intern', when: '2025 to 2026' }
+    { a: 'MITRE', b: 'AI software engineer', when: 'Jun 2026 to present' },
+    { a: 'Dun & Bradstreet', b: 'AI security intern', when: 'Aug 2025 to May 2026' }
   ] },
   { title: 'EDUCATION', rows: [
-    { a: 'Purdue University', b: 'MS computer science, GEM Fellow', when: '2026 to now' },
-    { a: 'Jacksonville University', b: 'BS computer science', when: '2026' }
+    { a: 'Purdue University', b: 'MS computer science, GEM Fellow', when: 'expected May 2028' },
+    { a: 'Jacksonville University', b: 'BS computer science', when: 'May 2026' }
   ] },
-  { title: 'RESEARCH', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.year, href: r.link })) },
+  { title: 'RESEARCH', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
   { title: 'PROJECTS', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
   { title: 'NOTES', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }
 ]
 
+// the message form is paused (it got something inappropriate). set to true to turn it back on.
+export const contactOpen = false
+
+// seven is feeling... change these whenever your mood does; 'since' shows when you last changed it
+export const feeling = { mood: 'cozy', face: '(っ˘ω˘ς )', since: '12.12' }
+
 export const links = {
   github: 'https://github.com/svnsvnsvn',
   linkedin: 'https://www.linkedin.com/in/helloworld7/'
+}
+
+// true while the newest note is fresh enough for the "new!" badge
+export function hasNewNote(today = new Date()) {
+  if (!notes.length) return false
+  const [y, m, d] = notes[0].d.split('.').map(Number)
+  return (today - new Date(y, m - 1, d)) / 86400000 <= NEW_NOTE_DAYS
 }

@@ -1,6 +1,6 @@
 import { NavLink, Link } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { characters, links } from '../../data/site'
+import { characters, links, feeling, hasNewNote } from '../../data/site'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
@@ -51,15 +51,14 @@ function RoomLayout({ children }) {
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
               <Box title="personal" innerClass="nav">
-                {nav('/notes', 'notes', <span className="new blink">new!</span>)}
+                {nav('/notes', 'notes', hasNewNote() && <span className="new blink">new!</span>)}
                 {nav('/life', 'life outside of work')}
-                {nav('/food', 'food diary')}
+                {nav('/food', 'yummy eats')}
                 {nav('/guestbook', 'guestbook')}
               </Box>
               <Box title="offsite" innerClass="nav">
                 <a href={links.github} target="_blank" rel="noreferrer">github</a>
                 <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-                <Link to="/contact">email me</Link>
               </Box>
               <Box title="now playing"><NowPlaying /></Box>
               <div className="sprites">
@@ -81,7 +80,7 @@ function RoomLayout({ children }) {
                   <b>into</b>ml security, mlops, security, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
                 </div>
                 <div className="feel" style={{ marginTop: 6, border: '1px dashed #E795AB', background: '#FFF6F8', padding: '3px 5px', textAlign: 'left', fontSize: 10 }}>
-                  <b className="jp" style={{ fontWeight: 400, color: '#B4537A' }}>seven is feeling...</b><br />cozy (っ˘ω˘ς )
+                  <b className="jp" style={{ fontWeight: 400, color: '#B4537A' }}>seven is feeling...</b><br />{feeling.mood} {feeling.face}{feeling.since && <span className="sm" style={{ float: 'right' }}>as of {feeling.since}</span>}
                 </div>
               </Box>
               <Box title="visitors" innerStyle={{ textAlign: 'center' }}>

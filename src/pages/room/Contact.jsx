@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import { contactOpen, links } from '../../data/site'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xanozzro'
 
@@ -27,6 +28,14 @@ export function ContactForm() {
     }
   }
 
+  if (!contactOpen) {
+    return (
+      <p style={{ marginTop: 6 }}>
+        my message box is taking a little break (˘･_･˘) for now you can find me on{' '}
+        <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>.
+      </p>
+    )
+  }
   if (state === 'sent') {
     return (
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }}>
@@ -53,7 +62,7 @@ function Contact() {
   return (
     <Box title="say hi">
       <Crumb trail={[{ label: 'say hi' }]} />
-      <div className="post-t">leave me a message</div>
+      <div className="post-t">{contactOpen ? 'leave me a message' : 'say hi'}</div>
       <ContactForm />
     </Box>
   )
