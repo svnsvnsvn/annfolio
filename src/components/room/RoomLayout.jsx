@@ -4,6 +4,7 @@ import { characters, links, feeling, hasNewNote } from '../../data/site'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
+import Visitors from './Visitors'
 
 const marquee = "welcome ♡ ようこそ！ ♡ nnọọ ♡ willkommen ♡ this is seven's little corner of the web ♡ please make yourself at home (*´▽`*) ♡ "
 
@@ -83,11 +84,7 @@ function RoomLayout({ children }) {
                   <b className="jp" style={{ fontWeight: 400, color: '#B4537A' }}>seven is feeling...</b><br />{feeling.mood} {feeling.face}{feeling.since && <span className="sm" style={{ float: 'right' }}>as of {feeling.since}</span>}
                 </div>
               </Box>
-              <Box title="visitors" innerStyle={{ textAlign: 'center' }}>
-                <div className="today" style={{ marginBottom: 4 }}><span>TODAY <b>12</b></span><span>TOTAL <b>7777</b></span></div>
-                {'007777'.split('').map((d, i) => <span key={i} className="dig">{d}</span>)}
-                <div className="muted" style={{ fontSize: 10, color: '#7A6B5B', marginTop: 3 }}>thank you for visiting</div>
-              </Box>
+              <Visitors />
               <Calendar />
               <Box title="favorite characters">
                 <div className="chars">

@@ -34,28 +34,6 @@ class SpotifyService {
       return [];
     }
   }
-
-  // Admin function: Generate auth URL for you to authenticate (one-time setup)
-  getAuthUrl() {
-    const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
-    const ADMIN_KEY = import.meta.env.VITE_ADMIN_SECRET_KEY;
-    
-    const scopes = [
-      'user-read-currently-playing',
-      'user-read-recently-played',
-      'user-read-playback-state'
-    ].join(' ');
-
-    const params = new URLSearchParams({
-      client_id: CLIENT_ID,
-      response_type: 'code',
-      redirect_uri: `https://svn7svn.com/api/spotify-auth?key=${ADMIN_KEY}`,
-      scope: scopes,
-      show_dialog: 'true'
-    });
-
-    return `https://accounts.spotify.com/authorize?${params}`;
-  }
 }
 
 export default new SpotifyService()

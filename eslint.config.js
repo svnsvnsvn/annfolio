@@ -47,4 +47,11 @@ export default [
       ],
     },
   },
+  {
+    // Vercel server functions and build config run in Node, not the browser
+    files: ["api/**/*.js", "*.config.js"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.builtin },
+    },
+  },
 ];

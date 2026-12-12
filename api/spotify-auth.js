@@ -1,5 +1,11 @@
 // Vercel serverless function for Spotify authentication
 // This handles the OAuth callback and stores your refresh token
+//
+// To reconnect Spotify (one-time setup), open this link yourself. Never put the admin key in
+// front-end code: anything starting with VITE_ gets copied into the public JavaScript.
+//   https://accounts.spotify.com/authorize?client_id=<SPOTIFY_CLIENT_ID>&response_type=code
+//     &scope=user-read-currently-playing%20user-read-recently-played%20user-read-playback-state
+//     &show_dialog=true&redirect_uri=<url-encoded https://svn7svn.com/api/spotify-auth?key=<ADMIN_SECRET_KEY>>
 
 export default async function handler(req, res) {
   // Enable CORS

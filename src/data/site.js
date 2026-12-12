@@ -51,7 +51,7 @@ export const works = [
   },
   {
     slug: 'svn7svn', name: 'svn7svn', what: 'this site, designed + built by me', img: '/img/work-svn7svn.jpg',
-    desc: '(sample) this site! your own words about designing, drawing and building it go here.',
+    desc: 'my little corner of the web, designed, drawn and built by me.',
     used: 'React, Vite, hand-written CSS, Spotify API, Vercel',
     hi: 'I have fun making it, and it lets me look back on what I\'ve accomplished.',
     github: 'https://github.com/svnsvnsvn/annfolio', simple: 'designed, drawn and built by me', tag: 'react'
