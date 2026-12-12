@@ -62,7 +62,7 @@ function SimpleLayout({ children }) {
         <footer>
           <a href={links.github} target="_blank" rel="noreferrer">github</a>
           <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-          <Link to="/contact">email me</Link>
+          <Link to="/contact">let&apos;s connect</Link>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <Listening />
             <span className="mn-sub">drawings by me</span>

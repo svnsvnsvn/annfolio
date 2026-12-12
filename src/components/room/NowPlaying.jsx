@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import spotifyService from '../../services/spotifyService'
 
-// The "now playing" box in the left column, live from Spotify
+// The "now playing" box in the left column, live from Spotify.
+// Dressed up as a little 2000s MD player: spinning disc, LCD with a
+// scrolling title, bouncing EQ bars and a row of (mostly) pretend buttons.
 function NowPlaying() {
   const [track, setTrack] = useState(null)
   const [loaded, setLoaded] = useState(false)
@@ -17,22 +19,53 @@ function NowPlaying() {
     return () => { alive = false; clearInterval(id) }
   }, [])
 
-  const playable = track && track.spotifyUrl
-  const Wrap = playable ? 'a' : 'div'
-  const wrapProps = playable ? { href: track.spotifyUrl, target: '_blank', rel: 'noreferrer' } : {}
+  const playing = !!(track && track.isPlaying)
+  const url = track && track.spotifyUrl
+  const lcdText = track
+    ? `♪ ${track.name} ／ ${track.artist} ☆ ${track.album || ''} ♪`
+    : loaded ? '♪ nothing on right now ( ˘ω˘ ) zzz ♪' : '♪ loading… ♪'
 
   return (
-    <>
-      <img className="pic" src="/img/chiikawa-music.jpg" alt="Chiikawa: this is true music" style={{ width: '100%', marginBottom: 6 }} />
-      <Wrap {...wrapProps} style={{ display: 'flex', gap: 6, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
-        <div className="np-art">{track && track.albumArt && <img src={track.albumArt} alt={`${track.album} cover`} />}</div>
-        <div style={{ fontSize: 10, lineHeight: 1.35, minWidth: 0 }}>
-          <b style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{track ? track.name : loaded ? 'nothing on right now' : 'loading…'}</b>
-          <span className="muted" style={{ color: '#7A6B5B' }}>{track ? track.artist : loaded ? '( ˘ω˘ ) zzz' : ''}</span>
-          {track && <><br /><span style={{ color: '#93A86A' }}>{track.isPlaying ? 'playing now on spotify' : 'last played on spotify'}</span></>}
+    <div className={`np ${playing ? 'on' : ''}`}>
+      <div className="np-hero">
+        <img className="pic" src="/img/chiikawa-music.jpg" alt="Chiikawa: this is true music" />
+        <span className="np-sticker">{playing ? '再生中' : '休憩中'}</span>
+        {playing && <>
+          <i className="np-note n1">♪</i><i className="np-note n2">♫</i><i className="np-note n3">♪</i>
+        </>}
+      </div>
+
+      <div className="np-deck">
+        <div className="np-top">
+          {(() => {
+            const disc = <>{track && track.albumArt && <img src={track.albumArt} alt="" />}<span className="np-hole" /></>
+            return url
+              ? <a className="np-disc" href={url} target="_blank" rel="noreferrer" title="open this song on spotify" aria-label="open this song on spotify">{disc}</a>
+              : <div className="np-disc" aria-hidden="true">{disc}</div>
+          })()}
+          <div className="np-lcd">
+            <div className="np-stat">
+              <span>{playing ? '▶ PLAY' : track ? '■ STOP' : '-- ---'}</span>
+              <span className="np-eq" aria-hidden="true"><b /><b /><b /><b /><b /></span>
+            </div>
+            <div className="np-scroll" title={track ? `${track.name} by ${track.artist}` : undefined}>
+              {/* doubled so the marquee loops without a gap */}
+              <span className="mq">{lcdText}&nbsp;&nbsp;&nbsp;{lcdText}&nbsp;&nbsp;&nbsp;</span>
+            </div>
+          </div>
         </div>
-      </Wrap>
-    </>
+
+        <div className="np-keys">
+          <span>◀◀</span>
+          <span className="np-play">▶</span>
+          <span>▶▶</span>
+          {url
+            ? <a className="np-heart" href={url} target="_blank" rel="noreferrer" title="love it? find it on spotify" aria-label="find this song on spotify">♥</a>
+            : <span className="np-heart">♥</span>}
+        </div>
+        <div className="np-foot">{track ? (playing ? 'きいてる ♪ on spotify' : 'last played on spotify') : '♪ ♪ ♪'}</div>
+      </div>
+    </div>
   )
 }
 

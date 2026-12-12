@@ -8,7 +8,7 @@ function Home() {
     <>
       <Box title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue cheering" style={{ width: 96, flex: 'none' }} />
-        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around, sign the guestbook and stay a while (๑˃ᴗ˂)ﻭ</div>
+        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while (๑˃ᴗ˂)ﻭ</div>
       </Box>
 
       <Box title="recent works" innerClass="works">
@@ -23,7 +23,7 @@ function Home() {
 
       <Box title="research corner" innerClass="log">
         <img className="pic r" src="/img/spongebob-wave.gif" alt="SpongeBob waving" style={{ width: 110 }} />
-        <div><b>2025</b>Florida work zone crash analysis: <span style={{ color: '#B4537A' }}>1st place poster</span>, JU Research Symposium</div>
+        <div><b>2026</b>Florida work zone crash analysis: <a href="https://doi.org/10.1061/9780784486993.087" target="_blank" rel="noreferrer">published at CRC 2026</a>, plus a 1st place poster at the JU Research Symposium</div>
         <div style={{ border: 0 }}><b>2024</b>Adversarial evaluation of YOLO-P for self-driving (Mid-SURE)</div>
         <div style={{ clear: 'both', border: 0, padding: 0 }} />
       </Box>
@@ -36,7 +36,7 @@ function Home() {
         <div style={{ clear: 'both', border: 0, padding: 0 }} />
       </Box>
 
-      <Box title="food diary">
+      <Box title="yummy eats">
         <div className="foods">
           {foods.slice(0, 3).map((f) => (
             <Link key={f.slug} to={`/food/${f.slug}`}>
@@ -45,13 +45,12 @@ function Home() {
             </Link>
           ))}
         </div>
-        <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">see every meal »</Link></div>
+        <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">more yummy eats »</Link></div>
       </Box>
 
       <Box title="guestbook" innerClass="gb">
-        <div><b>visitor</b> sample note: your site is so cute!</div>
-        <div><b>visitor</b> sample note: found you from your github</div>
-        <div style={{ border: 0, textAlign: 'right', paddingTop: 4 }}><Link to="/guestbook">sign the guestbook »</Link></div>
+        <div className="wip">⚒ under construction ⚒</div>
+        <div style={{ border: 0 }}>the guestbook is still being built. check back soon!</div>
       </Box>
     </>
   )

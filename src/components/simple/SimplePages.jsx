@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { simpleSections, works, notes } from '../../data/site'
+import { simpleSections, works, notes, contactOpen } from '../../data/site'
 import { ContactForm } from '../../pages/room/Contact'
 
 export function SimpleHome() {
@@ -78,7 +78,7 @@ export function SimpleContact() {
   return (
     <section>
       <h2>LET&apos;S CONNECT</h2>
-      <p className="mn-sub">leave me a message and i&apos;ll write back.</p>
+      {contactOpen && <p className="mn-sub">leave me a message and i&apos;ll write back.</p>}
       <ContactForm />
     </section>
   )

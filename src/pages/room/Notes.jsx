@@ -29,7 +29,7 @@ function Note() {
       <Crumb trail={[{ label: 'notes', to: '/notes' }, { label: N.d }]} />
       <div className="post-t">{N.t}</div>
       <div className="post-d">{N.d}</div>
-      <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 120 }} />
+      {N.pic && <img className="pic r" src={N.pic.src} alt={N.pic.alt} style={{ width: 120 }} />}
       {N.body.map((p, k) => <p key={k}>{p}</p>)}
       <div style={{ clear: 'both' }} />
       <div className="pager">
