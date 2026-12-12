@@ -94,8 +94,8 @@
 .room.dark .bg{background-color:#3A4570!important;background-blend-mode:multiply}
 .room.dark .page{background:#1F2542;border-color:#7F8FC2}
 .room.dark .box{background:#262D50;border-color:#4A5788}
-.room.dark .bar,.room.dark .pill{background-image:url(/img/gingham-blue.png);background-color:#4E5E94;background-blend-mode:multiply;border-color:#7F8FC2;color:#EEF1FA}
-.room.dark .bar span,.room.dark .pill span{background:#262D50}
+.room.dark .bar,.room.dark .pill{background-image:url(/img/gingham-pink.png);background-color:#C98AA0;background-blend-mode:multiply;border-color:#E795AB;color:#FBE3EC}
+.room.dark .bar span,.room.dark .pill span{background:#262D50;color:#F7C9D8}
 .room.dark a{color:#F2B8C9}
 .room.dark .strip{background:#262D50;border-color:#7F8FC2}
 .room.dark .modes{color:#B9C3DE}
