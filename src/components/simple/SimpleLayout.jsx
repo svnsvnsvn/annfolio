@@ -1,11 +1,37 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links } from '../../data/site'
+import spotifyService from '../../services/spotifyService'
 
 const sparkles = [
   ['p', '7%', '9%', '0s'], ['y s', '18%', '34%', '-2s'], ['b', '9%', '68%', '-4s'], ['p s', '24%', '88%', '-1s'],
   ['b s', '84%', '12%', '-3s'], ['p', '91%', '41%', '-5s'], ['y', '79%', '63%', '-1.5s'], ['b s', '93%', '86%', '-3.5s']
 ]
+
+// A one-line "listening to" note for the footer; hidden when nothing comes back
+function Listening() {
+  const [track, setTrack] = useState(null)
+
+  useEffect(() => {
+    let alive = true
+    const load = async () => {
+      const t = await spotifyService.getCurrentTrack()
+      if (alive) setTrack(t)
+    }
+    load()
+    const id = setInterval(load, 30000)
+    return () => { alive = false; clearInterval(id) }
+  }, [])
+
+  if (!track) return null
+  const text = `♪ ${track.isPlaying ? 'listening to' : 'last played'} ${track.name} by ${track.artist}`
+  return (
+    <span className="mn-sub">
+      {track.spotifyUrl ? <a href={track.spotifyUrl} target="_blank" rel="noreferrer">{text}</a> : text}
+    </span>
+  )
+}
 
 // Simple mode: the plain one-pager look
 function SimpleLayout({ children }) {
@@ -37,7 +63,10 @@ function SimpleLayout({ children }) {
           <a href={links.github} target="_blank" rel="noreferrer">github</a>
           <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
           <Link to="/contact">email me</Link>
-          <span className="mn-sub" style={{ marginLeft: 'auto' }}>drawings by me</span>
+          <span style={{ marginLeft: 'auto', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+            <Listening />
+            <span className="mn-sub">drawings by me</span>
+          </span>
         </footer>
       </div>
     </div>

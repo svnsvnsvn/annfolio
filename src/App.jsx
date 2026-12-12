@@ -1,9 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTheme } from './context/hooks'
-import CommandPalette from './components/CommandPalette'
-import SpotifyWidget from './components/SpotifyWidget'
-import ToroLoader from './components/ToroLoader'
 import RoomLayout from './components/room/RoomLayout'
 import SimpleLayout from './components/simple/SimpleLayout'
 import { SimpleHome, SimpleWork, SimpleNote, SimpleContact } from './components/simple/SimplePages'
@@ -57,26 +54,13 @@ function SimpleSite() {
 
 function Site() {
   const { mode } = useTheme()
-  const [isLoading, setIsLoading] = useState(false)
   const location = useLocation()
 
-  // Toro shows up briefly when moving between pages
   useEffect(() => {
-    setIsLoading(true)
-    const timer = setTimeout(() => setIsLoading(false), 800)
     window.scrollTo(0, 0)
-    return () => clearTimeout(timer)
   }, [location.pathname])
 
-  return (
-    <>
-      <ToroLoader isLoading={isLoading} />
-      {mode === 'simple' ? <SimpleSite /> : <CuteSite />}
-      <CommandPalette />
-      {/* the cute view has its own now playing box, so the floating one is for simple mode */}
-      {mode === 'simple' && <SpotifyWidget />}
-    </>
-  )
+  return mode === 'simple' ? <SimpleSite /> : <CuteSite />
 }
 
 export default Site

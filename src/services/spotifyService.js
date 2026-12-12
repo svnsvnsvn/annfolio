@@ -1,33 +1,13 @@
-// Simplified Spotify service - now calls your backend instead of Spotify directly
-
-// For local development, you can either:
-// 1. Use vercel dev (requires login)
-// 2. Deploy to production and test there
-// 3. Return mock data for local testing
+// Simplified Spotify service - calls the backend instead of Spotify directly.
+// In local dev, vite proxies /api to the live site.
 
 // Same-origin API, so it works on svn7svn.com and on Vercel preview links
 const API_BASE = '/api';
-
-const isLocal = () =>
-  typeof window !== 'undefined' &&
-  ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 class SpotifyService {
   // Get your current track from your backend (no auth needed for visitors)
   async getCurrentTrack() {
     try {
-      // For local development without backend, return mock data
-      if (isLocal()) {
-        return {
-          name: "Mock Song",
-          artist: "Test Artist", 
-          album: "Development Album",
-          albumArt: null,
-          isPlaying: true,
-          spotifyUrl: null
-        };
-      }
-
       const response = await fetch(`${API_BASE}/spotify-current`);
       
       if (!response.ok) {
@@ -38,26 +18,12 @@ class SpotifyService {
       return data.track;
     } catch (error) {
       console.error('Error fetching current track:', error);
-      // Return mock data as fallback
-      return {
-        name: "Unable to load",
-        artist: "Spotify connection needed", 
-        album: "Check backend setup",
-        albumArt: null,
-        isPlaying: false,
-        spotifyUrl: null
-      };
+      return null;
     }
   }
 
   // The last few songs, newest first (for "life outside of work")
   async getRecentTracks(count = 5) {
-    if (isLocal()) {
-      return [
-        { name: 'Mock Song', artist: 'Test Artist', albumArt: null, spotifyUrl: null, playedAt: new Date(Date.now() - 20 * 60000).toISOString() },
-        { name: 'Another Mock', artist: 'Test Artist', albumArt: null, spotifyUrl: null, playedAt: new Date(Date.now() - 26 * 3600000).toISOString() }
-      ];
-    }
     try {
       const response = await fetch(`${API_BASE}/spotify-current?recent=${count}`);
       if (!response.ok) throw new Error('Failed to fetch recent tracks');

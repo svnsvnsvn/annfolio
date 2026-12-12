@@ -94,8 +94,8 @@ export const characters = [
 
 export const simpleSections = [
   { title: 'WORK', rows: [
-    { a: 'MITRE', b: 'TSAI engineer', when: 'starting 2027' },
-    { a: 'MITRE', b: 'AI software engineer', when: 'summer 2026 to now' },
+    { a: 'MITRE', b: 'TSAI engineer', when: 'up next' },
+    { a: 'MITRE', b: 'AI software engineer', when: 'May 2026 to present' },
     { a: 'Dun & Bradstreet', b: 'AI security intern', when: '2025 to 2026' }
   ] },
   { title: 'EDUCATION', rows: [
