@@ -1,0 +1,121 @@
+// Everything the redesigned site shows, in one place.
+// Lines marked "(sample)" are stand-ins until Seven writes her own.
+
+export const works = [
+  {
+    slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg',
+    desc: 'The Rental Listing Anomaly Detection Research Project. Developed a full stack ML system for detecting suspicious rental listings using an ensemble of Isolation Forest, DBSCAN, and Local Outlier Factor (LOF). Features web scraping, feature engineering (price ratios, geographic clustering, text analysis), and anomaly scoring for 2,100+ Florida listings.',
+    used: 'Python, Scikit-learn, FastAPI, React, Selenium, BeautifulSoup, SQLite',
+    hi: 'Ensemble ML (IF, DBSCAN, LOF), automated web scraping, feature engineering, geospatial and text analysis, full stack',
+    github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
+  },
+  {
+    slug: 'gather', name: 'Gather', what: 'waste image classifier', img: '/img/work-gather.jpg',
+    desc: 'A computer vision project I built to learn ML engineering from the ground up. Classifies waste images into 12 categories using transfer learning with MobileNetV2. Started with an overly ambitious dataset, learned to scope down, and focused on understanding the fundamentals: data preprocessing, model training, and deployment. Taught me a lot about the ML pipeline.',
+    used: 'TensorFlow, MobileNetV2, image classification',
+    hi: 'Computer vision, mobile optimization, environmental tech',
+    github: 'https://github.com/svnsvnsvn/Gather', simple: 'waste image classifier', tag: 'tensorflow'
+  },
+  {
+    slug: 'help-me-pick', name: 'Help Me Pick!', what: 'decision picker', img: '/img/work-hmp.jpg',
+    desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
+    used: 'React, Framer Motion, Figma',
+    hi: 'UI/UX design, interactive animations, user feedback',
+    github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
+  },
+  {
+    slug: 'k4s', name: 'K4S Ment Care', what: 'mentorship tracker', img: '/img/work-k4s.jpg',
+    desc: 'A web based mentorship tracking system developed for Kumpin 4 Success, supporting underserved youth through structured mentorship programs. This semester long project was completed in collaboration with two other students. The system includes role based authentication, user management, service and section management, attendance tracking, and student enrollment. Built as part of The Sunflower Network initiative.',
+    used: 'ASP.NET, C#',
+    hi: 'Social impact, full stack development, community service',
+    github: 'https://github.com/svnsvnsvn/K4S-System-Enhancement-Project', simple: 'mentorship tracker', tag: 'asp.net'
+  },
+  {
+    slug: 'ada', name: 'Ada', what: 'team doc assistant, senior capstone', img: '/img/work-ada.jpg',
+    desc: '(sample) an assistant that answers questions from a team\'s own documents, built as my senior capstone. your own words go here.',
+    used: '(sample) FastAPI and what else you used',
+    hi: '(sample) what you are proud of',
+    github: null, simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
+  },
+  {
+    slug: 'svn7svn', name: 'svn7svn', what: 'this site, designed + built by me', img: '/img/work-svn7svn.jpg',
+    desc: '(sample) this site! your own words about designing, drawing and building it go here.',
+    used: 'React, Vite, Tailwind, Spotify API, Vercel',
+    hi: '(sample) what you are proud of',
+    github: 'https://github.com/svnsvnsvn/annfolio', simple: 'designed, drawn and built by me', tag: 'react'
+  }
+]
+
+// newest first
+export const notes = [
+  {
+    slug: 'site-makeover', d: '2026.12.12', simpleWhen: 'dec 2026',
+    simpleTitle: 'redoing my corner of the web', simpleSub: 'notes on the new site',
+    t: 'the site got a makeover! new layout, night mode and a simple mode',
+    body: [
+      '(sample) this is where the whole note goes. a note reads like a little blog post: a few short paragraphs in your own words, with a picture or two if you like.',
+      '(sample) the homepage only shows one line per note, so this page is where the rest of the story lives.'
+    ]
+  }
+]
+
+export const research = [
+  { year: '2025', title: 'Florida work zone crash analysis', award: '1st place poster', where: 'JU Research Symposium',
+    desc: 'Analyzed 7+ years of FDOT crash data to uncover temporal and spatial patterns in work zone safety across Florida. Applied machine learning clustering techniques to identify high-risk zones and developed predictive models for crash severity. Research findings submitted for peer review at CRC conference. Awarded 1st Place Poster at the 2025 JU Research Symposium.',
+    link: null },
+  { year: '2024', title: 'Adversarial evaluation of YOLO-P for self-driving', where: 'Mid-SURE',
+    desc: 'Designed adversarial pipelines using NVIDIA Pix2Pix to evaluate the robustness of YOLO-P in autonomous driving scenarios. Presented findings at the Mid-SURE 2024 research symposium.',
+    link: 'https://github.com/svnsvnsvn/REU-2024-YOLOP' }
+]
+
+// food diary, newest first (sample until real photos arrive)
+export const foods = [
+  { slug: '2026-12-10', t: 'dish name', d: '2026.12.10', w: 'homemade', photo: null },
+  { slug: '2026-12-06', t: 'dish name', d: '2026.12.06', w: 'eating out', photo: null },
+  { slug: '2026-11-29', t: 'dish name', d: '2026.11.29', w: 'a little treat', photo: null }
+]
+
+// life outside of work (sample titles until it reads from her apps)
+export const lifeGroups = [
+  { name: 'watching and playing now', items: [
+    { kind: 'game', title: 'GTA San Andreas', status: 'playing' },
+    { kind: 'anime', title: 'anime title', status: 'ep 4 of 12' }
+  ] },
+  { name: 'finished lately', items: [
+    { kind: 'show', title: 'show title', status: 'finished 2026.11' },
+    { kind: 'movie', title: 'movie title', status: 'watched 2026.11' }
+  ] },
+  { name: 'up next', items: [
+    { kind: 'anime', title: 'anime title', status: '' },
+    { kind: 'movie', title: 'movie title', status: '' }
+  ] }
+]
+
+export const characters = [
+  { img: '/img/saiki.jpg', name: 'saiki k', alt: 'Saiki K' },
+  { img: '/img/maomao.jpg', name: 'maomao', alt: 'Maomao from The Apothecary Diaries' },
+  { img: '/img/miffy.jpg', name: 'miffy', alt: 'Miffy' },
+  { img: '/img/angel.jpg', name: 'angel', alt: 'Angel Devil from Chainsaw Man' },
+  { img: '/img/hinata.jpg', name: 'hinata', alt: 'Hinata from Naruto' },
+  { img: '/img/spongebob.jpg', name: 'spongebob', alt: 'SpongeBob' }
+]
+
+export const simpleSections = [
+  { title: 'WORK', rows: [
+    { a: 'MITRE', b: 'TSAI engineer', when: 'starting 2027' },
+    { a: 'MITRE', b: 'AI software engineer', when: 'summer 2026 to now' },
+    { a: 'Dun & Bradstreet', b: 'AI security intern', when: '2025 to 2026' }
+  ] },
+  { title: 'EDUCATION', rows: [
+    { a: 'Purdue University', b: 'MS computer science, GEM Fellow', when: '2026 to now' },
+    { a: 'Jacksonville University', b: 'BS computer science', when: '2026' }
+  ] },
+  { title: 'RESEARCH', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.year, href: r.link })) },
+  { title: 'PROJECTS', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
+  { title: 'NOTES', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }
+]
+
+export const links = {
+  github: 'https://github.com/svnsvnsvn',
+  linkedin: 'https://www.linkedin.com/in/helloworld7/'
+}

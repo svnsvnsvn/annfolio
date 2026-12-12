@@ -43,6 +43,16 @@ export default async function handler(req, res) {
       });
     }
 
+    // ?recent=N returns the last few songs for the "recently played" list
+    const recentCount = Math.min(parseInt(req.query?.recent, 10) || 0, 10);
+    if (recentCount > 0) {
+      const recent = await getRecentList(accessToken, recentCount);
+      return res.status(200).json({
+        recent,
+        lastUpdated: new Date().toISOString()
+      });
+    }
+
     // Get currently playing track
     let currentTrack = await getCurrentlyPlaying(accessToken);
     
@@ -162,5 +172,31 @@ async function getRecentlyPlayed(accessToken) {
   } catch (error) {
     console.error('Error getting recently played:', error);
     return null;
+  }
+}
+
+async function getRecentList(accessToken, limit) {
+  try {
+    const response = await fetch(`https://api.spotify.com/v1/me/player/recently-played?limit=${limit}`, {
+      headers: {
+        'Authorization': `Bearer ${accessToken}`
+      }
+    });
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const data = await response.json();
+    return (data.items || []).map(item => ({
+      name: item.track.name,
+      artist: item.track.artists[0]?.name || 'Unknown Artist',
+      albumArt: item.track.album?.images?.[item.track.album.images.length - 1]?.url || null,
+      spotifyUrl: item.track.external_urls?.spotify || null,
+      playedAt: item.played_at
+    }));
+  } catch (error) {
+    console.error('Error getting recent list:', error);
+    return [];
   }
 }

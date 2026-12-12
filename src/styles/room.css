@@ -1,0 +1,152 @@
+
+.room{font-family:'Zen Maru Gothic',sans-serif;font-size:12px;line-height:1.6;color:#4A3340}
+.room a{color:#B4537A;text-decoration:none}
+.room a:hover{color:#4A3340;text-decoration:underline dotted}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.jp{font-family:'Hachi Maru Pop',cursive}
+.pxf{font-family:'DotGothic16',monospace}
+.room .page{width:900px;margin:0 auto;background:#FFFBF4;border:2px solid #E795AB;border-radius:10px;overflow:hidden}
+
+/* one skin: every box and every header bar looks the same */
+.box{background:#FFFBF4;border:1px solid #CDBB9A;border-radius:6px;padding:3px;margin-bottom:10px}
+.bar{background:url(/img/gingham-pink.png);border:1px solid #E795AB;border-radius:9px;font-family:'Hachi Maru Pop',cursive;font-size:12px;color:#4A3340;text-align:center;padding:2px 4px;letter-spacing:.03em}
+.bar span{background:#FFFBF4;padding:0 8px;border-radius:7px}
+.inner{padding:6px 6px 4px}
+.pill{display:block;background:url(/img/gingham-pink.png);border:1px solid #E795AB;border-radius:9px;text-align:center;font-family:'Hachi Maru Pop',cursive;font-size:12px;padding:1px 0;margin:6px 0 4px}
+.pill span{background:#FFFBF4;padding:0 7px;border-radius:7px}
+.nav a{display:block;padding:1px 0 1px 2px}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1s steps(1) infinite}
+.new{display:inline-block;background:#F2D46B;color:#4A3340;font-family:'DotGothic16',monospace;font-size:9px;line-height:1;padding:2px 3px;border-radius:3px;margin-left:4px;vertical-align:1px}
+
+/* pictures sit straight inside their boxes, in a thin frame */
+.pic{display:block;border:1px solid #CDBB9A;background:#fff;padding:2px;box-sizing:border-box}
+.pic.r{float:right;margin:2px 0 4px 8px}
+.cap{font-size:10px;color:#7A6B5B;text-align:center;line-height:1.35;margin:2px 0 8px}
+
+.strip{display:flex;justify-content:flex-end;align-items:center;padding:4px 14px;border-top:1px solid #E795AB;background:#FFF6F8}
+.modes{font-size:11.5px;color:#7A6B5B}
+.tip{position:relative;cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:4px;background:#EFE3CC;border:1px solid #CDBB9A;border-radius:2px;color:#4A3340;font-family:'Zen Maru Gothic',sans-serif;font-size:10px;line-height:1;padding:3px 6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+.tip:hover::after{opacity:1}
+.modes a{font-weight:700;text-decoration:underline;text-decoration-color:#E795AB;text-underline-offset:2px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{display:inline-block;white-space:nowrap;animation:mq 26s linear infinite}
+
+.facts{display:grid;grid-template-columns:70px 1fr;row-gap:1px}
+.facts b{color:#93A86A;font-weight:700}
+.log div{padding:2px 0;border-bottom:1px dotted #E9D8C4}
+.log b{font-family:'Pixelify Sans',monospace;font-weight:400;color:#93A86A;margin-right:5px}
+.gb div{border-bottom:1px dotted #E9D8C4;padding:3px 0}
+.gb b{color:#93A86A;font-weight:700}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 8px}
+.works a{display:block;font-size:10.5px;line-height:1.35}
+.works img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;margin-bottom:3px}
+.works span{color:#7A6B5B}
+.cal td,.cal th{width:14.28%;text-align:center;font-size:10px;padding:1px 0}
+.cal th{font-family:'DotGothic16',monospace;font-weight:400;color:#7A6B5B}
+.dig{display:inline-block;width:13px;height:18px;background:#4A3340;color:#FFF6F8;font-family:'DotGothic16',monospace;font-size:13px;line-height:18px;text-align:center;margin:0 .5px;border:1px solid #CDBB9A}
+.today{display:flex;justify-content:space-between;font-family:'Pixelify Sans',monospace;font-size:11px;padding:0 2px}
+.today b{color:#B4537A;font-weight:400}
+.sprites{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:4px 0 10px}
+
+.shelf .sub{font-size:11px;margin:6px 0 2px}
+.shelf .sub:first-child{margin-top:0}
+.shelf .it{font-size:10.5px;line-height:1.4}
+.shelf .it .muted{color:#7A6B5B;font-size:10px}
+.shelf .it a{font-size:10px;white-space:nowrap}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fav .sub{font-size:11px;margin:6px 0 3px}
+.fav .fcols>div>.sub:first-child{margin-top:0}
+.covs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:6px}
+.cov{font-size:10.5px;line-height:1.35;display:flex;flex-direction:column;gap:1px}
+.cov .poster{aspect-ratio:2/3;background:#EFE3CC;border:1px solid #CDBB9A;border-radius:3px;position:relative;margin-bottom:3px}
+.cov .poster .kind{position:absolute;left:4px;bottom:3px}
+.cov .open{font-size:10px}
+.song{display:flex;align-items:center;gap:8px;font-size:10.5px;line-height:1.35;padding:3px 0;border-bottom:1px dotted #E9D8C4}
+.song .art{width:30px;height:30px;flex:none;background:#F2D46B;border:1px solid #CDBB9A;border-radius:3px}
+.song b{display:block;font-weight:500}.song .when{margin-left:auto;white-space:nowrap}
+.room.dark .cov .poster,.room.dark .song .art{background:#1F2542;border-color:#4A5788}
+.sm{font-size:10px;color:#7A6B5B}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.foods a{display:block;font-size:10.5px;line-height:1.35;cursor:pointer}
+.foods b{display:block;font-weight:500;margin-top:3px}
+.fph{aspect-ratio:1;background:#EFE3CC;border:1px solid #CDBB9A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#7A6B5B}
+.fph.big{aspect-ratio:4/3;max-width:320px;margin:6px 0 8px}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chars figure{margin:0}
+.chars .pic{width:100%;aspect-ratio:1;object-fit:cover}
+.chars figcaption{font-size:10px;text-align:center;color:#7A6B5B}
+.rec{font-size:9.5px;color:#7A6B5B;margin-top:5px;text-align:center}
+.crumb{font-size:10px;color:#7A6B5B;margin-bottom:4px}
+.sub{font-family:'Hachi Maru Pop',cursive;font-size:12px;color:#B4537A;border-bottom:1px dotted #E9D8C4;margin:8px 0 3px}
+.inner p{margin:0 0 4px}
+.pager{display:flex;justify-content:space-between;border-top:1px dotted #E9D8C4;margin-top:10px;padding-top:5px;font-size:11px}
+.post-t{font-family:'Hachi Maru Pop',cursive;font-size:17px;line-height:1.3;color:#4A3340}
+.post-d{font-family:'Pixelify Sans',monospace;font-size:11px;color:#93A86A;margin-bottom:6px}
+/* polka dots like the scrunchie in her drawing: powder blue with cream dots and little butter yellow ones */
+.pat{background-color:#CFDFF1;background-image:radial-gradient(#FFFBF4 2.3px,transparent 2.7px),radial-gradient(#F2D46B 1.5px,transparent 1.9px);background-size:14px 14px,28px 28px;background-position:0 0,7px 7px;border:1px solid #A9C4E4;padding:7px}
+.pfacts{text-align:left;font-size:10.5px;line-height:1.45;margin-top:6px}
+.pfacts b{display:block;color:#93A86A;font-family:'Hachi Maru Pop',cursive;font-weight:400;font-size:11px;margin-top:3px}
+.works a,.log .open{cursor:pointer}
+/* night mode: midnight blue */
+.room.dark{color:#EEF1FA}
+.room.dark .bg{background-color:#3A4570!important;background-blend-mode:multiply}
+.room.dark .page{background:#1F2542;border-color:#7F8FC2}
+.room.dark .box{background:#262D50;border-color:#4A5788}
+.room.dark .bar,.room.dark .pill{background-image:url(/img/gingham-blue.png);background-color:#4E5E94;background-blend-mode:multiply;border-color:#7F8FC2;color:#EEF1FA}
+.room.dark .bar span,.room.dark .pill span{background:#262D50}
+.room.dark a{color:#F2B8C9}
+.room.dark .strip{background:#262D50;border-color:#7F8FC2}
+.room.dark .modes{color:#B9C3DE}
+.room.dark .pic{background:#1F2542;border-color:#4A5788}
+.room.dark .log div,.room.dark .gb div{border-color:#3A4570}
+.room.dark .muted,.room.dark .cap,.room.dark .works span{color:#B9C3DE!important}
+.room.dark .track{background:#1F2542;border-color:#4A5788}
+.room.dark .fph{background:#1F2542;border-color:#4A5788;color:#B9C3DE}
+.room.dark .sm,.room.dark .wl-s,.room.dark .mcol span,.room.dark .cal th,.room.dark .shelf .muted,.room.dark .chars figcaption,.room.dark .rec{color:#B9C3DE!important}
+.room.dark .dig{background:#11152B;color:#F2B8C9;border-color:#4A5788}
+.room.dark .crumb{color:#B9C3DE}
+.room.dark .sub,.room.dark .pager{border-color:#3A4570}
+.room.dark .sub{color:#F2B8C9}
+.room.dark .post-t{color:#EEF1FA}
+.room.dark .pat{background-color:#34467A;background-image:radial-gradient(#A9C4E4 2.3px,transparent 2.7px),radial-gradient(#F2D46B 1.5px,transparent 1.9px);border-color:#7F8FC2}
+.room.dark .feel{background:#1F2542!important;border-color:#F2B8C9!important}
+
+/* phones */
+@media (max-width:720px){
+.room .page{width:auto;margin:0 8px!important}
+.room .ban{height:150px!important}
+.room .hdr{flex-direction:column;align-items:flex-start!important;gap:4px}
+.room .hdr>div:last-child{text-align:left!important}
+.room .logo{font-size:34px!important}
+.room .cols{flex-direction:column}
+.room .cols>div{width:auto!important}
+.room .works{grid-template-columns:repeat(2,1fr)}
+.room .fcols{grid-template-columns:1fr}
+.room .pic.r{max-width:38%}
+.room .foot{flex-direction:column;gap:8px}
+}
+
+/* added for the build */
+.room .cov .poster .kind{font-size:9.5px;color:#93A86A}
+.room .nav a.on{font-weight:700}
+.room .bg{background:url(/img/gingham-blue.png);padding:22px 0 30px;min-height:100vh;box-sizing:border-box}
+.room .ban{position:relative;height:250px;background:#FFFBF4 url(/img/banner.jpg) center/cover no-repeat}
+.room button.lk{background:none;border:0;padding:0;font:inherit;color:#B4537A;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:#E795AB;text-underline-offset:2px}
+.room.dark button.lk{color:#F2B8C9}
+.room .song .art img{width:100%;height:100%;object-fit:cover;display:block}
+.room .np-art{width:38px;height:38px;flex:none;background:#EFE3CC;border:1px solid #CDBB9A;overflow:hidden}
+.room .np-art img{width:100%;height:100%;object-fit:cover;display:block}
+.room.dark .np-art{background:#1F2542;border-color:#4A5788}
+.room .form label{display:block;font-size:10.5px;color:#7A6B5B;margin-top:6px}
+.room .form input,.room .form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:11.5px;color:#4A3340;background:#fff;border:1px solid #CDBB9A;border-radius:4px;padding:4px 6px}
+.room .form textarea{min-height:110px;resize:vertical}
+.room .form button{margin-top:8px;font-family:'Hachi Maru Pop',cursive;font-size:12px;color:#4A3340;background:url(/img/gingham-pink.png);border:1px solid #E795AB;border-radius:9px;padding:2px 14px;cursor:pointer}
+.room.dark .form input,.room.dark .form textarea{background:#1F2542;border-color:#4A5788;color:#EEF1FA}
+.room.dark .form label{color:#B9C3DE}
+.room .tags{font-size:10px;color:#7A6B5B}
+.room.dark .tags{color:#B9C3DE}
+.room .chars figure{margin:0}
+.room img{max-width:100%}
+.room .sprites img,.room .pat img{display:inline-block}

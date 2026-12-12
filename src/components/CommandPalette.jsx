@@ -15,7 +15,9 @@ import {
   Terminal
 } from 'lucide-react'
 import { useTheme, useCommandPalette } from '../context/hooks'
-import { projects } from '../data/projects'
+import { works } from '../data/site'
+
+const projects = works.map((w) => ({ id: w.slug, title: w.name, github: w.github }))
 
 function CommandPalette() {
   const navigate = useNavigate()
@@ -80,9 +82,9 @@ function CommandPalette() {
       shortcut: 'H'
     },
     {
-      name: 'Projects',
+      name: 'Works',
       icon: FolderOpen,
-      action: () => navigate('/projects'),
+      action: () => navigate('/works'),
       shortcut: 'P'
     },
     {
