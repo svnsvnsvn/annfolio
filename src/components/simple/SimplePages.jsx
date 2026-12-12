@@ -40,10 +40,12 @@ export function SimpleWork() {
     <section>
       <h2>PROJECT</h2>
       <div className="row"><span style={{ fontWeight: 500 }}>{w.name}</span><span className="muted">{w.tag}</span></div>
-      <img className="shot" src={w.img} alt={`${w.name} screenshot`} />
+      <img className="shot" src={w.wide || w.img} alt={`${w.name} screenshot`} />
       <p>{w.desc}</p>
       <p className="mn-sub">used: {w.used}</p>
       {w.github && <p><a href={w.github} target="_blank" rel="noreferrer">see the code on github</a></p>}
+      {w.devpost && <p><a href={w.devpost} target="_blank" rel="noreferrer">see it on devpost</a></p>}
+      {w.deck && <p><a href={w.deck} target="_blank" rel="noreferrer">see the slides</a></p>}
       <p><Link to="/#projects">back</Link></p>
     </section>
   )

@@ -31,11 +31,18 @@ function Work() {
   return (
     <Box title={P.name}>
       <Crumb trail={[{ label: 'works', to: '/works' }, { label: P.name }]} />
-      <img className="pic" src={P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />
+      <img className="pic" src={P.wide || P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />
       <div className="sub">what it is</div><p>{P.desc}</p>
       <div className="sub">what i used</div><p>{P.used}</p>
       <div className="sub">what i&apos;m proud of</div><p>{P.hi}</p>
-      {P.github && (<><div className="sub">links</div><p><a href={P.github} target="_blank" rel="noreferrer">see the code on github »</a></p></>)}
+      {(P.github || P.devpost || P.deck) && (
+        <>
+          <div className="sub">links</div>
+          {P.github && <p><a href={P.github} target="_blank" rel="noreferrer">see the code on github »</a></p>}
+          {P.devpost && <p><a href={P.devpost} target="_blank" rel="noreferrer">see it on devpost »</a></p>}
+          {P.deck && <p><a href={P.deck} target="_blank" rel="noreferrer">see the slides »</a></p>}
+        </>
+      )}
       <div className="pager">
         <Link to={`/works/${prev.slug}`}>« {prev.name}</Link>
         <Link to="/">back to home</Link>

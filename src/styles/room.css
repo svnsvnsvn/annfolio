@@ -150,3 +150,8 @@
 .room .chars figure{margin:0}
 .room img{max-width:100%}
 .room .sprites img,.room .pat img{display:inline-block}
+.room .cov .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.room .cov .poster .kind{z-index:1;background:#FFFBF4;padding:0 3px;border-radius:2px}
+.room.dark .cov .poster .kind{background:#262D50}
+.room .cov .rate{font-size:10px;color:#B4537A}
+.room.dark .cov .rate{color:#F2B8C9}
