@@ -89,6 +89,10 @@
 .pfacts{text-align:left;font-size:10.5px;line-height:1.45;margin-top:6px}
 .pfacts b{display:block;color:#93A86A;font-family:'Hachi Maru Pop',cursive;font-weight:400;font-size:11px;margin-top:3px}
 .works a,.log .open{cursor:pointer}
+/* rss: a tiny butter yellow badge, like the old 88x31 buttons */
+.log .rss-row{border-bottom:0;padding-top:6px;font-size:10.5px;color:#7A6B5B}
+.rss{display:inline-block;font-family:'Pixelify Sans',monospace;font-size:10px;line-height:1;padding:2px 5px;margin-right:4px;background:#F2D46B;border:1px solid #CDBB9A;color:#4A3340!important;text-decoration:none;border-radius:2px}
+.rss:hover{background:#E795AB}
 /* night mode: midnight blue */
 .room.dark{color:#EEF1FA}
 .room.dark .bg{background-color:#3A4570!important;background-blend-mode:multiply}
@@ -107,6 +111,8 @@
 .room.dark .sm,.room.dark .wl-s,.room.dark .mcol span,.room.dark .cal th,.room.dark .shelf .muted,.room.dark .chars figcaption,.room.dark .rec{color:#B9C3DE!important}
 .room.dark .dig{background:#11152B;color:#F2B8C9;border-color:#4A5788}
 .room.dark .crumb{color:#B9C3DE}
+.room.dark .log .rss-row{color:#B9C3DE}
+.room.dark .rss{color:#262D50!important;border-color:#E795AB}
 .room.dark .sub,.room.dark .pager{border-color:#3A4570}
 .room.dark .sub{color:#F2B8C9}
 .room.dark .post-t{color:#EEF1FA}

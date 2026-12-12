@@ -60,6 +60,7 @@ export function SimpleNote() {
       <h2>NOTE</h2>
       <div className="row"><span style={{ fontWeight: 500 }}>{n.t}</span><span className="muted">{n.d}</span></div>
       {n.body.map((p, k) => <p key={k}>{p}</p>)}
+      <p className="mn-sub">follow new notes by <a href="/feed.xml">rss</a></p>
       <p><Link to="/#notes">back</Link></p>
     </section>
   )
