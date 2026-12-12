@@ -5,16 +5,19 @@
 // 2. Deploy to production and test there
 // 3. Return mock data for local testing
 
-const API_BASE = process.env.NODE_ENV === 'production' 
-  ? 'https://svn7svn.com/api' 
-  : 'https://svn7svn.com/api'; // Use production API even in dev for now
+// Same-origin API, so it works on svn7svn.com and on Vercel preview links
+const API_BASE = '/api';
+
+const isLocal = () =>
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 class SpotifyService {
   // Get your current track from your backend (no auth needed for visitors)
   async getCurrentTrack() {
     try {
       // For local development without backend, return mock data
-      if (process.env.NODE_ENV === 'development' && !window.location.hostname.includes('svn7svn.com')) {
+      if (isLocal()) {
         return {
           name: "Mock Song",
           artist: "Test Artist", 
@@ -47,6 +50,25 @@ class SpotifyService {
     }
   }
 
+  // The last few songs, newest first (for "life outside of work")
+  async getRecentTracks(count = 5) {
+    if (isLocal()) {
+      return [
+        { name: 'Mock Song', artist: 'Test Artist', albumArt: null, spotifyUrl: null, playedAt: new Date(Date.now() - 20 * 60000).toISOString() },
+        { name: 'Another Mock', artist: 'Test Artist', albumArt: null, spotifyUrl: null, playedAt: new Date(Date.now() - 26 * 3600000).toISOString() }
+      ];
+    }
+    try {
+      const response = await fetch(`${API_BASE}/spotify-current?recent=${count}`);
+      if (!response.ok) throw new Error('Failed to fetch recent tracks');
+      const data = await response.json();
+      return data.recent || [];
+    } catch (error) {
+      console.error('Error fetching recent tracks:', error);
+      return [];
+    }
+  }
+
   // Admin function: Generate auth URL for you to authenticate (one-time setup)
   getAuthUrl() {
     const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
@@ -61,7 +83,7 @@ class SpotifyService {
     const params = new URLSearchParams({
       client_id: CLIENT_ID,
       response_type: 'code',
-      redirect_uri: `${API_BASE}/spotify-auth?key=${ADMIN_KEY}`,
+      redirect_uri: `https://svn7svn.com/api/spotify-auth?key=${ADMIN_KEY}`,
       scope: scopes,
       show_dialog: 'true'
     });

@@ -1,0 +1,62 @@
+import { useState } from 'react'
+import Box from '../../components/room/Box'
+import Crumb from '../../components/room/Crumb'
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xanozzro'
+
+export function ContactForm() {
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [state, setState] = useState('idle') // idle, sending, sent, error
+
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setState('sending')
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...form, _subject: `Portfolio Contact from ${form.name}`, _gotcha: '' })
+      })
+      if (!res.ok) throw new Error('send failed')
+      setState('sent')
+      setForm({ name: '', email: '', message: '' })
+    } catch {
+      setState('error')
+    }
+  }
+
+  if (state === 'sent') {
+    return (
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }}>
+        <img className="px" src="/toro_gifs/bits-8bits-6.gif" alt="happy Toro" style={{ width: 48, imageRendering: 'pixelated' }} />
+        <p>thank you! your message is on its way (˶ᵔ ᵕ ᵔ˶)</p>
+      </div>
+    )
+  }
+  return (
+    <form className="form" onSubmit={submit} style={{ maxWidth: 380 }}>
+      <label htmlFor="name">your name</label>
+      <input id="name" name="name" value={form.name} onChange={change} required />
+      <label htmlFor="email">your email</label>
+      <input id="email" name="email" type="email" value={form.email} onChange={change} required />
+      <label htmlFor="message">message</label>
+      <textarea id="message" name="message" value={form.message} onChange={change} required />
+      <button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'sending…' : 'send'}</button>
+      {state === 'error' && <p className="sm" style={{ marginTop: 6 }}>that didn&apos;t send. please try again in a moment.</p>}
+    </form>
+  )
+}
+
+function Contact() {
+  return (
+    <Box title="say hi">
+      <Crumb trail={[{ label: 'say hi' }]} />
+      <div className="post-t">leave me a message</div>
+      <ContactForm />
+    </Box>
+  )
+}
+
+export default Contact
