@@ -26,10 +26,10 @@ function Visitors() {
   const total = n ? String(n.total).padStart(6, '0').slice(-6) : '------'
   return (
     <Box title="visitors" innerStyle={{ textAlign: 'center' }}>
-      <div className="today" style={{ marginBottom: 4 }}>
-        <span>TODAY <b>{n ? n.today : '-'}</b></span><span>TOTAL <b>{n ? n.total : '-'}</b></span>
-      </div>
       {total.split('').map((d, i) => <span key={i} className="dig">{d}</span>)}
+      <div className="today" style={{ justifyContent: 'center', marginTop: 4 }}>
+        <span><b>{n ? n.today : '-'}</b> today</span>
+      </div>
       <div className="muted" style={{ fontSize: 10, color: '#7A6B5B', marginTop: 3 }}>
         {n === false ? 'the counter is warming up (˘ω˘)' : 'thank you for visiting'}
       </div>
