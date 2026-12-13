@@ -9,7 +9,6 @@ export function NotesList() {
   return (
     <Box title="notes" innerClass="log">
       <Crumb trail={[{ label: 'notes' }]} />
-      <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
       {wip.notes && <Wip>my notes are still being written. check back soon (｡•̀ᴗ-)✧</Wip>}
       {!wip.notes && notes.map((n) => (
         <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
