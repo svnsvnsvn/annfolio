@@ -39,3 +39,6 @@
 .mn .form button{margin-top:12px;font-size:14px;color:#3B2F36;background:#FFFDF9;border:1px solid #E795AB;border-radius:6px;padding:6px 18px;cursor:pointer}
 .mn.dark .form input,.mn.dark .form textarea{background:#262D50;border-color:#3A4570;color:#EEF1FA}
 .mn.dark .form button{background:#262D50;color:#EEF1FA}
+.mn main{display:flex;flex-direction:column;gap:40px}
+/* on narrow screens a date wraps under its row: keep it snug so it reads as part of that row */
+.mn .row{row-gap:2px}

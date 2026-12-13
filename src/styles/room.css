@@ -230,3 +230,8 @@
 .room .wip{margin:4px 0 6px;padding:3px 0;text-align:center;font-family:'DotGothic16',monospace;font-size:10px;color:#4A3340;background:repeating-linear-gradient(-45deg,#F2D46B 0 8px,#FFFBF4 8px 16px);border:1px solid #D9B441;border-radius:3px;text-shadow:0 0 3px #FFFBF4,0 0 3px #FFFBF4}
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,#262D50 8px 16px);border-color:#C9A63A;color:#FFF6F8;text-shadow:0 0 3px #262D50,0 0 3px #262D50}
 .room .tags .tl{margin-left:10px}
+/* "seven is feeling..." label: same pink as before by day, the lighter night pink so it stays readable at night */
+.room .feel-t{color:#B4537A}
+.room.dark .feel-t{color:#F2B8C9}
+/* people who turn off motion in their device settings get a still marquee and a steady "new!" badge */
+@media (prefers-reduced-motion:reduce){.room .mq,.room .blink{animation:none}}

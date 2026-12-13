@@ -14,6 +14,7 @@ import Life from './pages/room/Life'
 import Food, { FoodList } from './pages/room/Food'
 import Guestbook from './pages/room/Guestbook'
 import NotFound from './pages/room/NotFound'
+import { works } from './data/site'
 
 function CuteSite() {
   return (
@@ -52,13 +53,31 @@ function SimpleSite() {
   )
 }
 
+// each page gets its own browser tab title, so tabs, history and bookmarks are easy to tell apart
+const pageNames = {
+  '/about': 'about me', '/works': 'works', '/research': 'research', '/contact': 'say hi',
+  '/notes': 'notes', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook'
+}
+
+function pageTitle(path, mode) {
+  const site = 'svn7svn'
+  const [, section, slug] = path.split('/')
+  if (section === 'works' && slug) {
+    const w = works.find((x) => x.slug === slug)
+    return w ? `${w.name} ♡ ${site}` : site
+  }
+  if (mode === 'simple') return path === '/contact' ? `let's connect ♡ ${site}` : site
+  return pageNames['/' + section] ? `${pageNames['/' + section]} ♡ ${site}` : site
+}
+
 function Site() {
   const { mode } = useTheme()
   const location = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [location.pathname])
+    document.title = pageTitle(location.pathname, mode)
+  }, [location.pathname, mode])
 
   return mode === 'simple' ? <SimpleSite /> : <CuteSite />
 }

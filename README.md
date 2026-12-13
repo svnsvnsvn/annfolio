@@ -14,9 +14,9 @@ npm run dev
 ## Tech Stack
 
 - React + Vite
-- Tailwind CSS
-- Framer Motion
-- EmailJS
+- Hand-written CSS on a Tailwind reset
+- Spotify API
+- Vercel
 
 ---
 
