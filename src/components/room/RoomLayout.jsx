@@ -68,7 +68,7 @@ function RoomLayout({ children }) {
               </div>
             </div>
 
-            <div style={{ flex: 1, minWidth: 0 }}>{children}</div>
+            <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
             <div style={{ width: 180, flex: 'none' }}>
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
@@ -81,7 +81,7 @@ function RoomLayout({ children }) {
                   <b>into</b>ml security, mlops, security, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
                 </div>
                 <div className="feel" style={{ marginTop: 6, border: '1px dashed #E795AB', background: '#FFF6F8', padding: '3px 5px', textAlign: 'left', fontSize: 10 }}>
-                  <b className="jp" style={{ fontWeight: 400, color: '#B4537A' }}>seven is feeling...</b><br />{feeling.mood} {feeling.face}{feeling.since && <span className="sm" style={{ float: 'right' }}>as of {feeling.since}</span>}
+                  <b className="jp feel-t" style={{ fontWeight: 400 }}>seven is feeling...</b><br />{feeling.mood} {feeling.face}{feeling.since && <span className="sm" style={{ float: 'right' }}>as of {feeling.since}</span>}
                 </div>
               </Box>
               <Visitors />

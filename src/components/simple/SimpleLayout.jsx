@@ -58,7 +58,7 @@ function SimpleLayout({ children }) {
             <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{!wip.notes && <Link to="/#notes">notes</Link>}<Link to="/contact">let&apos;s connect</Link>
           </nav>
         </header>
-        {children}
+        <main>{children}</main>
         <footer>
           <a href={links.github} target="_blank" rel="noreferrer">github</a>
           <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
