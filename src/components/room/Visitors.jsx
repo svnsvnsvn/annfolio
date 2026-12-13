@@ -30,7 +30,7 @@ function Visitors() {
       <div className="today" style={{ justifyContent: 'center', marginTop: 4 }}>
         <span><b>{n ? n.today : '-'}</b> today</span>
       </div>
-      <div className="muted" style={{ fontSize: 10, color: '#7A6B5B', marginTop: 3 }}>
+      <div className="muted vis-note" style={{ fontSize: 10, color: '#7A6B5B', marginTop: 3 }}>
         {n === false ? 'the counter is warming up (˘ω˘)' : 'thank you for visiting'}
       </div>
     </Box>
