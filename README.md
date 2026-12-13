@@ -14,7 +14,7 @@ npm run dev
 ## Tech Stack
 
 - React + Vite
-- Hand-written CSS on a Tailwind reset
+- Custom CSS on a Tailwind reset
 - Spotify API
 - Vercel
 
