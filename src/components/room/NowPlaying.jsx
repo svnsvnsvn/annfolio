@@ -1,6 +1,22 @@
 import { useEffect, useState } from 'react'
 import spotifyService from '../../services/spotifyService'
 
+// Little drawn icons for the player keys. Plain characters like ▶ and ♥ turn into
+// color emoji on phones and Macs, so the keys draw their own shapes instead.
+const Tri = ({ x = 0, flip }) => <path d={flip ? `M${x + 4} 0 L${x} 3 L${x + 4} 6 Z` : `M${x} 0 L${x + 4} 3 L${x} 6 Z`} />
+function Icon({ kind }) {
+  const w = kind === 'play' ? 4 : kind === 'heart' ? 7 : 8
+  return (
+    <svg width={w} height="6" viewBox={`0 0 ${w} 6`} fill="currentColor" aria-hidden="true" shapeRendering="crispEdges">
+      {kind === 'prev' && <><Tri flip /><Tri x={4} flip /></>}
+      {kind === 'next' && <><Tri /><Tri x={4} /></>}
+      {kind === 'play' && <Tri />}
+      {/* a pixel heart */}
+      {kind === 'heart' && <path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" />}
+    </svg>
+  )
+}
+
 // The "now playing" box in the left column, live from Spotify.
 // Dressed up as a little 2000s MD player: spinning disc, LCD with a
 // scrolling title, bouncing EQ bars and a row of (mostly) pretend buttons.
@@ -45,7 +61,7 @@ function NowPlaying() {
           })()}
           <div className="np-lcd">
             <div className="np-stat">
-              <span>{playing ? '▶ PLAY' : track ? '■ STOP' : '-- ---'}</span>
+              <span>{playing ? '\u25B6\uFE0E PLAY' : track ? '\u25A0\uFE0E STOP' : '-- ---'}</span>
               <span className="np-eq" aria-hidden="true"><b /><b /><b /><b /><b /></span>
             </div>
             <div className="np-scroll" title={track ? `${track.name} by ${track.artist}` : undefined}>
@@ -56,12 +72,12 @@ function NowPlaying() {
         </div>
 
         <div className="np-keys">
-          <span>◀◀</span>
-          <span className="np-play">▶</span>
-          <span>▶▶</span>
+          <span aria-hidden="true"><Icon kind="prev" /></span>
+          <span className="np-play" aria-hidden="true"><Icon kind="play" /></span>
+          <span aria-hidden="true"><Icon kind="next" /></span>
           {url
-            ? <a className="np-heart" href={url} target="_blank" rel="noreferrer" title="love it? find it on spotify" aria-label="find this song on spotify">♥</a>
-            : <span className="np-heart">♥</span>}
+            ? <a className="np-heart" href={url} target="_blank" rel="noreferrer" title="love it? find it on spotify" aria-label="find this song on spotify"><Icon kind="heart" /></a>
+            : <span className="np-heart" aria-hidden="true"><Icon kind="heart" /></span>}
         </div>
         <div className="np-foot">{track ? (playing ? 'きいてる ♪ on spotify' : 'last played on spotify') : '♪ ♪ ♪'}</div>
       </div>
