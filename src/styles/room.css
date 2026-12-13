@@ -127,7 +127,7 @@
 .room .hdr>div:last-child{text-align:left!important}
 .room .logo{font-size:34px!important}
 .room .cols{flex-direction:column;align-items:stretch!important}
-.room .cols>div{width:auto!important;min-width:0}
+.room .cols>*{width:auto!important;min-width:0}
 .room .works{grid-template-columns:repeat(2,1fr)}
 .room .fcols{grid-template-columns:1fr}
 .room .pic.r{max-width:38%}

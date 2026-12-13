@@ -1,7 +1,9 @@
-function Box({ title, children, className = '', innerClass = '', innerStyle }) {
+// level 1 is the page's own box (its main heading); every other box title is a level 2 heading
+function Box({ title, children, className = '', innerClass = '', innerStyle, level = 2 }) {
+  const H = level === 1 ? 'h1' : 'h2'
   return (
     <div className={`box ${className}`}>
-      <div className="bar"><span>{title}</span></div>
+      <H className="bar"><span>{title}</span></H>
       <div className={`inner ${innerClass}`} style={innerStyle}>{children}</div>
     </div>
   )

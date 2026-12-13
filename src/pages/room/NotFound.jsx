@@ -3,7 +3,7 @@ import Box from '../../components/room/Box'
 
 function NotFound() {
   return (
-    <Box title="404" innerStyle={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+    <Box level={1} title="404" innerStyle={{ display: 'flex', gap: 10, alignItems: 'center' }}>
       <img src="/confused_toro.png" alt="confused Toro" style={{ width: 90, flex: 'none' }} />
       <div>
         <div className="post-t">even toro got lost</div>

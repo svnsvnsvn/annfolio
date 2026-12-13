@@ -29,6 +29,7 @@ function RoomLayout({ children }) {
     <div className={dark ? 'room dark' : 'room'}>
       <div className="bg">
         <div className="page">
+          <header>
           <div className="ban">
             <div style={{ position: 'absolute', left: 24, top: 22 }}>
               <Link to="/" style={{ textDecoration: 'none' }} aria-label="svn7svn home"><Logo /></Link>
@@ -43,12 +44,13 @@ function RoomLayout({ children }) {
           </div>
 
           <div style={{ background: '#4A3340', color: '#FFF6F8', overflow: 'hidden', height: 19, lineHeight: '19px', fontSize: 11 }}>
-            <div className="mq pxf">{marquee}{marquee}</div>
+            <div className="mq pxf" aria-hidden="true">{marquee}{marquee}</div>
           </div>
+          </header>
 
           <div className="cols" style={{ display: 'flex', gap: 10, padding: '12px 12px 0', alignItems: 'flex-start' }}>
             <div className="lcol" style={{ width: 170, flex: 'none' }}>
-              <div className="navs">
+              <nav className="navs" aria-label="site menu">
               <Box title="sitely" innerClass="nav">
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
@@ -62,19 +64,19 @@ function RoomLayout({ children }) {
                 <a href={links.github} target="_blank" rel="noreferrer">github</a>
                 <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
               </Box>
-              </div>
-              <div className="lrest">
+              </nav>
+              <aside className="lrest" aria-label="now playing">
               <Box title="now playing"><NowPlaying /></Box>
               <div className="sprites">
                 <img src="/img/punchy.png" alt="Punchy from Animal Crossing" style={{ width: 34 }} />
                 <img src="/img/bob.png" alt="Bob from Animal Crossing" style={{ width: 40 }} />
               </div>
-              </div>
+              </aside>
             </div>
 
             <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
-            <div className="rcol" style={{ width: 180, flex: 'none' }}>
+            <aside className="rcol" aria-label="about seven" style={{ width: 180, flex: 'none' }}>
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
                 <div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" style={{ width: 146, display: 'block', margin: '0 auto' }} /></div>
                 <span className="pill"><span>seven</span></span>
@@ -101,13 +103,13 @@ function RoomLayout({ children }) {
                 <img src="/img/miffy-lamp.png" alt="Miffy lamp" style={{ width: 44 }} />
                 <img src="/img/korilakkuma.png" alt="Korilakkuma" style={{ width: 44 }} />
               </div>
-            </div>
+            </aside>
           </div>
 
-          <div className="foot" style={{ margin: '4px 12px 0', padding: '8px 0 12px', borderTop: '1px dashed #E795AB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7A6B5B' }}>
+          <footer className="foot" style={{ margin: '4px 12px 0', padding: '8px 0 12px', borderTop: '1px dashed #E795AB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7A6B5B' }}>
             <span className="muted">© 2026 svn7svn, drawings by me</span>
             <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" style={{ width: 30, height: 30 }} />
-          </div>
+          </footer>
         </div>
       </div>
     </div>

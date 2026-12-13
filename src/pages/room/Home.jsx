@@ -7,7 +7,7 @@ import { FoodPhoto } from './Food'
 function Home() {
   return (
     <>
-      <Box title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+      <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue cheering" style={{ width: 96, flex: 'none' }} />
         <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while (๑˃ᴗ˂)ﻭ</div>
       </Box>

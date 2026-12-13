@@ -14,7 +14,7 @@ export function FoodPhoto({ food, big }) {
 
 export function FoodList() {
   return (
-    <Box title="yummy eats">
+    <Box level={1} title="yummy eats">
       <Crumb trail={[{ label: 'yummy eats' }]} />
       <div className="post-t">yummy eats</div>
       <p className="sm">not every meal, just the ones worth sharing (๑ᵔ⤙ᵔ๑)</p>
@@ -39,7 +39,7 @@ function Food() {
   const older = foods[i + 1]
   const newer = foods[i - 1]
   return (
-    <Box title="yummy eats">
+    <Box level={1} title="yummy eats">
       <Crumb trail={[{ label: 'yummy eats', to: '/food' }, { label: F.t }]} />
       <div className="post-t">{F.t}</div>
       <div className="post-d">{F.d}, {F.w}</div>

@@ -7,7 +7,7 @@ import NotFound from './NotFound'
 
 export function NotesList() {
   return (
-    <Box title="notes" innerClass="log">
+    <Box level={1} title="notes" innerClass="log">
       <Crumb trail={[{ label: 'notes' }]} />
       {wip.notes && <Wip>my notes are still being written. check back soon (｡•̀ᴗ-)✧</Wip>}
       {!wip.notes && notes.map((n) => (
@@ -32,7 +32,7 @@ function Note() {
   const older = notes[i + 1]
   const newer = notes[i - 1]
   return (
-    <Box title="notes">
+    <Box level={1} title="notes">
       <Crumb trail={[{ label: 'notes', to: '/notes' }, { label: N.d }]} />
       <div className="post-t">{N.t}</div>
       <div className="post-d">{N.d}</div>

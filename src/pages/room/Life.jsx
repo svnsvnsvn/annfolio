@@ -28,7 +28,7 @@ function Life() {
   }, [])
 
   return (
-    <Box title="life outside of work">
+    <Box level={1} title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
       <div className="post-t">what i&apos;m watching, playing and listening to</div>
       {wip.shelves && <><div className="sub">watching, playing and reading</div><Wip>my shelves are still being stocked (・ω・)</Wip></>}

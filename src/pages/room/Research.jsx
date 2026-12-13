@@ -4,7 +4,7 @@ import { research } from '../../data/site'
 
 function Research() {
   return (
-    <Box title="research">
+    <Box level={1} title="research">
       <Crumb trail={[{ label: 'research' }]} />
       <img className="pic r" src="/img/spongebob-wave.gif" alt="SpongeBob waving" style={{ width: 110 }} />
       {research.map((r) => (

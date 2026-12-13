@@ -4,7 +4,7 @@ import Wip from '../../components/room/Wip'
 
 function Guestbook() {
   return (
-    <Box title="guestbook" innerClass="gb">
+    <Box level={1} title="guestbook" innerClass="gb">
       <Crumb trail={[{ label: 'guestbook' }]} />
       <div className="post-t" style={{ border: 0 }}>the guestbook opens soon</div>
       <Wip>i&apos;m still building this one so it only lets the nice notes through. check back later (｡•̀ᴗ-)✧</Wip>
