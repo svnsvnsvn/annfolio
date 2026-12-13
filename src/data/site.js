@@ -3,7 +3,7 @@
 
 // sections still being built: true shows "under construction" instead of unfinished content.
 // flip one to false once it has real things in it.
-export const wip = { food: true, notes: true, shelves: true }
+export const wip = { food: true, notes: false, shelves: true }
 
 export const works = [
   {
@@ -69,8 +69,9 @@ export const notes = [
     simpleTitle: 'redoing my corner of the web', simpleSub: 'notes on the new site',
     t: 'the site got a makeover! new layout, night mode and a simple mode',
     body: [
-      '(sample) this is where the whole note goes. a note reads like a little blog post: a few short paragraphs in your own words, with a picture or two if you like.',
-      '(sample) the homepage only shows one line per note, so this page is where the rest of the story lives.'
+      'my old site looked a little tired, so i redid the whole thing. i wanted it to feel like the early 2000s blogs i loved, with lots of color, little pictures and things to click on.',
+      'there is a night mode now, and a simple mode if you just want the facts. my music player shows what i am listening to, and the visitor counter is real.',
+      'this is where i will post updates from now on. you can follow along with the rss button on the notes page.'
     ]
   }
 ]
