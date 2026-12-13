@@ -50,11 +50,11 @@ export const works = [
     github: 'https://github.com/DigitalAssistantAda/DigitalAssistant_Lee_Leonard_Ubaka', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
-    slug: 'svn7svn', name: 'svn7svn', what: 'this site, designed + built by me', img: '/img/work-svn7svn.jpg',
+    slug: 'svn7svn', name: 'svn7svn', what: 'the site you\'re on', img: '/img/work-svn7svn.jpg',
     desc: 'a little corner of the web i made.',
-    used: 'React, Vite, hand-written CSS, Spotify API, Vercel',
+    used: 'React, Vite, custom CSS, Spotify API, Vercel',
     hi: 'I have fun making it, and it lets me look back on what I\'ve accomplished.',
-    github: 'https://github.com/svnsvnsvn/annfolio', simple: 'designed, drawn and built by me', tag: 'react'
+    github: 'https://github.com/svnsvnsvn/annfolio', simple: 'the site you\'re on, drawings included', tag: 'react'
   }
 ]
 
