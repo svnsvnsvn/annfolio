@@ -6,7 +6,7 @@ import NotFound from './NotFound'
 
 export function WorksList() {
   return (
-    <Box title="works">
+    <Box level={1} title="works">
       <Crumb trail={[{ label: 'works' }]} />
       <div className="post-t">things i've made</div>
       <div className="works" style={{ marginTop: 6 }}>
@@ -29,7 +29,7 @@ function Work() {
   const prev = works[(i + works.length - 1) % works.length]
   const next = works[(i + 1) % works.length]
   return (
-    <Box title={P.name}>
+    <Box level={1} title={P.name}>
       <Crumb trail={[{ label: 'works', to: '/works' }, { label: P.name }]} />
       <img className="pic" src={P.wide || P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />
       <div className="sub">what it is</div><p>{P.desc}</p>

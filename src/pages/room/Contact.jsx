@@ -60,7 +60,7 @@ export function ContactForm() {
 
 function Contact() {
   return (
-    <Box title="say hi">
+    <Box level={1} title="say hi">
       <Crumb trail={[{ label: 'say hi' }]} />
       <div className="post-t">{contactOpen ? 'leave me a message' : 'say hi'}</div>
       <ContactForm />

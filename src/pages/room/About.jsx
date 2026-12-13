@@ -5,7 +5,7 @@ import Crumb from '../../components/room/Crumb'
 // so this page is only her, in her own words.
 function About() {
   return (
-    <Box title="about me">
+    <Box level={1} title="about me">
       <Crumb trail={[{ label: 'about me' }]} />
       <div className="post-t">hi, i&apos;m seven</div>
       <div className="sub">a little more</div>
