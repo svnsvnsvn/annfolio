@@ -42,3 +42,7 @@
 .mn main{display:flex;flex-direction:column;gap:40px}
 /* on narrow screens a date wraps under its row: keep it snug so it reads as part of that row */
 .mn .row{row-gap:2px}
+/* section labels: a deeper sage so they're readable on cream */
+.mn h2{color:#647741}
+/* links inside sentences show their pink underline */
+.mn p a{text-decoration:underline;text-decoration-color:#E795AB}

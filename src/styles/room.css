@@ -231,7 +231,37 @@
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,#262D50 8px 16px);border-color:#C9A63A;color:#FFF6F8;text-shadow:0 0 3px #262D50,0 0 3px #262D50}
 .room .tags .tl{margin-left:10px}
 /* "seven is feeling..." label: same pink as before by day, the lighter night pink so it stays readable at night */
-.room .feel-t{color:#B4537A}
+.room .feel-t{color:#AD4D73}
 .room.dark .feel-t{color:#F2B8C9}
 /* people who turn off motion in their device settings get a still marquee and a steady "new!" badge */
 @media (prefers-reduced-motion:reduce){.room .mq,.room .blink{animation:none}}
+
+/* sage stays sage, but sage *text* uses a deeper shade so it's readable on cream (night mode already reads fine) */
+.room .facts b,.room .log b,.room .gb b,.room .pfacts b,.room .post-d,.room .cov .poster .kind{color:#647741}
+.room.dark .facts b,.room.dark .log b,.room.dark .gb b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:#93A86A}
+/* mode toggles sit on the pinker strip, so they get a hair deeper pink */
+.room .strip button.lk{color:#AD4D73}
+.room.dark .strip button.lk{color:#F2B8C9}
+/* links inside sentences and breadcrumbs get the same dotted underline as the hover, so they don't blend into the text */
+.room .inner p a,.room .crumb a,.room .log div>a,.room .tags .tl{text-decoration:underline dotted;text-decoration-color:#E795AB;text-underline-offset:2px}
+
+/* phones: page content comes right after the menu; now playing and the side boxes follow it */
+@media (max-width:720px){
+.room .lcol{display:contents}
+.room .navs{order:0}
+.room main{order:1}
+.room .lrest{order:2}
+.room .rcol{order:3}
+/* menus read as short wrapped rows instead of long lists */
+.room .navs .nav{display:flex;flex-wrap:wrap;column-gap:14px;padding:2px 6px}
+.room .navs .nav a{padding:5px 0;font-size:13px}
+.room .navs .box{margin-bottom:8px}
+/* easier to tap */
+.room .strip button.lk{padding:6px 4px}
+.room .strip{padding:2px 10px}
+/* a little bigger text on small screens */
+.room{font-size:13px}
+.room .sm,.room .cap,.room .crumb,.room .works a,.room .shelf .it,.room .shelf .it a,.room .shelf .it .muted,.room .cov,.room .cov .open,.room .cov .rate,.room .song,.room .foods a,.room .fph,.room .chars figcaption,.room .rec,.room .pfacts,.room .tags,.room .form label,.room .cal td,.room .cal th,.room .log .rss-row,.room .modes{font-size:11.5px}
+.room .pdesc,.room .feel,.room .foot,.room .vis-note{font-size:11.5px!important}
+.room .shelf .sub,.room .fav .sub,.room .pfacts b{font-size:12.5px}
+}

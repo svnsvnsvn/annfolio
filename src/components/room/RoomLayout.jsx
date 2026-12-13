@@ -47,7 +47,8 @@ function RoomLayout({ children }) {
           </div>
 
           <div className="cols" style={{ display: 'flex', gap: 10, padding: '12px 12px 0', alignItems: 'flex-start' }}>
-            <div style={{ width: 170, flex: 'none' }}>
+            <div className="lcol" style={{ width: 170, flex: 'none' }}>
+              <div className="navs">
               <Box title="sitely" innerClass="nav">
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
@@ -61,20 +62,23 @@ function RoomLayout({ children }) {
                 <a href={links.github} target="_blank" rel="noreferrer">github</a>
                 <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
               </Box>
+              </div>
+              <div className="lrest">
               <Box title="now playing"><NowPlaying /></Box>
               <div className="sprites">
                 <img src="/img/punchy.png" alt="Punchy from Animal Crossing" style={{ width: 34 }} />
                 <img src="/img/bob.png" alt="Bob from Animal Crossing" style={{ width: 40 }} />
               </div>
+              </div>
             </div>
 
             <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
-            <div style={{ width: 180, flex: 'none' }}>
+            <div className="rcol" style={{ width: 180, flex: 'none' }}>
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
                 <div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" style={{ width: 146, display: 'block', margin: '0 auto' }} /></div>
                 <span className="pill"><span>seven</span></span>
-                <div style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>webmaster of this site. madeline cookie enjoyer</div>
+                <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>webmaster of this site. madeline cookie enjoyer</div>
                 <div className="pfacts">
                   <b>now</b>MSCS candidate
                   <b>work</b>AI Software Engineer @ MITRE
