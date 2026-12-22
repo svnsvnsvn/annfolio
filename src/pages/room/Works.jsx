@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import PastLives from '../../components/room/PastLives'
 import { works } from '../../data/site'
 import NotFound from './NotFound'
 
@@ -31,7 +32,9 @@ function Work() {
   return (
     <Box level={1} title={P.name}>
       <Crumb trail={[{ label: 'works', to: '/works' }, { label: P.name }]} />
-      <img className="pic" src={P.wide || P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />
+      {P.versions
+        ? <PastLives versions={P.versions} name={P.name} />
+        : <img className="pic" src={P.wide || P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />}
       <div className="sub">what it is</div><p>{P.desc}</p>
       <div className="sub">what i used</div><p>{P.used}</p>
       <div className="sub">what i&apos;m proud of</div><p>{P.hi}</p>

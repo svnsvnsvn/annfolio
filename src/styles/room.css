@@ -236,8 +236,24 @@
 /* mood gif from imood.com: the height is held while it loads so the box doesn't jump */
 .room .imood{min-height:30px;margin-top:3px;display:flex;align-items:center}
 .room .imood img{display:block;max-width:100%;image-rendering:pixelated;margin-left:-2px}
+/* older versions of the site on its work page */
+.room .past{margin:4px 0 10px}
+.room .past-big{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;animation:past-in .28s ease-out}
+@keyframes past-in{from{opacity:.25}}
+.room .past-cap{margin:6px 0 10px}
+.room .past-cap b{display:block;font-family:'Hachi Maru Pop',cursive;font-weight:400;color:#AD4D73}
+.room.dark .past-cap b{color:#F2B8C9}
+.room .past-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.room .past-row button{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:11.5px;line-height:1.35;text-align:center;cursor:pointer}
+.room .past-row img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:4px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.room .past-row button:hover img{transform:translateY(-2px)}
+.room .past-row [aria-pressed=true] img{border-color:#E795AB;box-shadow:0 0 0 2px #E795AB}
+.room .past-row [aria-pressed=true] span{color:#AD4D73;font-weight:700}
+.room.dark .past-row [aria-pressed=true] span{color:#F2B8C9}
+.room .past-row button:focus-visible{outline:2px dashed #AD4D73;outline-offset:4px}
+.room.dark .past-row button:focus-visible{outline-color:#F2B8C9}
 /* people who turn off motion in their device settings get a still marquee and a steady "new!" badge */
-@media (prefers-reduced-motion:reduce){.room .mq,.room .blink{animation:none}}
+@media (prefers-reduced-motion:reduce){.room .mq,.room .blink,.room .past-big{animation:none}.room .past-row img{transition:none}}
 
 /* sage stays sage, but sage *text* uses a deeper shade so it's readable on cream (night mode already reads fine) */
 .room .facts b,.room .log b,.room .gb b,.room .pfacts b,.room .post-d,.room .cov .poster .kind{color:#647741}
@@ -250,6 +266,7 @@
 
 /* phones: page content comes right after the menu; now playing and the side boxes follow it */
 @media (max-width:720px){
+.room .past-cap{min-height:5.4em}
 .room .lcol{display:contents}
 .room .navs{order:0}
 .room main{order:1}
