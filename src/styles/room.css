@@ -233,6 +233,9 @@
 /* "seven is feeling..." label: same pink as before by day, the lighter night pink so it stays readable at night */
 .room .feel-t{color:#AD4D73}
 .room.dark .feel-t{color:#F2B8C9}
+/* mood gif from imood.com: the height is held while it loads so the box doesn't jump */
+.room .imood{min-height:30px;margin-top:3px;display:flex;align-items:center}
+.room .imood img{display:block;max-width:100%;image-rendering:pixelated;margin-left:-2px}
 /* people who turn off motion in their device settings get a still marquee and a steady "new!" badge */
 @media (prefers-reduced-motion:reduce){.room .mq,.room .blink{animation:none}}
 

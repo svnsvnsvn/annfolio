@@ -1,11 +1,12 @@
 import { NavLink, Link } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { characters, links, feeling, hasNewNote } from '../../data/site'
+import { characters, links, hasNewNote } from '../../data/site'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
 import Visitors from './Visitors'
 import SleepyMe from './SleepyMe'
+import Mood from './Mood'
 
 const marquee = "welcome ♡ ようこそ！ ♡ nnọọ ♡ willkommen ♡ this is seven's little corner of the web ♡ please make yourself at home (*´▽`*) ♡ "
 
@@ -89,7 +90,7 @@ function RoomLayout({ children }) {
                   <b>into</b>ml security, mlops, security, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
                 </div>
                 <div className="feel" style={{ marginTop: 6, border: '1px dashed #E795AB', background: '#FFF6F8', padding: '3px 5px', textAlign: 'left', fontSize: 10 }}>
-                  <b className="jp feel-t" style={{ fontWeight: 400 }}>seven is feeling...</b><br />{feeling.mood} {feeling.face}{feeling.since && <span className="sm" style={{ float: 'right' }}>as of {feeling.since}</span>}
+                  <b className="jp feel-t" style={{ fontWeight: 400 }}>seven is feeling...</b><Mood dark={dark} />
                 </div>
               </Box>
               <Visitors />

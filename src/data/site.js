@@ -124,8 +124,8 @@ export const simpleSections = [
 // the message form is paused (it got something inappropriate). set to true to turn it back on.
 export const contactOpen = false
 
-// seven is feeling... change these whenever your mood does; 'since' shows when you last changed it
-export const feeling = { mood: 'cozy', face: '(っ˘ω˘ς )', since: '12.12' }
+// seven is feeling... comes from imood.com/users/<imood>, so change your mood there. mood and face only show if imood is down
+export const feeling = { imood: 'svnsvnsvn', mood: 'cozy', face: '(っ˘ω˘ς )' }
 
 export const links = {
   github: 'https://github.com/svnsvnsvn',
