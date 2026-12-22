@@ -5,6 +5,7 @@ import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
 import Visitors from './Visitors'
+import SleepyMe from './SleepyMe'
 
 const marquee = "welcome ♡ ようこそ！ ♡ nnọọ ♡ willkommen ♡ this is seven's little corner of the web ♡ please make yourself at home (*´▽`*) ♡ "
 
@@ -31,6 +32,7 @@ function RoomLayout({ children }) {
         <div className="page">
           <header>
           <div className="ban">
+            <SleepyMe />
             <div style={{ position: 'absolute', left: 24, top: 22 }}>
               <Link to="/" style={{ textDecoration: 'none' }} aria-label="svn7svn home"><Logo /></Link>
               <div className="jp tip" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, color: '#B4537A', margin: '6px 0 0 3px' }}>セブンのホームページ</div>

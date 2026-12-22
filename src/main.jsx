@@ -7,6 +7,7 @@ import App from './App.jsx'
 import './index.css'
 import './styles/room.css'
 import './styles/minimal.css'
+import './styles/sleepy.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

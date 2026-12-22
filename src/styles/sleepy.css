@@ -1,0 +1,11 @@
+/* the sleeping pixel Seven in the banner: her drawn dream bubbles breathe, and pop when she's poked */
+.sleepy-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sleepy{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:default;-webkit-tap-highlight-color:transparent}
+.dream-patch{position:absolute;pointer-events:none}
+.dream{position:absolute;pointer-events:none;transform-origin:70% 80%;animation:breathe 3.4s ease-in-out infinite}
+.dream.small{transform-origin:80% 90%;animation-delay:-.5s}
+.sleepy:hover~.dream{animation-duration:2.2s}
+.dream.pop{animation:pop .5s ease-out forwards,breathe 3.4s ease-in-out .9s infinite}
+@keyframes breathe{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2px,-4px) scale(1.1)}}
+@keyframes pop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.35);opacity:.9}55%{transform:scale(1.4);opacity:0}100%{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dream,.dream.pop{animation:none}}
