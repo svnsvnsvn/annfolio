@@ -15,13 +15,13 @@ function SleepyMe() {
   const [box, setBox] = useState(null)
   const [pokes, setPokes] = useState(0)
 
-  // the banner is background-size: cover, so work out where she lands for this banner size
+  // the banner covers its box and is pinned to the right so she never gets cropped out. work out where she lands
   useEffect(() => {
     const ban = ref.current && ref.current.parentElement
     if (!ban) return
     const measure = () => {
       const w = ban.clientWidth, h = ban.clientHeight, s = Math.max(w / IMG.w, h / IMG.h)
-      const ox = (w - IMG.w * s) / 2, oy = (h - IMG.h * s) / 2
+      const ox = w - IMG.w * s, oy = (h - IMG.h * s) / 2
       const rect = (r) => ({ left: ox + r.x * s, top: oy + r.y * s, width: r.w * s, height: r.h * s })
       const her = rect(HER)
       setBox({ her: { ...her, width: Math.min(her.width, w - her.left) }, patch: rect(PATCH), dreams: DREAMS.map((d) => ({ ...rect(d), cls: d.cls })) })

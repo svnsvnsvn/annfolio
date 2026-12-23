@@ -17,7 +17,7 @@ function Calendar() {
     <Box title={`${y}年 ${m + 1}月`}>
       <table className="cal" style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
-          <tr><th style={{ color: '#E795AB' }}>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th style={{ color: '#A9C4E4' }}>土</th></tr>
+          <tr><th className="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th className="sat">土</th></tr>
         </thead>
         <tbody>
           {weeks.map((wk, i) => (

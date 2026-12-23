@@ -119,6 +119,20 @@
 .room.dark .pat{background-color:#34467A;background-image:radial-gradient(#A9C4E4 2.3px,transparent 2.7px),radial-gradient(#F2D46B 1.5px,transparent 1.9px);border-color:#7F8FC2}
 .room.dark .feel{background:#1F2542!important;border-color:#F2B8C9!important}
 
+/* calendar weekends: deeper by day so they read on cream */
+.cal .sun{color:#AD4D73}
+.cal .sat{color:#4A6E9C}
+.room.dark .cal .sun{color:#F2B8C9!important}
+.room.dark .cal .sat{color:#A9C4E4!important}
+
+/* tablets: the page shrinks to fit, and the right column moves under the other two */
+@media (max-width:920px) and (min-width:721px){
+.room .page{width:auto;margin:0 10px}
+.room .cols{flex-wrap:wrap}
+.room .rcol{width:100%!important;columns:3;column-gap:10px}
+.room .rcol .box,.room .rcol .sprites{break-inside:avoid}
+}
+
 /* phones */
 @media (max-width:720px){
 .room .page{width:auto;margin:0 8px!important}
@@ -138,7 +152,7 @@
 .room .cov .poster .kind{font-size:9.5px;color:#93A86A}
 .room .nav a.on{font-weight:700}
 .room .bg{background:url(/img/gingham-blue.png);padding:22px 0 30px;min-height:100vh;box-sizing:border-box}
-.room .ban{position:relative;height:250px;background:#FFFBF4 url(/img/banner.jpg) center/cover no-repeat}
+.room .ban{position:relative;height:250px;background:#FFFBF4 url(/img/banner.jpg) right center/cover no-repeat}
 .room button.lk{background:none;border:0;padding:0;font:inherit;color:#B4537A;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:#E795AB;text-underline-offset:2px}
 .room.dark button.lk{color:#F2B8C9}
 .room .song .art img{width:100%;height:100%;object-fit:cover;display:block}
@@ -285,3 +299,6 @@
 .room .pdesc,.room .feel,.room .foot,.room .vis-note{font-size:11.5px!important}
 .room .shelf .sub,.room .fav .sub,.room .pfacts b{font-size:12.5px}
 }
+
+/* the smallest phones: a smaller logo so it doesn't run into her */
+@media (max-width:350px){.room .logo{font-size:25px!important}.room .ban .jp{font-size:11px!important}}
