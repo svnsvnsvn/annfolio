@@ -1,23 +1,5 @@
 # annfolio
 
-Personal portfolio website built with React and Vite.
+my little corner of the web, at [svn7svn.com](https://svn7svn.com)
 
 ![Toro Inoue](./public/toro_gifs/bits-8bits.gif)
-
-## Quick Start
-
-```bash
-npm install
-npm run dev
-```
-
-## Tech Stack
-
-- React + Vite
-- Custom CSS on a Tailwind reset
-- Spotify API
-- Vercel
-
----
-
-*Built with ❤️ and lots of Spotify*
