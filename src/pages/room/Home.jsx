@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import { works, notes, foods, wip } from '../../data/site'
-import Wip from '../../components/room/Wip'
 import { FoodPhoto } from './Food'
 
 function Home() {
@@ -29,16 +28,19 @@ function Home() {
         <div style={{ clear: 'both', border: 0, padding: 0 }} />
       </Box>
 
-      <Box title="notes + updates" innerClass="log">
-        <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
-        {wip.notes ? <Wip>notes are coming soon!</Wip> : notes.slice(0, 4).map((n) => (
-          <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
-        ))}
-        <div style={{ clear: 'both', border: 0, padding: 0 }} />
-      </Box>
+      {/* notes and yummy eats show up here once their wip flag in site.js is off */}
+      {!wip.notes && (
+        <Box title="notes + updates" innerClass="log">
+          <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
+          {notes.slice(0, 4).map((n) => (
+            <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
+          ))}
+          <div style={{ clear: 'both', border: 0, padding: 0 }} />
+        </Box>
+      )}
 
-      <Box title="yummy eats">
-        {wip.food ? <Wip>the first yummy eats are on their way!</Wip> : <>
+      {!wip.food && (
+        <Box title="yummy eats">
           <div className="foods">
             {foods.slice(0, 3).map((f) => (
               <Link key={f.slug} to={`/food/${f.slug}`}>
@@ -48,12 +50,8 @@ function Home() {
             ))}
           </div>
           <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">more yummy eats »</Link></div>
-        </>}
-      </Box>
-
-      <Box title="guestbook" innerClass="gb">
-        <Wip>the guestbook is still being built. check back soon!</Wip>
-      </Box>
+        </Box>
+      )}
     </>
   )
 }

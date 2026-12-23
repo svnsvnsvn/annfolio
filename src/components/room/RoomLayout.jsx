@@ -87,7 +87,7 @@ function RoomLayout({ children }) {
                 <div className="pfacts">
                   <b>now</b>MSCS candidate
                   <b>work</b>AI Software Engineer @ MITRE
-                  <b>into</b>ml security, mlops, security, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
+                  <b>into</b>ml security, mlops, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
                 </div>
                 <div className="feel" style={{ marginTop: 6, border: '1px dashed #E795AB', background: '#FFF6F8', padding: '3px 5px', textAlign: 'left', fontSize: 10 }}>
                   <b className="jp feel-t" style={{ fontWeight: 400 }}>seven is feeling...</b><Mood dark={dark} />
