@@ -31,8 +31,8 @@ export function ContactForm() {
   if (!contactOpen) {
     return (
       <p style={{ marginTop: 6 }}>
-        my message box is taking a little break (˘･_･˘) for now you can find me on{' '}
-        <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>.
+        my message box is taking a little break (˘･_･˘) for now you can email me at{' '}
+        <a href={`mailto:${links.email}`}>{links.email}</a>
       </p>
     )
   }

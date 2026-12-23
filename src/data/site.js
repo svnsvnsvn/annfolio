@@ -135,6 +135,7 @@ export const contactOpen = false
 export const feeling = { imood: 'svnsvnsvn', mood: 'cozy', face: '(っ˘ω˘ς )' }
 
 export const links = {
+  email: 'ubaka@purdue.edu',
   github: 'https://github.com/svnsvnsvn',
   linkedin: 'https://www.linkedin.com/in/helloworld7/'
 }
