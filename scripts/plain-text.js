@@ -12,9 +12,9 @@ const section = (title) => {
 }
 
 const sections = () => [
-  ['Work', section('WORK')],
-  ['Education', section('EDUCATION')],
-  ['Fellowships and leadership', section('FELLOWSHIPS + LEADERSHIP')],
+  ['Work', section('work')],
+  ['Education', section('education')],
+  ['Fellowships and leadership', section('fellowships + leadership')],
   ['Research', research.map((r) => ({
     name: r.title, url: r.paper || r.link, text: `${r.when}. ${r.desc}`
   }))],

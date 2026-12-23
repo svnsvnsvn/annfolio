@@ -38,7 +38,7 @@ export function SimpleWork() {
   if (!w) return <SimpleMissing />
   return (
     <section>
-      <h2>PROJECT</h2>
+      <h2>project</h2>
       <div className="row"><span style={{ fontWeight: 500 }}>{w.name}</span><span className="muted">{w.tag}</span></div>
       <img className="shot" src={w.wide || w.img} alt={`${w.name} screenshot`} />
       <p>{w.desc}</p>
@@ -57,7 +57,7 @@ export function SimpleNote() {
   if (!n) return <SimpleMissing />
   return (
     <section>
-      <h2>NOTE</h2>
+      <h2>note</h2>
       <div className="row"><span style={{ fontWeight: 500 }}>{n.t}</span><span className="muted">{n.d}</span></div>
       {n.body.map((p, k) => <p key={k}>{p}</p>)}
       <p className="mn-sub">follow new notes by <a href="/feed.xml">rss</a></p>
@@ -78,7 +78,7 @@ export function SimpleMissing() {
 export function SimpleContact() {
   return (
     <section>
-      <h2>LET&apos;S CONNECT</h2>
+      <h2>let&apos;s connect</h2>
       {contactOpen && <p className="mn-sub">leave me a message and i&apos;ll write back.</p>}
       <ContactForm />
     </section>

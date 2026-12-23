@@ -4,11 +4,6 @@ import { useTheme } from '../../context/hooks'
 import { links, wip } from '../../data/site'
 import spotifyService from '../../services/spotifyService'
 
-const sparkles = [
-  ['p', '7%', '9%', '0s'], ['y s', '18%', '34%', '-2s'], ['b', '9%', '68%', '-4s'], ['p s', '24%', '88%', '-1s'],
-  ['b s', '84%', '12%', '-3s'], ['p', '91%', '41%', '-5s'], ['y', '79%', '63%', '-1.5s'], ['b s', '93%', '86%', '-3.5s']
-]
-
 // A one-line "listening to" note for the footer; hidden when nothing comes back
 function Listening() {
   const [track, setTrack] = useState(null)
@@ -39,9 +34,6 @@ function SimpleLayout({ children }) {
   const dark = theme === 'dark'
   return (
     <div className={dark ? 'mn dark' : 'mn'}>
-      <div className="spk" aria-hidden="true">
-        {sparkles.map(([c, l, t, d], i) => <i key={i} className={c} style={{ left: l, top: t, animationDelay: d }} />)}
-      </div>
       <div className="wrap">
         <header style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>

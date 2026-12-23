@@ -2,12 +2,6 @@
 .mn{position:relative;overflow:hidden}
 .mn,.mn *{font-family:'Zen Maru Gothic',sans-serif}
 .mn h1,.mn h2{font-family:'DM Mono',monospace!important}
-.spk{position:absolute;inset:0;pointer-events:none;z-index:0}
-.spk i{position:absolute;width:10px;height:10px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.8 7 13 9.2 20 10C13 10.8 10.8 13 10 20C9.2 13 7 10.8 0 10C7 9.2 9.2 7 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.8 7 13 9.2 20 10C13 10.8 10.8 13 10 20C9.2 13 7 10.8 0 10C7 9.2 9.2 7 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.18;animation:tw 6s ease-in-out infinite}
-.spk i.p{background:#E795AB}.spk i.y{background:#F2D46B;opacity:.3}.spk i.b{background:#A9C4E4;opacity:.28}
-.spk i.s{width:7px;height:7px}
-@keyframes tw{0%,100%{transform:scale(.7);filter:opacity(.5)}50%{transform:scale(1);filter:opacity(1)}}
-@media (prefers-reduced-motion:reduce){.spk i{animation:none}}
 .mn .wrap{position:relative;z-index:1}
 .mn a{color:#4A3340;text-decoration-color:#E795AB;text-underline-offset:3px}.mn a:hover{color:#7A3D5C}
 .mn.dark{background:#1F2542!important;color:#EEF1FA!important}
@@ -20,8 +14,8 @@
 /* added for the build */
 .mn{min-height:100vh;box-sizing:border-box;background:#FFFDF9;color:#3B2F36;padding:72px 24px}
 .mn .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
-.mn h1{margin:0;font-size:28px;font-weight:500}
-.mn h2{margin:0;font-size:12px;letter-spacing:.12em;font-weight:700;color:#6B7F45}
+.mn h1{margin:0;font-size:28px;font-weight:500;word-spacing:-.3em}
+.mn h2{margin:0;font-size:17px;font-weight:500;word-spacing:-.3em;color:#647741}
 .mn .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;line-height:1.5}
 .mn .mn-sub{color:#5A4A53}
 .mn .muted{color:#7C6B74}
@@ -42,7 +36,7 @@
 .mn main{display:flex;flex-direction:column;gap:40px}
 /* on narrow screens a date wraps under its row: keep it snug so it reads as part of that row */
 .mn .row{row-gap:2px}
-/* section labels: a deeper sage so they're readable on cream */
-.mn h2{color:#647741}
 /* links inside sentences show their pink underline */
 .mn p a{text-decoration:underline;text-decoration-color:#E795AB}
+/* easier to tap on phones, without moving anything */
+@media (max-width:720px){.mn button.lk{padding:12px 4px;margin:-12px -4px}}

@@ -108,24 +108,24 @@ export const characters = [
 ]
 
 export const simpleSections = [
-  { title: 'WORK', rows: [
+  { title: 'work', rows: [
     { a: 'MITRE', b: 'TSAI engineer', when: 'up next' },
     { a: 'MITRE', b: 'AI software engineer', when: 'Jun 2026 to present' },
     { a: 'Dun & Bradstreet', b: 'AI security intern', when: 'Aug 2025 to May 2026' },
     { a: 'Abt Global', b: 'AI Studio fellow, power outage prediction with Break Through Tech', when: 'Aug to Dec 2025' },
     { a: 'Dun & Bradstreet', b: 'cybersecurity GRC engineering intern', when: 'Jun to Aug 2025' }
   ] },
-  { title: 'EDUCATION', rows: [
+  { title: 'education', rows: [
     { a: 'Purdue University', b: 'MS computer science, GEM Fellow', when: 'expected May 2028' },
     { a: 'Jacksonville University', b: 'BS computer science', when: 'May 2026' }
   ] },
-  { title: 'FELLOWSHIPS + LEADERSHIP', id: 'leadership', rows: [
+  { title: 'fellowships + leadership', id: 'leadership', rows: [
     { a: 'Break Through Tech AI at Cornell Tech', b: 'AI fellow', when: 'Jan 2025 to present' },
     { a: 'JU ACM', b: 'president', when: '2024 to 2026' }
   ] },
-  { title: 'RESEARCH', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
-  { title: 'PROJECTS', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
-  ...(wip.notes ? [] : [{ title: 'NOTES', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }])
+  { title: 'research', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
+  { title: 'projects', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
+  ...(wip.notes ? [] : [{ title: 'notes', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }])
 ]
 
 // the message form is paused (it got something inappropriate). set to true to turn it back on.
