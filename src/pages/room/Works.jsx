@@ -13,7 +13,7 @@ export function WorksList() {
       <div className="works" style={{ marginTop: 6 }}>
         {works.map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={w.img} alt={`${w.name} screenshot`} />
+            <img className="pic" src={w.thumb || w.img} alt={`${w.name} screenshot`} />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}

@@ -5,9 +5,10 @@
 // flip one to false once it has real things in it.
 export const wip = { food: true, notes: true, shelves: true }
 
+// thumb is an optional closer crop for the little pictures on home and works
 export const works = [
   {
-    slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg',
+    slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg', thumb: '/img/thumb-snare.jpg',
     desc: 'The Rental Listing Anomaly Detection Research Project. Developed a full stack ML system for detecting suspicious rental listings using an ensemble of Isolation Forest, DBSCAN, and Local Outlier Factor (LOF). Features web scraping, feature engineering (price ratios, geographic clustering, text analysis), and anomaly scoring for 2,100+ Florida listings.',
     used: 'Python, Scikit-learn, FastAPI, React, Selenium, BeautifulSoup, SQLite',
     hi: 'I liked taking it all the way from scraping real listings to a web app that flags the sketchy ones.',
@@ -36,8 +37,8 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   },
   {
-    slug: 'k4s', name: 'K4S Ment Care', what: 'mentorship tracker', img: '/img/work-k4s.jpg',
-    desc: 'A web based mentorship tracking system developed for Kumpin 4 Success, supporting underserved youth through structured mentorship programs. This semester long project was completed in collaboration with two other students. The system includes role based authentication, user management, service and section management, attendance tracking, and student enrollment. Built as part of The Sunflower Network initiative.',
+    slug: 'k4s', name: 'K4S Ment Care', what: 'mentorship tracker', img: '/img/work-k4s.jpg', thumb: '/img/thumb-k4s.jpg',
+    desc: 'A web based mentorship tracking system developed for Krumpin 4 Success, supporting underserved youth through structured mentorship programs. This semester long project was completed in collaboration with two other students. The system includes role based authentication, user management, service and section management, attendance tracking, and student enrollment. Built as part of The Sunflower Network initiative.',
     used: 'ASP.NET, C#',
     hi: 'It was fun, and it let me practice using the stack.',
     github: 'https://github.com/svnsvnsvn/K4S-System-Enhancement-Project', simple: 'mentorship tracker', tag: 'asp.net'
