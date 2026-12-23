@@ -9,6 +9,7 @@ function About() {
       <Crumb trail={[{ label: 'about me' }]} />
       <div className="post-t">hi, i&apos;m seven</div>
       <div className="sub">a little more</div>
+      <p>My name is Ann but I also go by my favorite number.</p>
       <p>I&apos;m an anime fan, I love baking, and lately I&apos;ve been getting into crocheting. I like building things, whether it&apos;s code, bread, or a blanket.</p>
     </Box>
   )

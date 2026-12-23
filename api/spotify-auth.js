@@ -23,9 +23,10 @@ export default async function handler(req, res) {
 
   // Check for admin access - simple protection
   const { key } = req.query;
-  const expectedKey = process.env.ADMIN_SECRET_KEY || 'default-dev-key-change-in-production';
-  
-  if (key !== expectedKey) {
+  const expectedKey = process.env.ADMIN_SECRET_KEY;
+
+  // no key set up means nobody gets in
+  if (!expectedKey || key !== expectedKey) {
     return res.status(403).json({ 
       error: 'Unauthorized access',
       hint: 'Admin key required'

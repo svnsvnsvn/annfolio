@@ -83,7 +83,7 @@ function RoomLayout({ children }) {
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
                 <div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" style={{ width: 146, display: 'block', margin: '0 auto' }} /></div>
                 <span className="pill"><span>seven</span></span>
-                <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>webmaster of this site. madeline cookie enjoyer</div>
+                <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. madeline cookie enjoyer</div>
                 <div className="pfacts">
                   <b>now</b>MSCS candidate
                   <b>work</b>AI Software Engineer @ MITRE

@@ -4,10 +4,13 @@ import { BrowserRouter } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { ThemeProvider } from './context/ThemeContext'
 import App from './App.jsx'
+import { openFrontDoor } from './frontDoor'
 import './index.css'
 import './styles/room.css'
 import './styles/minimal.css'
 import './styles/sleepy.css'
+
+openFrontDoor()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
