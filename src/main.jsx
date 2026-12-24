@@ -9,6 +9,8 @@ import './index.css'
 import './styles/room.css'
 import './styles/minimal.css'
 import './styles/sleepy.css'
+import './styles/pixels.css'
+import './styles/layout.css'
 
 openFrontDoor()
 

@@ -9,7 +9,7 @@ function Mood({ dark }) {
 
   if (failed) return <div>{feeling.mood} {feeling.face}</div>
 
-  const colors = dark ? 'fg-F2B8C9/bg-1F2542' : 'fg-AD4D73/bg-FFF6F8'
+  const colors = dark ? 'fg-F3C1D1/bg-394172' : 'fg-AD4D73/bg-FFF4F7'
   // Doubled so the pixels stay crisp; a mood too long for the box drops back to the gif's real size.
   const fit = (e) => {
     const { naturalWidth: w, naturalHeight: h, parentElement } = e.currentTarget

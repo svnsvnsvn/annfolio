@@ -1,12 +1,15 @@
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { characters, links, hasNewNote } from '../../data/site'
+import { links, hasNewNote } from '../../data/site'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
 import Visitors from './Visitors'
 import SleepyMe from './SleepyMe'
 import Mood from './Mood'
+import Peek from './Peek'
+import Blinkies from './Blinkies'
+import ColorOfTheDay from './ColorOfTheDay'
 
 const marquee = "welcome ♡ ようこそ！ ♡ nnọọ ♡ willkommen ♡ this is seven's little corner of the web ♡ please make yourself at home (*´▽`*) ♡ "
 
@@ -23,6 +26,12 @@ function Logo() {
 function RoomLayout({ children }) {
   const { theme, toggleTheme, toggleMode } = useTheme()
   const dark = theme === 'dark'
+  const { pathname } = useLocation()
+  const home = pathname === '/'
+  // the profile column is only on home and about, so shorter pages aren't left with a tall empty middle
+  const withMe = home || pathname === '/about'
+  // same reason: the player only goes where the middle is long enough to sit beside it
+  const hasPlayer = home || pathname.startsWith('/works')
   const nav = (to, label, extra) => (
     <NavLink to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>{label}{extra}</NavLink>
   )
@@ -31,12 +40,12 @@ function RoomLayout({ children }) {
     <div className={dark ? 'room dark' : 'room'}>
       <div className="bg">
         <div className="page">
-          <header>
+          <header className="hd">
           <div className="ban">
             <SleepyMe />
             <div style={{ position: 'absolute', left: 24, top: 22 }}>
               <Link to="/" style={{ textDecoration: 'none' }} aria-label="svn7svn home"><Logo /></Link>
-              <div className="jp tip" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, color: '#B4537A', margin: '6px 0 0 3px' }}>セブンのホームページ</div>
+              <div className="jp tip subname" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, margin: '6px 0 0 3px' }}>セブンのホームページ</div>
             </div>
           </div>
           <div className="strip">
@@ -46,15 +55,15 @@ function RoomLayout({ children }) {
             </div>
           </div>
 
-          <div style={{ background: '#4A3340', color: '#FFF6F8', overflow: 'hidden', height: 19, lineHeight: '19px', fontSize: 11 }}>
+          <div className="ribbon">
             <div className="mq pxf" aria-hidden="true">{marquee}{marquee}</div>
           </div>
           </header>
 
-          <div className="cols" style={{ display: 'flex', gap: 10, padding: '12px 12px 0', alignItems: 'flex-start' }}>
+          <div className={home ? 'cols even' : 'cols'}>
             <div className="lcol" style={{ width: 170, flex: 'none' }}>
               <nav className="navs" aria-label="site menu">
-              <Box title="sitely" innerClass="nav">
+              <Box title="wander" innerClass="nav">
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
               <Box title="personal" innerClass="nav">
@@ -68,50 +77,46 @@ function RoomLayout({ children }) {
                 <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
               </Box>
               </nav>
-              <aside className="lrest" aria-label="now playing">
+              {hasPlayer && <aside className="lrest" aria-label="now playing">
               <Box title="now playing"><NowPlaying /></Box>
-              <div className="sprites">
-                <img src="/img/punchy.png" alt="Punchy from Animal Crossing" style={{ width: 34 }} />
-                <img src="/img/bob.png" alt="Bob from Animal Crossing" style={{ width: 40 }} />
-              </div>
-              </aside>
+              {home && <Calendar />}
+              </aside>}
             </div>
 
             <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
-            <aside className="rcol" aria-label="about seven" style={{ width: 180, flex: 'none' }}>
+            {withMe && <aside className="rcol" aria-label="about seven" style={{ width: 180, flex: 'none' }}>
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
-                <div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" style={{ width: 146, display: 'block', margin: '0 auto' }} /></div>
-                <span className="pill"><span>seven</span></span>
+                <div className="ruffle"><div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" /></div></div>
+                <b className="jp myname">seven</b>
                 <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. madeline cookie enjoyer</div>
                 <div className="pfacts">
                   <b>now</b>MSCS candidate
                   <b>work</b>AI Software Engineer @ MITRE
                   <b>into</b>ml security, mlops, human centered design, drawing, color theory, anime, creative coding, kaomoji, cute everything, food
                 </div>
-                <div className="feel" style={{ marginTop: 6, border: '1px dashed #E795AB', background: '#FFF6F8', padding: '3px 5px', textAlign: 'left', fontSize: 10 }}>
+                <div className="feel">
                   <b className="jp feel-t" style={{ fontWeight: 400 }}>seven is feeling...</b><Mood dark={dark} />
                 </div>
               </Box>
-              <Visitors />
-              <Calendar />
-              <Box title="favorite characters">
-                <div className="chars">
-                  {characters.map((c) => (
-                    <figure key={c.name}><img className="pic" src={c.img} alt={c.alt} /><figcaption>{c.name}</figcaption></figure>
-                  ))}
-                </div>
-              </Box>
-              <div className="sprites">
-                <img src="/img/miffy-lamp.png" alt="Miffy lamp" style={{ width: 44 }} />
-                <img src="/img/korilakkuma.png" alt="Korilakkuma" style={{ width: 44 }} />
-              </div>
-            </aside>
+              {home && <ColorOfTheDay />}
+            </aside>}
           </div>
 
-          <footer className="foot" style={{ margin: '4px 12px 0', padding: '8px 0 12px', borderTop: '1px dashed #E795AB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7A6B5B' }}>
-            <span className="muted">© 2026 svn7svn, drawings by me</span>
-            <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" style={{ width: 30, height: 30 }} />
+          {withMe && <div className="shelf-row">
+            <Box title="blinkies"><Blinkies /></Box>
+            <Peek name="sheep" width="230" height="20"><Visitors /></Peek>
+          </div>}
+
+          <footer className="foot">
+            <div className="friends">
+              <img src="/img/miffy-lamp.png" alt="Miffy lamp" width="44" />
+              <img src="/img/korilakkuma.png" alt="Korilakkuma" width="44" />
+              <img src="/img/punchy.png" alt="Punchy from Animal Crossing" width="34" />
+              <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
+              <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
+            </div>
+            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a></span>
           </footer>
         </div>
       </div>

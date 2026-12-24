@@ -1,16 +1,25 @@
 import { Link } from 'react-router-dom'
 import Box from '../../components/room/Box'
+import Characters from '../../components/room/Characters'
+import Peek from '../../components/room/Peek'
+import PixelGif from '../../components/room/PixelGif'
+import { useTheme } from '../../context/hooks'
 import { works, notes, foods, wip } from '../../data/site'
 import { FoodPhoto } from './Food'
 
 function Home() {
+  const night = useTheme().theme === 'dark'
   return (
     <>
       <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue cheering" style={{ width: 96, flex: 'none' }} />
         <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while (๑˃ᴗ˂)ﻭ</div>
+        {night
+          ? <PixelGif key="night" name="good-night" className="hello" alt="good night" width="130" height="94" />
+          : <PixelGif key="day" name="hello" className="hello" alt="hello" width="130" height="109" />}
       </Box>
 
+      <Peek name="peekers" width="240" height="20">
       <Box title="recent works" innerClass="works">
         {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
@@ -20,13 +29,16 @@ function Home() {
         ))}
         {works.length > 6 && <div style={{ gridColumn: '1 / -1', textAlign: 'right' }}><Link to="/works">see all works »</Link></div>}
       </Box>
+      </Peek>
 
+      <Peek name="puppies" width="83" height="20">
       <Box title="research corner" innerClass="log">
         <img className="pic r" src="/img/spongebob-wave.gif" alt="SpongeBob waving" style={{ width: 110 }} />
         <div><b>2026</b>Florida work zone crash analysis: <a href="https://doi.org/10.1061/9780784486993.087" target="_blank" rel="noreferrer">published at CRC 2026</a>, plus a 1st place poster at the JU Research Symposium</div>
         <div style={{ border: 0 }}><b>2024</b>Adversarial evaluation of YOLO-P for self-driving (Mid-SURE)</div>
         <div style={{ clear: 'both', border: 0, padding: 0 }} />
       </Box>
+      </Peek>
 
       {/* notes and yummy eats show up here once their wip flag in site.js is off */}
       {!wip.notes && (
@@ -52,6 +64,8 @@ function Home() {
           <div style={{ textAlign: 'right', paddingTop: 4 }}><Link to="/food">more yummy eats »</Link></div>
         </Box>
       )}
+
+      <Characters />
     </>
   )
 }

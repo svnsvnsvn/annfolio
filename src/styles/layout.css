@@ -1,0 +1,121 @@
+/* The cute side is one big bed: a gingham blanket, a lace edged sheet on top
+   and clouds along the bottom. Night mode is the same bed with the lights off,
+   so both share every shape and only these colors change. */
+.room{
+--blanket:#DCE8F6;--check:rgba(160,190,226,.3);--sheet:#FDF0F4;--quilt:#F8DDE5;
+--paper:#FFFDFC;--line:#F0C6D2;--bar:#FCE3EA;--barcheck:rgba(236,160,181,.27);--title:#A5476B;--halo:#fff;
+--ink:#4F3A46;--soft:#7B6470;--pink:#AD4D73;--tint:#FFF4F7;--dots:#F2D3DC;
+--lace:url(/img/bed/lace-day.png);--trim:url(/img/bed/trim-day.png);--bow:url(/img/bed/bow-day.png);
+--puff:#FFFAFB;--clouds:url(/img/bed/clouds-day.png);--puffs:url(/img/bed/puffs-day.png);
+color:var(--ink)}
+.room.dark{
+--blanket:#2B3259;--check:rgba(92,103,158,.22);--sheet:#3B4374;--quilt:#454E83;
+--paper:#313866;--line:#5A649B;--bar:#454D84;--barcheck:rgba(120,130,190,.2);--title:#F3C1D1;--halo:#2F3663;
+--ink:#E4E7F6;--soft:#B7BFE0;--pink:#F3C1D1;--tint:#394172;--dots:#4D568D;
+--lace:url(/img/bed/lace-night.png);--trim:url(/img/bed/trim-night.png);--bow:url(/img/bed/bow-night.png);
+--puff:#59639B;--clouds:url(/img/bed/clouds-night.png);--puffs:url(/img/bed/puffs-night.png);
+color:var(--ink)}
+
+/* the blanket */
+.room .bg,.room.dark .bg{position:relative;z-index:0;padding:30px 0 46px;background-color:var(--blanket)!important;background-blend-mode:normal;
+background-image:linear-gradient(var(--check) 50%,transparent 50%),linear-gradient(90deg,var(--check) 50%,transparent 50%);background-size:24px 24px}
+.room .bg::before{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;z-index:-1;background:var(--clouds) center bottom repeat-x;image-rendering:pixelated;pointer-events:none}
+
+/* the sheet */
+.room .page,.room.dark .page{position:relative;box-sizing:border-box;width:940px;overflow:visible;border:12px solid transparent;border-image:var(--lace) 12 round;border-radius:0;padding:4px;image-rendering:auto;
+background:radial-gradient(var(--quilt) 1px,transparent 1.5px) 0 0/10px 10px content-box,linear-gradient(var(--sheet),var(--sheet)) content-box,linear-gradient(var(--sheet),var(--sheet)) padding-box}
+.room .hd,.room.dark .hd{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.room.dark .ban{background-image:url(/img/banner-night.jpg);background-color:#363E6B}
+.room.dark .dream-patch{display:none}
+.room.dark .dream{filter:brightness(0) invert(.82)}
+.room .subname{color:var(--pink)}
+.room .strip,.room.dark .strip{background:var(--paper);border-color:var(--line)}
+.room .modes,.room.dark .modes{color:var(--soft)}
+.room .ribbon{background:var(--bar);color:var(--title);border-top:1px solid var(--line);overflow:hidden;height:20px;line-height:20px;font-size:11px}
+
+/* every box is the same pillowcase: bow, title, lace */
+.room .box,.room.dark .box{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0;margin-bottom:10px;overflow:hidden}
+.room .bar,.room.dark .bar{position:relative;margin:0;border:0;border-radius:0;padding:5px 6px 13px;font-size:13px;font-weight:400;line-height:18px;color:var(--title);
+background:var(--trim) left bottom repeat-x,linear-gradient(var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(90deg,var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,var(--bar);
+background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelated}
+.room .bar{background-clip:border-box}
+.room .bar span,.room.dark .bar span{background:none;padding:0;color:inherit;text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo),1px 1px var(--halo),-1px -1px var(--halo),1px -1px var(--halo),-1px 1px var(--halo)}
+.room .bar span::before{content:'';display:inline-block;width:11px;height:7px;margin-right:7px;vertical-align:2px;background:var(--bow) no-repeat;image-rendering:pixelated}
+.room .inner{padding:7px 9px 9px}
+.room .nav a{padding:1px 0}
+
+.room .pic,.room.dark .pic{border-color:var(--line);background:var(--paper);border-radius:2px}
+.room .muted,.room .cap,.room .works span,.room .chars figcaption,.room .cal th,.room .sm,.room .crumb,.room .vis-note,
+.room.dark .muted,.room.dark .cap,.room.dark .works span,.room.dark .chars figcaption,.room.dark .cal th,.room.dark .sm,.room.dark .crumb,.room.dark .vis-note{color:var(--soft)!important}
+.room .dig,.room.dark .dig{background:var(--tint);color:var(--pink);border-color:var(--line)}
+.room .log div,.room .gb div,.room.dark .log div,.room.dark .gb div{border-color:var(--dots)}
+.room .feel,.room.dark .feel{margin-top:7px;border:1px solid var(--line)!important;border-radius:3px;background:var(--tint)!important;padding:4px 6px;text-align:left;font-size:10px}
+.room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
+
+/* the lights are off for the pictures too */
+.room.dark .works img,.room.dark .chars img,.room.dark .np-hero img,.room.dark .log img,.room.dark .blinkies img,.room.dark .friends img,.room.dark .inner>img,.room.dark .inner>picture img,.room.dark .cotd-top img,.room.dark .peek>picture img,.room.dark .ruffle::after{filter:brightness(.9) saturate(.94)}
+.room.dark .works a:hover img{filter:none}
+
+/* now playing */
+.room .np-deck,.room.dark .np-deck{background:var(--bar);border-color:var(--line);border-radius:5px;box-shadow:none}
+.room.dark .np-deck::before,.room.dark .np-deck::after{display:none}
+.room .np-lcd,.room.dark .np-lcd{background:var(--paper);border-color:var(--line);box-shadow:none;color:var(--pink)}
+.room .np-eq b,.room.dark .np-eq b{background:var(--pink)}
+.room .np-disc,.room.dark .np-disc{border-color:var(--line);box-shadow:none}
+.room .np-keys>*,.room.dark .np-keys>*{background:var(--paper);border-color:var(--line);color:var(--pink);box-shadow:none}
+.room .np-foot,.room.dark .np-foot{color:var(--title);text-shadow:none}
+.room .np-sticker{box-shadow:none}
+.room.dark .np-sticker{filter:brightness(.88)}
+
+.room .cols{display:flex;gap:10px;padding-top:10px;align-items:flex-start}
+.room .lcol{width:180px!important;flex:none}
+.room .rcol{width:196px!important;flex:none}
+.room .cols>main{flex:1;min-width:0}
+.room .chars{grid-template-columns:repeat(6,1fr);gap:7px}
+
+.room .shelf-row{display:grid;grid-template-columns:1fr 250px;gap:10px;align-items:stretch}
+.room .shelf-row .box{height:100%;box-sizing:border-box;margin:0}
+.room .shelf-row{padding-top:18px}
+.room .shelf-row .peek{position:relative;margin:0}
+.room .shelf-row .peek>picture{position:absolute;left:0;right:0;bottom:100%}
+
+/* columns end on the same line, and the last box takes up the slack */
+@media (min-width:921px){
+.room .even{align-items:stretch}
+.room .even>*,.room .even .lrest{display:flex;flex-direction:column}
+.room .even .lrest{flex:1}
+.room .even .lrest>:last-child,.room .even>main>:last-child,.room .even>.rcol>:last-child{flex:1}
+.room .even>.rcol>:last-child{display:flex;flex-direction:column}
+.room .even .cotd{flex:1;display:flex;flex-direction:column}
+.room .even .cotd-top{flex:1}
+.room .even .cotd-main{height:auto;align-self:stretch}
+}
+
+/* everybody stands in the clouds at the end of the sheet */
+.room .foot,.room.dark .foot{position:relative;margin:0 -4px -4px;padding:118px 16px 12px;border:0;font-size:10px;color:var(--soft);
+background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var(--puff),var(--puff)) 0 142px no-repeat;image-rendering:pixelated}
+.room .foot>.muted{position:relative;display:block;text-align:center;line-height:1.7}
+.room .friends{position:absolute;left:0;right:0;top:18px;display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.room .friends img{display:block;image-rendering:auto}
+
+@media (max-width:960px) and (min-width:721px){
+.room .page{width:auto!important;margin:0 12px}
+}
+@media (max-width:920px) and (min-width:721px){
+.room .rcol{width:100%!important;columns:auto;order:3;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.room .rcol .box{display:flex;flex-direction:column;margin:0}
+.room .rcol .cotd{flex:1;display:flex;flex-direction:column}
+.room .rcol .cotd-top{flex:1}
+.room .rcol .cotd-main{height:auto;align-self:stretch}
+}
+@media (max-width:720px){
+.room .page{margin:0 6px!important;padding:2px;width:auto!important}
+.room .bg{padding-top:12px!important}
+.room .lcol,.room .rcol{width:auto!important}
+.room .chars{grid-template-columns:repeat(3,1fr)}
+.room .shelf-row{grid-template-columns:1fr;row-gap:28px}
+.room .friends{gap:8px}
+}
+
+/* a softer blue behind the portrait at night so her hair still shows */
+.room.dark .ruffle .pat{background-color:#6373AE;background-image:radial-gradient(#8E9CCF 2.3px,transparent 2.7px),radial-gradient(#8E9CCF 1.5px,transparent 1.9px)}

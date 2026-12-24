@@ -1,0 +1,39 @@
+/* Little pixel graphics: the ruffle, the puppies, the blinkie and the about me title */
+
+/* the ruffle is drawn at twice this size, so it stays crisp on sharp screens */
+.room .ruffle{position:relative;width:172px;height:222px;margin:0 calc(50% - 86px) 6px}
+.room .ruffle .pat{position:absolute;inset:13px;border:0;padding:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.room .ruffle .pat img{display:block;width:138px}
+.room .ruffle::after{content:'';position:absolute;inset:0;background:url(/img/pixels/ruffle.png) 0 0/100% 100%;pointer-events:none}
+
+/* little ones that sit on the top edge of a box */
+.room .peek{break-inside:avoid;margin-top:-4px}
+.room .peek>picture>img{display:block;margin:0 auto -1px}
+
+.room .blinkies{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:5px;margin:2px 0 10px;break-inside:avoid}
+.room .blinkies img{display:block}
+
+.room .inner>picture{flex:none}
+.room .hello{display:block;width:112px;height:auto}
+.room .box .blinkies{margin:0;gap:7px 7px}
+
+.room .cotd{text-align:center}
+.room .cotd-top{display:flex;gap:6px;align-items:flex-end;margin-bottom:4px}
+.room .cotd button{padding:0;border:1px solid var(--line);border-radius:5px;cursor:pointer;transition:transform .15s ease}
+.room .cotd button:hover{transform:translateY(-2px)}
+.room .cotd button:focus-visible{outline:2px dashed #AD4D73;outline-offset:2px}
+.room .cotd-main{flex:1;height:55px}
+.room .cotd b{display:block;font-weight:400;font-size:13px;color:var(--pink)}
+.room .cotd-hex{font-family:'DotGothic16',monospace;font-size:11px}
+.room .cotd-with{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:4px;font-size:10.5px;color:var(--soft)}
+.room .cotd-with button{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.room .cotd button{transition:none}}
+@media (max-width:720px){
+.room .hello{width:96px;height:auto}
+.room .cotd-with button{width:32px;height:32px}
+}
+
+/* the about me letters take the place of the title in the bar */
+.room .titled .bar{padding-bottom:15px}
+.room .titled .bar span::before{display:none}
+.room .titled .bar img{display:block;margin:0 auto}
