@@ -37,3 +37,15 @@
 .room .titled .bar{padding-bottom:15px}
 .room .titled .bar span::before{display:none}
 .room .titled .bar img{display:block;margin:0 auto}
+
+/* where the color and its name come from: a little tag on the swatch when you hover, always there on phones */
+.room .cotd-top{position:relative}
+.room .cotd-from{position:absolute;left:7px;right:7px;bottom:7px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:8px;padding:4px 6px;font-size:10px;line-height:1.5;color:var(--soft);background:var(--paper);border-radius:3px;opacity:0;transition:opacity .15s ease}
+.room .cotd-top:hover .cotd-from,.room .cotd-top:focus-within .cotd-from{opacity:1}
+@media (hover:none){
+.room .cotd{display:flex;flex-direction:column}
+.room .cotd-top{display:contents}
+.room .cotd-main{flex:none;height:64px;margin-bottom:5px}
+.room .cotd-from{position:static;order:9;padding:8px 0 0;background:none;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.room .cotd-from{transition:none}}

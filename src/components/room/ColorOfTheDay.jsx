@@ -1,11 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Box from './Box'
-import { colorFor, friends } from '../../data/colors'
+import { colorFor, friends, nameFor } from '../../data/colors'
 
-// click any color to copy its code
+// click any color to copy its code, hover to see where it comes from
 function ColorOfTheDay() {
-  const { name, hex } = colorFor(new Date())
+  const [today] = useState(() => new Date())
+  const hex = colorFor(today)
+  const [name, setName] = useState('')
   const [copied, setCopied] = useState('')
+
+  useEffect(() => {
+    let alive = true
+    nameFor(today).then((n) => alive && setName(n)).catch(() => {})
+    return () => { alive = false }
+  }, [today])
 
   const copy = (c) => navigator.clipboard?.writeText(c).then(() => {
     setCopied(c)
@@ -13,11 +21,15 @@ function ColorOfTheDay() {
   }).catch(() => {})
 
   return (
-    <Box title="today's crayon" innerClass="cotd">
+    <Box title="color of the day" innerClass="cotd">
       <div className="cotd-top">
         <button className="cotd-main" style={{ background: hex }} onClick={() => copy(hex)} aria-label={`copy ${name} ${hex}`} />
+        <div className="cotd-from">
+          <span>color from <a href="https://github.com/druewilding/daily-color" target="_blank" rel="noreferrer">daily-color</a></span>
+          <span>name from <a href="https://github.com/meodai/color-names" target="_blank" rel="noreferrer">color-names</a></span>
+        </div>
       </div>
-      <b className="jp">{name}</b>
+      <b className="jp">{name || '\u00a0'}</b>
       <span className="cotd-hex" role="status">{copied ? `copied ${copied}` : hex}</span>
       <div className="cotd-with">
         goes with
