@@ -154,7 +154,7 @@ function Ds({ things, broken, retry }) {
               </button>
             ))}
             {!list.length && <p className="ds-none">
-              {broken ? <>couldn&apos;t load my shelves<br /><button className="lk" onClick={retry}>try again</button></> : !things ? 'loading' : shelf === 'all' ? 'still stocking my shelves (・ω・)' : 'nothing on this shelf yet'}
+              {broken ? <>couldn&apos;t load my shelves<br /><button className="lk" onClick={retry}>try again</button></> : !things ? 'loading' : shelf === 'all' ? <>still stocking my shelves<br />(・ω・)</> : 'nothing on this shelf yet'}
             </p>}
           </div>
         </div>

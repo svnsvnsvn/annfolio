@@ -109,6 +109,7 @@ background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*
 background:linear-gradient(var(--heart),var(--heart)) 0 0/11px 3px,linear-gradient(var(--heart),var(--heart)) 0 0/3px 11px,linear-gradient(var(--heart),var(--heart)) 100% 0/11px 3px,linear-gradient(var(--heart),var(--heart)) 100% 0/3px 11px,linear-gradient(var(--heart),var(--heart)) 0 100%/11px 3px,linear-gradient(var(--heart),var(--heart)) 0 100%/3px 11px,linear-gradient(var(--heart),var(--heart)) 100% 100%/11px 3px,linear-gradient(var(--heart),var(--heart)) 100% 100%/3px 11px;background-repeat:no-repeat}
 .room .ds-ic:focus-visible{outline:0}
 @keyframes nudge{50%{inset:-7px}}
+.room .ds-none{grid-column:1/-1;margin:14px 0 0;text-align:center;color:var(--soft);font-size:14px;line-height:1.7}
 .room .ds-none .lk{min-height:44px;color:var(--pink);font-weight:700}
 
 @container dsfit (max-width:600px){
