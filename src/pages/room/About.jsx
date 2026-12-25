@@ -11,8 +11,8 @@ function About() {
     <>
     <Box level={1} className="titled" title={<PixelGif name="about-me" alt="about me" width="153" height="31" />}>
       <Crumb trail={[{ label: 'about me' }]} />
-      <div className="post-t">hi, i&apos;m seven</div>
-      <div className="sub">a little more</div>
+      <h2 className="post-t">hi, i&apos;m seven</h2>
+      <h2 className="sub">a little more</h2>
       <p>My name is Ann but I also go by my favorite number.</p>
       <p>I&apos;m an anime fan, I love baking, and lately I&apos;ve been getting into crocheting. I like building things, whether it&apos;s code, bread, or a blanket.</p>
     </Box>

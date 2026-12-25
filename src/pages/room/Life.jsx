@@ -34,9 +34,9 @@ function Life() {
   return (
     <Box level={1} title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
-      <div className="post-t">what i&apos;m watching, playing and listening to</div>
+      <h2 className="post-t">what i&apos;m watching, playing and listening to</h2>
       <Ds things={things} broken={broken} retry={stock} />
-      <div className="sub">recently played <span className="sm">from spotify</span></div>
+      <h2 className="sub">recently played <span className="sm">from spotify</span></h2>
       {songs === null && <div className="sm">loading…</div>}
       {songs && songs.length === 0 && <div className="sm">nothing to show right now</div>}
       {songs && songs.map((s, k) => {

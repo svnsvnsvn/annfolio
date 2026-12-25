@@ -1,5 +1,7 @@
 import Box from './Box'
 
+const names = [['日', 'Sunday', 'sun'], ['月', 'Monday'], ['火', 'Tuesday'], ['水', 'Wednesday'], ['木', 'Thursday'], ['金', 'Friday'], ['土', 'Saturday', 'sat']]
+
 // This month's calendar, with today circled in butter yellow
 function Calendar() {
   const now = new Date()
@@ -14,14 +16,14 @@ function Calendar() {
   const todayStyle = { display: 'inline-block', width: 15, height: 15, lineHeight: '15px', borderRadius: '50%', background: '#F2D46B', color: '#4A3340', fontWeight: 'bold' }
 
   return (
-    <Box title={`${y}年 ${m + 1}月`}>
+    <Box title={`${y}年 ${m + 1}月`} says={now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}>
       <table className="cal" style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
-          <tr><th className="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th className="sat">土</th></tr>
+          <tr>{names.map(([kanji, day, look]) => <th key={day} scope="col" className={look} aria-label={day}>{kanji}</th>)}</tr>
         </thead>
         <tbody>
           {weeks.map((wk, i) => (
-            <tr key={i}>{wk.map((d, j) => <td key={j}><span style={d === now.getDate() ? todayStyle : undefined}>{d}</span></td>)}</tr>
+            <tr key={i}>{wk.map((d, j) => <td key={j} aria-current={d === now.getDate() ? 'date' : undefined}><span style={d === now.getDate() ? todayStyle : undefined}>{d}</span></td>)}</tr>
           ))}
         </tbody>
       </table>

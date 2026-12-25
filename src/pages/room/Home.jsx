@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Characters from '../../components/room/Characters'
+import Kao from '../../components/room/Kao'
 import Peek from '../../components/room/Peek'
 import PixelGif from '../../components/room/PixelGif'
 import { useTheme } from '../../context/hooks'
@@ -12,18 +13,18 @@ function Home() {
   return (
     <>
       <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
-        <img src="/img/toro-cheer.png" alt="Toro Inoue cheering" style={{ width: 96, flex: 'none' }} />
-        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while (๑˃ᴗ˂)ﻭ</div>
+        <img src="/img/toro-cheer.png" alt="Toro Inoue, a white cat, cheering with both arms up" style={{ width: 96, flex: 'none' }} />
+        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while <Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
         {night
-          ? <PixelGif key="night" name="good-night" className="hello" alt="good night" width="130" height="94" />
-          : <PixelGif key="day" name="hello" className="hello" alt="hello" width="130" height="109" />}
+          ? <PixelGif key="night" name="good-night" className="hello" alt="a little white bear in a blue nightcap hugging a pillow, with a sign that says good night" width="130" height="94" />
+          : <PixelGif key="day" name="hello" className="hello" alt="a pink bunny with a flowery sign that says hello" width="130" height="109" />}
       </Box>
 
       <Peek name="peekers" width="240" height="20">
       <Box title="recent works" innerClass="works">
         {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt={`${w.name} screenshot`} />
+            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}

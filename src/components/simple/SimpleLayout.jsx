@@ -38,7 +38,7 @@ function SimpleLayout({ children }) {
         <header style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none' }}>
-              <img src="/img/portrait-bow.png" alt="Seven's self-portrait with a pink bow" style={{ width: 60, height: 'auto' }} />
+              <img src="/img/portrait-bow.png" alt="Seven's drawing of herself with glasses and a pink bow" style={{ width: 60, height: 'auto' }} />
               <h1>ann ubaka</h1>
             </Link>
             <span style={{ display: 'flex', gap: 14 }}>
@@ -50,7 +50,7 @@ function SimpleLayout({ children }) {
             <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{!wip.notes && <Link to="/#notes">notes</Link>}<Link to="/contact">let&apos;s connect</Link>
           </nav>
         </header>
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <footer>
           <a href={links.github} target="_blank" rel="noreferrer">github</a>
           <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>

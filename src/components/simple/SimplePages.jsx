@@ -41,8 +41,8 @@ export function SimpleWork() {
   return (
     <section>
       <h2>project</h2>
-      <div className="row"><span style={{ fontWeight: 500 }}>{w.name}</span><span className="muted">{w.tag}</span></div>
-      <img className="shot" src={(night && w.night) || w.wide || w.img} alt={`${w.name} screenshot`} />
+      <div className="row"><h3 style={{ fontWeight: 500 }}>{w.name}</h3><span className="muted">{w.tag}</span></div>
+      <img className="shot" src={(night && w.night) || w.wide || w.img} alt={(night && w.nightAlt) || w.alt} />
       <p>{w.desc}</p>
       <p className="mn-sub">used: {w.used}</p>
       {w.github && <p><a href={w.github} target="_blank" rel="noreferrer">see the code on github</a></p>}
@@ -60,7 +60,7 @@ export function SimpleNote() {
   return (
     <section>
       <h2>note</h2>
-      <div className="row"><span style={{ fontWeight: 500 }}>{n.t}</span><span className="muted">{n.d}</span></div>
+      <div className="row"><h3 style={{ fontWeight: 500 }}>{n.t}</h3><span className="muted">{n.d}</span></div>
       {n.body.map((p, k) => <p key={k}>{p}</p>)}
       <p className="mn-sub">follow new notes by <a href="/feed.xml">rss</a></p>
       <p><Link to="/#notes">back</Link></p>

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { onShelf, shelves, spots } from '../../data/shelf'
 import { sound } from '../../sounds'
+import Kao from './Kao'
 import { Arrow, Art, Gif, Hearts, Pix } from './ShelfBits'
 
 const ring = shelves.map(([name]) => name)
@@ -135,15 +136,23 @@ function Ds({ things, broken, retry }) {
   )
   const asleep = on ? {} : { inert: '' }
 
+  // what screen readers hear when something on the ds changes. the clock stays out of it, or it'd talk every minute
+  const t = list[at]
+  const count = `${list.length} ${list.length === 1 ? 'thing' : 'things'}`
+  const says = !on ? 'the ds is off'
+    : t ? `${t.name}. ${t.kind}, ${spots[t.spot]}.${t.hearts ? ` ${t.hearts} out of 5 hearts.` : ''} ${t.why || ''}`
+      : things ? `${shelves[ring.indexOf(shelf)][1]} shelf, ${count}` : ''
+
   return (
     <div className="ds-fit">
       <div className={on ? 'ds' : 'ds off'} role="group" aria-label="a pink ds with my shelves on it" onKeyDown={onKeyDown}>
-        <div className="ds-scr ds-top" aria-live="polite" {...asleep}>
+        <p className="s-hush" role="status">{says}</p>
+        <div className="ds-scr ds-top" {...asleep}>
           {at < 0 ? <Room onLamp={lamp} onTv={surprise} /> : <Card key={picked} t={list[at]} />}
         </div>
         <div className="ds-scr ds-low" {...asleep}>
           <div className="ds-shelf">
-            <button aria-label="last shelf" onClick={() => turn(-1)}><Arrow left /></button>
+            <button aria-label="previous shelf" onClick={() => turn(-1)}><Arrow left /></button>
             <span><Pix name={shelf} />{shelves[ring.indexOf(shelf)][1]}</span>
             <button aria-label="next shelf" onClick={() => turn(1)}><Arrow /></button>
           </div>
@@ -154,7 +163,7 @@ function Ds({ things, broken, retry }) {
               </button>
             ))}
             {!list.length && <p className="ds-none">
-              {broken ? <>couldn&apos;t load my shelves<br /><button className="lk" onClick={retry}>try again</button></> : !things ? 'loading' : shelf === 'all' ? <>still stocking my shelves<br />(・ω・)</> : 'nothing on this shelf yet'}
+              {broken ? <>couldn&apos;t load my shelves<br /><button className="lk" onClick={retry}>try again</button></> : !things ? 'loading' : shelf === 'all' ? <>still stocking my shelves<br /><Kao>(・ω・)</Kao></> : 'nothing on this shelf yet'}
             </p>}
           </div>
         </div>
@@ -163,7 +172,7 @@ function Ds({ things, broken, retry }) {
         </div>
         {key('top', 'X, pick something for me', awake(surprise), 'X')}
         {key('right', 'A, next shelf', awake(() => turn(1)), 'A')}
-        {key('left', 'Y, last shelf', awake(() => turn(-1)), 'Y')}
+        {key('left', 'Y, previous shelf', awake(() => turn(-1)), 'Y')}
         {key('bottom', 'B, back to the clock', awake(home), 'B')}
         {key('start', 'start, turn it on or off', power, 'START')}
         {key('select', 'select, day or night', lamp, 'SELECT')}

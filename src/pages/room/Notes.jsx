@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import Kao from '../../components/room/Kao'
 import { notes, wip } from '../../data/site'
 import Wip from '../../components/room/Wip'
 import NotFound from './NotFound'
@@ -9,7 +10,7 @@ export function NotesList() {
   return (
     <Box level={1} title="notes" innerClass="log">
       <Crumb trail={[{ label: 'notes' }]} />
-      {wip.notes && <Wip>my notes are still being written. check back soon (｡•̀ᴗ-)✧</Wip>}
+      {wip.notes && <Wip>my notes are still being written. check back soon <Kao>(｡•̀ᴗ-)✧</Kao></Wip>}
       {!wip.notes && notes.map((n) => (
         <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
       ))}
@@ -34,7 +35,7 @@ function Note() {
   return (
     <Box level={1} title="notes">
       <Crumb trail={[{ label: 'notes', to: '/notes' }, { label: N.d }]} />
-      <div className="post-t">{N.t}</div>
+      <h2 className="post-t">{N.t}</h2>
       <div className="post-d">{N.d}</div>
       {N.pic && <img className="pic r" src={N.pic.src} alt={N.pic.alt} style={{ width: 120 }} />}
       {N.body.map((p, k) => <p key={k}>{p}</p>)}

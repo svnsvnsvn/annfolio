@@ -57,7 +57,7 @@ function RoomLayout({ children }) {
             <SleepyMe />
             <div style={{ position: 'absolute', left: 24, top: 22 }}>
               <Link to="/" style={{ textDecoration: 'none' }} aria-label="svn7svn home"><Logo /></Link>
-              <div className="jp tip subname" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, margin: '6px 0 0 3px' }}>セブンのホームページ</div>
+              <div className="jp tip subname" role="img" aria-label="seven's homepage, written in japanese" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, margin: '6px 0 0 3px' }}>セブンのホームページ</div>
             </div>
           </div>
           <div className="strip">
@@ -96,11 +96,11 @@ function RoomLayout({ children }) {
               </aside>}
             </div>
 
-            <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
+            <main id="main" style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
             {withMe && <aside className="rcol" aria-label="about seven" style={{ width: 180, flex: 'none' }}>
               <Box title="profile" innerStyle={{ textAlign: 'center' }}>
-                <div className="ruffle"><div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's scrunchie self-portrait" /></div></div>
+                <div className="ruffle"><div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's drawing of herself: long brown and black twists half up in a bun with a white scrunchie, glasses, rosy cheeks and berry lipstick" /></div></div>
                 <b className="jp myname">seven</b>
                 <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. madeline cookie enjoyer</div>
                 <div className="pfacts">
@@ -123,7 +123,7 @@ function RoomLayout({ children }) {
 
           <footer className="foot">
             <div className="friends">
-              <img src="/img/miffy-lamp.png" alt="Miffy lamp" width="44" />
+              <img src="/img/miffy-lamp.png" alt="Miffy speaker in a pink dress, next to its box" width="44" />
               <img src="/img/korilakkuma.png" alt="Korilakkuma" width="44" />
               <img src="/img/punchy.png" alt="Punchy from Animal Crossing" width="34" />
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />

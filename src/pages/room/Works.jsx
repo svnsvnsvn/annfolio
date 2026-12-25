@@ -12,11 +12,11 @@ export function WorksList() {
   return (
     <Box level={1} title="works">
       <Crumb trail={[{ label: 'works' }]} />
-      <div className="post-t">things i've made</div>
+      <h2 className="post-t">things i've made</h2>
       <div className="works" style={{ marginTop: 6 }}>
         {works.map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt={`${w.name} screenshot`} />
+            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}
@@ -38,13 +38,13 @@ function Work() {
       {P.versions
         ? <PastLives versions={P.versions} name={P.name} />
         : P.slides ? <Slides key={P.slug} slug={P.slug} name={P.name} slides={P.slides} />
-        : <img className="pic" src={P.wide || P.img} alt={`${P.name} screenshot`} style={{ width: '100%', margin: '4px 0 6px' }} />}
-      <div className="sub">what it is</div><p>{P.desc}</p>
-      <div className="sub">what i used</div><p>{P.used}</p>
-      <div className="sub">what i&apos;m proud of</div><p>{P.hi}</p>
+        : <img className="pic" src={P.wide || P.img} alt={P.alt} style={{ width: '100%', margin: '4px 0 6px' }} />}
+      <h2 className="sub">what it is</h2><p>{P.desc}</p>
+      <h2 className="sub">what i used</h2><p>{P.used}</p>
+      <h2 className="sub">what i&apos;m proud of</h2><p>{P.hi}</p>
       {(P.github || P.devpost || P.video) && (
         <>
-          <div className="sub">links</div>
+          <h2 className="sub">links</h2>
           {P.github && <p><a href={P.github} target="_blank" rel="noreferrer">see the code on github »</a></p>}
           {P.devpost && <p><a href={P.devpost} target="_blank" rel="noreferrer">see it on devpost »</a></p>}
           {P.video && <p><a href={P.video} target="_blank" rel="noreferrer">watch the video »</a></p>}

@@ -9,7 +9,7 @@ function Research() {
       <img className="pic r" src="/img/spongebob-wave.gif" alt="SpongeBob waving" style={{ width: 110 }} />
       {research.map((r) => (
         <div key={r.title}>
-          <div className="sub">{r.year}: {r.title}</div>
+          <h2 className="sub">{r.year}: {r.title}</h2>
           <p>{r.desc}</p>
           <p className="tags">{r.award ? `${r.award}, ${r.where}` : r.where}{r.paper && <a className="tl" href={r.paper} target="_blank" rel="noreferrer">read the paper »</a>}{r.link && <a className="tl" href={r.link} target="_blank" rel="noreferrer">see the code »</a>}</p>
         </div>

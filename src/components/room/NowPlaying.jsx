@@ -44,8 +44,8 @@ function NowPlaying() {
   return (
     <div className={`np ${playing ? 'on' : ''}`}>
       <div className="np-hero">
-        <img className="pic" src="/img/chiikawa-music.jpg" alt="Chiikawa: this is true music" />
-        <span className="np-sticker">{playing ? '再生中' : '休憩中'}</span>
+        <img className="pic" src="/img/chiikawa-music.jpg" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
+        <span className="np-sticker" role="img" aria-label={playing ? 'playing right now' : 'taking a break'}>{playing ? '再生中' : '休憩中'}</span>
         {playing && <>
           <i className="np-note n1">♪</i><i className="np-note n2">♫</i><i className="np-note n3">♪</i>
         </>}
@@ -60,11 +60,11 @@ function NowPlaying() {
               : <div className="np-disc" aria-hidden="true">{disc}</div>
           })()}
           <div className="np-lcd">
-            <div className="np-stat">
+            <div className="np-stat" aria-hidden="true">
               <span>{playing ? '\u25B6\uFE0E PLAY' : track ? '\u25A0\uFE0E STOP' : '-- ---'}</span>
               <span className="np-eq" aria-hidden="true"><b /><b /><b /><b /><b /></span>
             </div>
-            <div className="np-scroll" title={track ? `${track.name} by ${track.artist}` : undefined}>
+            <div className="np-scroll" role="img" aria-label={track ? `${track.name} by ${track.artist}` : loaded ? 'nothing on right now' : 'loading'} title={track ? `${track.name} by ${track.artist}` : undefined}>
               {/* doubled so the marquee loops without a gap */}
               <span className="mq">{lcdText}&nbsp;&nbsp;&nbsp;{lcdText}&nbsp;&nbsp;&nbsp;</span>
             </div>
@@ -79,7 +79,7 @@ function NowPlaying() {
             ? <a className="np-heart" href={url} target="_blank" rel="noreferrer" title="love it? find it on spotify" aria-label="find this song on spotify"><Icon kind="heart" /></a>
             : <span className="np-heart" aria-hidden="true"><Icon kind="heart" /></span>}
         </div>
-        <div className="np-foot">{track ? (playing ? 'きいてる ♪ on spotify' : 'last played on spotify') : '♪ ♪ ♪'}</div>
+        <div className="np-foot" aria-hidden={track ? undefined : true}>{track ? (playing ? <><span role="img" aria-label="listening">きいてる ♪</span> on spotify</> : 'last played on spotify') : '♪ ♪ ♪'}</div>
       </div>
     </div>
   )

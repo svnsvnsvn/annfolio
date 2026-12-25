@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import Kao from '../../components/room/Kao'
 import { foods, wip } from '../../data/site'
 import Wip from '../../components/room/Wip'
 import NotFound from './NotFound'
@@ -16,9 +17,9 @@ export function FoodList() {
   return (
     <Box level={1} title="yummy eats">
       <Crumb trail={[{ label: 'yummy eats' }]} />
-      <div className="post-t">yummy eats</div>
-      <p className="sm">not every meal, just the ones worth sharing (๑ᵔ⤙ᵔ๑)</p>
-      {wip.food && <Wip>the first yummy eats are on their way (๑ᵔ⤙ᵔ๑)</Wip>}
+      <h2 className="post-t">yummy eats</h2>
+      <p className="sm">not every meal, just the ones worth sharing <Kao>(๑ᵔ⤙ᵔ๑)</Kao></p>
+      {wip.food && <Wip>the first yummy eats are on their way <Kao>(๑ᵔ⤙ᵔ๑)</Kao></Wip>}
       {!wip.food && <div className="foods" style={{ marginTop: 6 }}>
         {foods.map((f) => (
           <Link key={f.slug} to={`/food/${f.slug}`}>
@@ -41,11 +42,11 @@ function Food() {
   return (
     <Box level={1} title="yummy eats">
       <Crumb trail={[{ label: 'yummy eats', to: '/food' }, { label: F.t }]} />
-      <div className="post-t">{F.t}</div>
+      <h2 className="post-t">{F.t}</h2>
       <div className="post-d">{F.d}, {F.w}</div>
       <FoodPhoto food={F} big />
       <p>(sample) a few words about it: what it was, where it was from and whether you would have it again.</p>
-      <p>verdict: would eat again (๑ᵔ⤙ᵔ๑)</p>
+      <p>verdict: would eat again <Kao>(๑ᵔ⤙ᵔ๑)</Kao></p>
       <div className="pager">
         {older ? <Link to={`/food/${older.slug}`}>« older</Link> : <span />}
         <Link to="/">back to home</Link>

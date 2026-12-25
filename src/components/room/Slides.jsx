@@ -44,7 +44,7 @@ function Slides({ slug, name, slides }) {
       </button>
       <div className="slide-nav">
         <button type="button" className="lk" disabled={on === 0} onClick={() => go(on - 1)}>« back</button>
-        <span aria-live="polite">{on + 1} of {slides.length}</span>
+        <span aria-live="polite">{on + 1} of {slides.length}<span className="s-hush">. {slides[on]}</span></span>
         <button type="button" className="lk" disabled={on === last} onClick={() => go(on + 1)}>next »</button>
       </div>
     </div>

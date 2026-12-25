@@ -9,7 +9,7 @@ function PastLives({ versions, name }) {
   const v = versions[on]
   return (
     <div className="past">
-      <img key={v.img} className="pic past-big" src={shot(v)} alt={`${name}, ${v.name} (${v.when})`} />
+      <img key={v.img} className="pic past-big" src={shot(v)} alt={`${name}, ${v.name} (${v.when}). ${(night && v.nightAlt) || v.alt}`} />
       <p className="past-cap" aria-live="polite"><b>{v.when}</b> {v.note}</p>
       <div className="past-row" role="group" aria-label="versions of this site">
         {versions.map((x, i) => (

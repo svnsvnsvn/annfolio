@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import Kao from '../../components/room/Kao'
 import { contactOpen, links } from '../../data/site'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xanozzro'
@@ -31,7 +32,7 @@ export function ContactForm() {
   if (!contactOpen) {
     return (
       <p style={{ marginTop: 6 }}>
-        my message box is taking a little break (˘･_･˘) for now you can email me at{' '}
+        my message box is taking a little break <Kao>(˘･_･˘)</Kao> for now you can email me at{' '}
         <a href={`mailto:${links.email}`}>{links.email}</a>
       </p>
     )
@@ -40,7 +41,7 @@ export function ContactForm() {
     return (
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }}>
         <img className="px" src="/toro_gifs/bits-8bits-6.gif" alt="happy Toro" style={{ width: 48, imageRendering: 'pixelated' }} />
-        <p>thank you! your message is on its way (˶ᵔ ᵕ ᵔ˶)</p>
+        <p>thank you! your message is on its way <Kao>(˶ᵔ ᵕ ᵔ˶)</Kao></p>
       </div>
     )
   }
@@ -62,7 +63,7 @@ function Contact() {
   return (
     <Box level={1} title="say hi">
       <Crumb trail={[{ label: 'say hi' }]} />
-      <div className="post-t">{contactOpen ? 'leave me a message' : 'say hi'}</div>
+      <h2 className="post-t">{contactOpen ? 'leave me a message' : 'say hi'}</h2>
       <ContactForm />
     </Box>
   )

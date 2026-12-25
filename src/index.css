@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* skip link: only shows up when someone tabs to it */
+.skip{position:fixed;left:12px;top:12px;z-index:99;padding:8px 14px;background:#FFFBF4;border:1px solid #E795AB;border-radius:6px;color:#4A3340;font:500 14px/1.4 'Zen Maru Gothic',sans-serif}
+.skip:not(:focus){width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+/* headings only get focus so a screen reader knows where it is, so no ring around them */
+[tabindex="-1"]:focus{outline:0}

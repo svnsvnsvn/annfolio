@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import { useTheme } from './context/hooks'
 import Neko from './components/Neko'
 import RoomLayout from './components/room/RoomLayout'
@@ -15,6 +15,8 @@ import Life from './pages/room/Life'
 import Food, { FoodList } from './pages/room/Food'
 import Guestbook from './pages/room/Guestbook'
 import NotFound from './pages/room/NotFound'
+import SkipLink from './components/SkipLink'
+import { goTo } from './goTo'
 import { works } from './data/site'
 
 // my private page. it only downloads when someone goes there.
@@ -85,7 +87,16 @@ function Site() {
     document.title = pageTitle(location.pathname, mode)
   }, [location.pathname, mode])
 
-  return mode === 'simple' ? <SimpleSite /> : <CuteSite />
+  // the page swaps without a real page load, so say where you are now. the first page is left alone
+  const here = location.pathname + location.hash + mode
+  const was = useRef(here)
+  useEffect(() => {
+    if (was.current === here) return
+    was.current = here
+    goTo(location.hash)
+  }, [here, location.hash])
+
+  return <><SkipLink />{mode === 'simple' ? <SimpleSite /> : <CuteSite />}</>
 }
 
 export default Site
