@@ -72,9 +72,9 @@ function pageTitle(path, mode) {
   const [, section, slug] = path.split('/')
   if (section === 'works' && slug) {
     const w = works.find((x) => x.slug === slug)
-    return w ? `${w.name} ♡ ${mode === 'simple' ? 'ann ubaka' : site}` : site
+    return w ? `${w.name} ♡ ${mode === 'simple' ? 'Ann Ubaka' : site}` : site
   }
-  if (mode === 'simple') return path === '/contact' ? "let's connect ♡ ann ubaka" : 'ann ubaka'
+  if (mode === 'simple') return path === '/contact' ? "let's connect ♡ Ann Ubaka" : 'Ann Ubaka'
   return pageNames['/' + section] ? `${pageNames['/' + section]} ♡ ${site}` : site
 }
 

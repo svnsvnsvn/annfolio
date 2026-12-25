@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://svn7svn.com/sitemap.xml

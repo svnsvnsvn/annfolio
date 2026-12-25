@@ -55,12 +55,12 @@
   ],
   "rewrites": [
     {
-      "source": "/ann/:path*",
+      "source": "/ann",
       "destination": "/ann.html"
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/lost.html"
     }
   ]
 }
