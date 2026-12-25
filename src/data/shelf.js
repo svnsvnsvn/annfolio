@@ -15,3 +15,10 @@ export const picOf = (t) => t.preview || (t.pic ? `/api/shelf?pic=${encodeURICom
 
 // how many quarters of heart number i are full when it got n hearts
 export const quarters = (n, i) => Math.max(0, Math.min(4, Math.round((n - i + 1) * 4)))
+
+// where a picture sits in its frame: x and y go from 0 to 100, and zoom from 1 to 3
+export const middle = { x: 50, y: 50, zoom: 1 }
+export const posed = (look) => {
+  const { x, y, zoom } = look || middle
+  return { objectPosition: `${x}% ${y}%`, transformOrigin: `${x}% ${y}%`, transform: zoom > 1 ? `scale(${zoom})` : undefined }
+}

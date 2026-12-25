@@ -17,12 +17,19 @@ function picture(data) {
   return { bytes, type }
 }
 
+// where the picture sits in its frame. nothing saved means the middle.
+function pose(look) {
+  if (!look || ![look.x, look.y, look.zoom].every(Number.isFinite)) return undefined
+  const keep = (n, lo, hi) => Math.round(Math.min(hi, Math.max(lo, n)) * 100) / 100
+  return { x: keep(look.x, 0, 100), y: keep(look.y, 0, 100), zoom: keep(look.zoom, 1, 3) }
+}
+
 function tidy(t) {
   const name = String(t?.name ?? '').trim().slice(0, 80)
   if (!name) throw no(400, 'it needs a name')
   if (!KINDS.includes(t.kind) || !SPOTS.includes(t.spot)) throw no(400, "that doesn't fit anywhere")
   const hearts = typeof t.hearts === 'number' && Number.isInteger(t.hearts * 4) && t.hearts >= 0 && t.hearts <= 5 ? t.hearts : 0
-  return { name, kind: t.kind, spot: t.spot, hearts, why: String(t.why ?? '').trim().slice(0, 600), hidden: t.hidden === true }
+  return { name, kind: t.kind, spot: t.spot, hearts, why: String(t.why ?? '').trim().slice(0, 600), hidden: t.hidden === true, look: pose(t.look) }
 }
 
 const open = {

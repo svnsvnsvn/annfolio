@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser'
 import Box from '../../components/room/Box'
 import { Art, Gif, Heart, Hearts, Pix } from '../../components/room/ShelfBits'
-import { kinds, picOf, quarters, spots } from '../../data/shelf'
+import { kinds, middle, picOf, quarters, spots } from '../../data/shelf'
 import { ask, shrink } from '../../deskService'
 import '../../styles/desk.css'
 
@@ -84,6 +84,58 @@ function Choice({ label, options, value, onPick }) {
 // tapping a heart fills up to it. tapping the last one again takes a quarter off until it's empty.
 const tapped = (hearts, n) => (hearts > n - 1 && hearts <= n ? hearts - 0.25 : n)
 
+// the cartridge. once it has a picture you can drag it around in there, or get closer.
+function Picture({ t, onFile, onPose }) {
+  const from = useRef(null)
+  const choose = <input type="file" accept="image/*" aria-label="picture" onChange={(e) => { onFile(e.target.files[0]); e.target.value = '' }} />
+
+  if (!picOf(t)) return (
+    <div className="d-pic">
+      <label className={`cart s-cut kind-${t.kind}`}><Art thing={t} />{choose}</label>
+      <p>tap to add a picture. without one it wears fabric.</p>
+    </div>
+  )
+
+  const zoom = t.look?.zoom || 1
+  // the picture follows your finger, and stops when it runs out of picture
+  const nudge = (frame, dx, dy) => {
+    const img = frame.querySelector('img')
+    if (!img.naturalWidth) return
+    const { clientWidth: w, clientHeight: h } = img.parentElement
+    onPose((was) => {
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight) * was.zoom
+      const slide = (at, by, spare) => (spare < 1 ? at : Math.min(100, Math.max(0, at - (by / spare) * 100)))
+      return { x: slide(was.x, dx, img.naturalWidth * k - w), y: slide(was.y, dy, img.naturalHeight * k - h) }
+    })
+  }
+  const drag = (e) => {
+    if (!from.current) return
+    nudge(e.currentTarget, e.clientX - from.current[0], e.clientY - from.current[1])
+    from.current = [e.clientX, e.clientY]
+  }
+  const drop = () => { from.current = null }
+  const arrows = (e) => {
+    const by = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key]
+    if (!by) return
+    e.preventDefault()
+    nudge(e.currentTarget, ...by)
+  }
+
+  return (
+    <div className="d-pic has">
+      <div className={`cart s-cut kind-${t.kind}`} role="group" tabIndex={0} aria-label="the picture, arrow keys move it" onKeyDown={arrows}
+        onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); from.current = [e.clientX, e.clientY] }} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop}>
+        <Art thing={t} />
+      </div>
+      <div className="d-pose">
+        <p>drag the picture to move it</p>
+        <label><span>zoom</span><input type="range" min="1" max="3" step="0.05" value={zoom} onChange={(e) => { const z = Number(e.target.value); onPose(() => ({ zoom: z })) }} /></label>
+        <label className="d-swap">change picture{choose}</label>
+      </div>
+    </div>
+  )
+}
+
 /* for putting one thing in */
 function Write({ start, onSaved, onStop, onLocked }) {
   const [t, setT] = useState(start)
@@ -95,7 +147,7 @@ function Write({ start, onSaved, onStop, onLocked }) {
   const picture = async (file) => {
     if (!file?.type.startsWith('image/')) return
     try {
-      set({ preview: await shrink(file) })
+      set({ preview: await shrink(file), look: null })
       setSay('')
     } catch {
       setSay("that picture didn't open. try a jpg or png.")
@@ -127,13 +179,7 @@ function Write({ start, onSaved, onStop, onLocked }) {
   return (
     <form className="d-write" onSubmit={save} onPaste={(e) => { const f = e.clipboardData.files[0]; if (f) { e.preventDefault(); picture(f) } }}
       onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); picture(e.dataTransfer.files[0]) }}>
-      <div className="d-pic">
-        <label className={`cart s-cut kind-${t.kind}`}>
-          <Art thing={t} />
-          <input type="file" accept="image/*" aria-label="picture" onChange={(e) => picture(e.target.files[0])} />
-        </label>
-        <p>{picOf(t) ? 'tap to change the picture' : 'tap to add a picture. without one it wears fabric.'}</p>
-      </div>
+      <Picture t={t} onFile={picture} onPose={(change) => setT((was) => ({ ...was, look: { ...middle, ...was.look, ...change(was.look || middle) } }))} />
       <div className="d-fields">
         <label className="f"><span>what is it</span><input type="text" ref={name} value={t.name} maxLength={80} autoComplete="off" onChange={(e) => set({ name: e.target.value })} /></label>
         <Choice label="what kind" options={kinds.map((k) => [k, k, k])} value={t.kind} onPick={(kind) => set({ kind })} />

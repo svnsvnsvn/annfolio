@@ -1,4 +1,4 @@
-import { picOf, quarters } from '../../data/shelf'
+import { picOf, posed, quarters } from '../../data/shelf'
 
 // 9 by 9 pixel pictures, one per shelf
 const pictures = {
@@ -42,7 +42,7 @@ export function Hearts({ n }) {
 // its picture, or its name on some fabric when it doesn't have one
 export function Art({ thing }) {
   const pic = picOf(thing)
-  return <span className={`s-art fab-${thing.kind}`}>{pic ? <img src={pic} alt="" /> : <b>{thing.name || 'its name'}</b>}</span>
+  return <span className={`s-art fab-${thing.kind}`}>{pic ? <img src={pic} alt="" draggable="false" style={posed(thing.look)} /> : <b>{thing.name || 'its name'}</b>}</span>
 }
 
 // the little furniture, from artwork.neocities.org (credited in the footer). it holds still for anyone who asked for less motion.

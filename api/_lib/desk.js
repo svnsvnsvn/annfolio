@@ -155,4 +155,4 @@ export async function dropPic(name) {
 }
 
 // what a visitor is allowed to know about a thing
-export const forEveryone = ({ id, name, kind, spot, hearts, why, pic, at }) => ({ id, name, kind, spot, hearts, why, pic, at })
+export const forEveryone = ({ id, name, kind, spot, hearts, why, pic, look, at }) => ({ id, name, kind, spot, hearts, why, pic, look, at })
