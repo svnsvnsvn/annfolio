@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Personal portfolio website showcasing projects and research",
   "author": "Ann",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "dev:localhost": "vite",
@@ -14,6 +17,8 @@
   },
   "dependencies": {
     "@anaarsonist/ruido": "0.2.3",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
     "@vercel/analytics": "^2.0.1",
     "daily-color": "^4.3.0",
     "react": "^18.2.0",

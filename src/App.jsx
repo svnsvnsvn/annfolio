@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { useTheme } from './context/hooks'
 import Neko from './components/Neko'
 import RoomLayout from './components/room/RoomLayout'
@@ -16,6 +16,9 @@ import Food, { FoodList } from './pages/room/Food'
 import Guestbook from './pages/room/Guestbook'
 import NotFound from './pages/room/NotFound'
 import { works } from './data/site'
+
+// my private page. it only downloads when someone goes there.
+const Desk = lazy(() => import('./pages/room/Desk'))
 
 function CuteSite() {
   return (
@@ -35,6 +38,7 @@ function CuteSite() {
         <Route path="/food" element={<FoodList />} />
         <Route path="/food/:slug" element={<Food />} />
         <Route path="/guestbook" element={<Guestbook />} />
+        <Route path="/desk" element={<Suspense fallback={null}><Desk /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </RoomLayout>
@@ -58,7 +62,7 @@ function SimpleSite() {
 // each page gets its own browser tab title, so tabs, history and bookmarks are easy to tell apart
 const pageNames = {
   '/about': 'about me', '/works': 'works', '/research': 'research', '/contact': 'say hi',
-  '/notes': 'notes', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook'
+  '/notes': 'notes', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook', '/desk': 'my drawer'
 }
 
 function pageTitle(path, mode) {

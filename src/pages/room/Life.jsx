@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
-import { shelves, ratingScale, statusWords } from '../../data/watchlist'
-import { wip } from '../../data/site'
-import Wip from '../../components/room/Wip'
-
-const order = { now: 0, done: 1, next: 2 }
+import Ds from '../../components/room/Ds'
 import spotifyService from '../../services/spotifyService'
 
 function ago(iso) {
@@ -20,9 +16,17 @@ function ago(iso) {
 
 function Life() {
   const [songs, setSongs] = useState(null)
+  const [things, setThings] = useState(null)
+  const [broken, setBroken] = useState(false)
+
+  const stock = () => {
+    setBroken(false)
+    return fetch('/api/shelf').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => setThings(d.things)).catch(() => setBroken(true))
+  }
 
   useEffect(() => {
     let alive = true
+    stock()
     spotifyService.getRecentTracks(5).then((list) => { if (alive) setSongs(list) })
     return () => { alive = false }
   }, [])
@@ -31,25 +35,7 @@ function Life() {
     <Box level={1} title="life outside of work">
       <Crumb trail={[{ label: 'life outside of work' }]} />
       <div className="post-t">what i&apos;m watching, playing and listening to</div>
-      {wip.shelves && <><div className="sub">watching, playing and reading</div><Wip>my shelves are still being stocked (・ω・)</Wip></>}
-      {!wip.shelves && shelves.filter((g) => g.items.length).map((g) => (
-        <div key={g.kind} className={`shelf-k k-${g.kind}`}>
-          <div className="sub">{g.kind} <span className="kjp">{g.jp}</span></div>
-          <div className="covs">
-            {[...g.items].sort((a, b) => order[a.status] - order[b.status]).map((w, k) => (
-              <div className="cov" key={k}>
-                <div className="poster">
-                  {w.cover && <img src={w.cover} alt={`${w.title} cover`} />}
-                  <span className={`kind st-${w.status}`}>{(statusWords[g.kind] || {})[w.status] || w.status}</span>
-                </div>
-                <b>{w.title}</b>{w.when && <span className="sm">{w.when}</span>}
-                {w.rating && ratingScale[w.rating] && <span className="rate">{ratingScale[w.rating]}</span>}
-                {w.note && <span className="sm">{w.note}</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+      <Ds things={things} broken={broken} retry={stock} />
       <div className="sub">recently played <span className="sm">from spotify</span></div>
       {songs === null && <div className="sm">loading…</div>}
       {songs && songs.length === 0 && <div className="sm">nothing to show right now</div>}

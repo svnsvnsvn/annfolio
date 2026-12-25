@@ -3,7 +3,7 @@
 
 // sections still being built: true shows "under construction" instead of unfinished content.
 // flip one to false once it has real things in it.
-export const wip = { food: true, notes: true, shelves: true }
+export const wip = { food: true, notes: true }
 
 // thumb is an optional closer crop for the little pictures on home and works
 export const works = [

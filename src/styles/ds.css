@@ -1,0 +1,129 @@
+/* The pink ds on the life page. Its colors come from the site, plus a few of its own. */
+.room{--heart:#E0718F;--empty:#F0CBD6;--print:#B0688A;--lcd:#FBF6E9;--ds:url(/img/ds/ds-day.webp);--dst:url(/img/ds/ds-tall-day.webp);
+--m1:#F8E7AE;--m2:#FCF3D3;--s1:#CADDF3;--s2:#E3EEFA;--a1:#F6CBD7;--a2:#FCE5EC;--x1:#CBD8B1;--x2:#E2EAD1}
+.room.dark{--heart:#F593AF;--empty:#76608A;--print:#F2C4D8;--lcd:#2B2348;--ds:url(/img/ds/ds-night.webp);--dst:url(/img/ds/ds-tall-night.webp);
+--m1:#64547C;--m2:#C2B07E;--s1:#465791;--s2:#5366A6;--a1:#83506F;--a2:#965F80;--x1:#596B4B;--x2:#697C59}
+
+/* fabrics: a thing with no picture still gets something cute to wear */
+.kind-movies,.fab-movies{--c1:var(--m1);--c2:var(--m2)}.kind-shows,.fab-shows{--c1:var(--s1);--c2:var(--s2)}.kind-anime,.fab-anime{--c1:var(--a1);--c2:var(--a2)}.kind-misc,.fab-misc{--c1:var(--x1);--c2:var(--x2)}
+.s-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;height:100%;background-color:var(--c1)}
+.s-art img{width:100%;height:100%;object-fit:cover;display:block}
+.fab-movies{background-image:repeating-linear-gradient(90deg,var(--c2) 0 8px,transparent 8px 16px)}
+.dark .fab-movies{background-image:repeating-linear-gradient(90deg,var(--c2) 0 3px,transparent 3px 14px)}
+.fab-shows{background-image:linear-gradient(color-mix(in srgb,var(--c2) 60%,transparent) 50%,transparent 50%),linear-gradient(90deg,color-mix(in srgb,var(--c2) 60%,transparent) 50%,transparent 50%);background-size:20px 20px}
+.fab-anime{background-image:radial-gradient(var(--c2) 3.5px,transparent 4px),radial-gradient(var(--c2) 3.5px,transparent 4px);background-size:20px 20px;background-position:0 0,10px 10px}
+.fab-misc{background-image:repeating-linear-gradient(45deg,var(--c2) 0 5px,transparent 5px 14px)}
+.s-art b{position:relative;font:400 14px/1.3 'DotGothic16',monospace;text-align:center;padding:4px 7px;background:var(--paper);max-width:92%;color:var(--title)}
+.s-pix{width:12px;height:12px;fill:currentColor;shape-rendering:crispEdges}
+.s-hearts{display:inline-flex;gap:3px}
+.s-heart{width:18px;height:16px;fill:var(--empty);shape-rendering:crispEdges;flex:none}.s-heart.on{fill:var(--heart)}
+.s-hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* corners cut off one pixel at a time */
+.s-cut{clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
+
+/* wide pages get the real one, narrow ones get a taller one with the buttons under your thumbs.
+   --x --y --w say where each button sits in the picture, in percent. */
+.ds-fit{container:dsfit/inline-size;margin:6px 0 14px}
+.room .ds-fit button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.room .ds-thanks{text-align:center;color:var(--soft);font-size:11.5px;margin:2px 0 0}
+.room .ds-tip{text-align:center;color:var(--soft);font-size:12.5px;margin:12px 0 0}
+.room .ds{--u:.2855cqw;--W:1337;--H:1281;position:relative;width:min(700px,100%);aspect-ratio:var(--W)/var(--H);margin:4px auto 0;container-type:inline-size;background:var(--ds) 0 0/100% 100%;filter:drop-shadow(0 10px 14px rgba(120,60,90,.22));touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.room .ds-scr{position:absolute;overflow:hidden;background-color:var(--lcd);font-family:'DotGothic16',monospace;border-radius:2px;transition:filter .3s}
+.room .ds-top{left:23.5%;top:6.2%;width:53.1%;height:34.4%}
+.room .ds-low{left:25.1%;top:55.5%;width:49.6%;height:35.2%;display:flex;flex-direction:column;cursor:url(/img/ds/stylus.png) 3 3,pointer;
+background-image:linear-gradient(var(--barcheck) 50%,transparent 50%),linear-gradient(90deg,var(--barcheck) 50%,transparent 50%);background-size:16px 16px}
+.room .ds-low button{cursor:inherit}
+.room .ds.off .ds-scr{filter:brightness(0);pointer-events:none}
+.room .ds.wake .ds-scr{animation:wake .55s ease-out}
+@keyframes wake{0%{filter:brightness(0)}45%{filter:brightness(1.7) saturate(.2)}100%{filter:none}}
+
+/* keys: each one is cut out of the same picture, so it really goes down */
+.room .ds-key,.room .ds-pad{position:absolute;transform:translate(-50%,-50%);width:calc(var(--w)*1%);aspect-ratio:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);border-radius:50%}
+.room .ds-key::after{content:'';position:absolute;inset:var(--reach,-22%);border-radius:50%}
+.room .ds-key i,.room .ds-pad i{position:absolute;inset:0;border-radius:50%;background:var(--ds);background-size:100cqw calc(100cqw*var(--H)/var(--W));background-position:calc((var(--w)/2 - var(--x))*1cqw) calc((var(--w)/2 - var(--y)*var(--H)/var(--W))*1cqw);transition:transform .07s,filter .07s;pointer-events:none}
+.room .ds-key:active i{transform:translateY(5%) scale(.93);filter:brightness(.88)}
+.room .ds-key:focus-visible,.room .ds-pad button:focus-visible{outline:3px solid var(--heart);outline-offset:3px}
+.room .ds-pad{--x:11.6;--y:66.64;--w:15.4;perspective:300px}
+.room .k-top{--x:88.2;--y:60;--w:5.5}.room .k-right{--x:93.75;--y:65.65;--w:5.5}.room .k-bottom{--x:88.2;--y:71.4;--w:5.5}.room .k-left{--x:82.5;--y:65.65;--w:5.5}
+.room .k-start{--x:81.6;--y:83.75;--w:3.7}.room .k-select{--x:81.6;--y:90.6;--w:3.7}
+.room .k-mine{--x:49.95;--y:47.9;--w:3;--reach:-60%}.room .k-mine i{display:none}
+/* letters, printed on like the real ones */
+.room .ds-key b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.5cqw/1 'Zen Maru Gothic',sans-serif;color:var(--print);transition:transform .07s;pointer-events:none}
+.room .ds-key:active b{transform:translateY(4%) scale(.93)}
+.room .k-start b,.room .k-select b{inset:auto;left:128%;top:50%;transform:translateY(-50%)!important;font-size:max(9px,1.4cqw);letter-spacing:.04em}
+.room .ds-pad i{border-radius:0;clip-path:polygon(34% 2%,66% 2%,66% 34%,98% 34%,98% 66%,66% 66%,66% 98%,34% 98%,34% 66%,2% 66%,2% 34%,34% 34%)}
+.room .ds-pad button{position:absolute;width:40%;height:40%;z-index:1}
+.room .ds-pad .d-up{left:30%;top:-6%}.room .ds-pad .d-down{left:30%;bottom:-6%}.room .ds-pad .d-left{left:-6%;top:30%}.room .ds-pad .d-right{right:-6%;top:30%}
+.room .ds-pad.up i{transform:rotateX(14deg);filter:brightness(.94)}.room .ds-pad.down i{transform:rotateX(-14deg);filter:brightness(.94)}.room .ds-pad.left i{transform:rotateY(-14deg);filter:brightness(.94)}.room .ds-pad.right i{transform:rotateY(14deg);filter:brightness(.94)}
+
+/* top screen, nothing picked: a room 186 little pixels wide. --u is one of them. */
+.ds-room{position:absolute;inset:0;overflow:hidden;font-size:13px;color:var(--title);
+background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*23) no-repeat,repeating-linear-gradient(90deg,var(--wall2) 0 calc(var(--u)*6),transparent calc(var(--u)*6) calc(var(--u)*12)),var(--wall);--wall:#FDEBF0;--wall2:#FBE1E8;--wood:#EFD3C6;--wood2:#F4DDD2;--sky:#BFDDF5;--frame:#fff}
+.dark .ds-room{--wall:#6B5686;--wall2:#645080;--wood:#5B4468;--wood2:#654D72;--sky:#2A3160;--frame:#CDB6DA}
+.ds-room::before{content:'';position:absolute;left:0;right:0;bottom:calc(var(--u)*23);height:calc(var(--u)*3);background:var(--frame);border-bottom:calc(var(--u)) solid var(--wood)}
+.ds-window{position:absolute;left:calc(var(--u)*92);top:calc(var(--u)*12);width:calc(var(--u)*42);height:calc(var(--u)*36);border:calc(var(--u)*3) solid var(--frame);box-shadow:0 calc(var(--u)*2) 0 var(--wood);background:linear-gradient(var(--frame),var(--frame)) 50% 0/calc(var(--u)*2) 100% no-repeat,linear-gradient(var(--frame),var(--frame)) 0 50%/100% calc(var(--u)*2) no-repeat,var(--view),var(--sky)}
+.room{--view:radial-gradient(circle at 24% 86%,#fff 0 18%,transparent 19%),radial-gradient(circle at 46% 92%,#fff 0 22%,transparent 23%),radial-gradient(circle at 82% 30%,#fff 0 9%,transparent 10%),radial-gradient(circle at 70% 34%,#fff 0 7%,transparent 8%)}
+.room.dark{--view:radial-gradient(circle at 70% 20%,#2A3160 0 11%,transparent 12%),radial-gradient(circle at 76% 24%,#FBE7A6 0 14%,transparent 15%),radial-gradient(circle at 20% 26%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 34% 72%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 84% 80%,#FFF3CF 0 2.5%,transparent 3%)}
+.ds-rug{position:absolute;left:calc(var(--u)*44);bottom:calc(var(--u)*3);width:calc(var(--u)*94);height:calc(var(--u)*13);border-radius:50%;background:#CFE0F4;box-shadow:inset 0 0 0 calc(var(--u)*2) #fff}
+.dark .ds-rug{background:#5A69A8;box-shadow:inset 0 0 0 calc(var(--u)*2) #8492CC}
+.room .ds-it{position:absolute;display:block;line-height:0;left:calc(var(--u)*var(--l));bottom:calc(var(--u)*var(--b));width:calc(var(--u)*var(--s))}
+.ds-it img{width:100%;image-rendering:pixelated;display:block}
+.it-cactus{--l:5;--b:12;--s:37}.it-dresser{--l:48;--b:13;--s:46}.it-phone{--l:51;--b:53;--s:39}.it-tv{--l:99;--b:9;--s:42}.it-toaster{--l:0;--b:0;--s:36}.it-lamp{--l:148;--b:9;--s:31}
+.room button.ds-it:active{transform:translateY(calc(var(--u)*-3))}
+.room button.ds-it:focus-visible{outline:2px solid var(--heart);outline-offset:1px}
+/* at night the lamp is what lights the room */
+.dark .ds-dark{position:absolute;inset:0;background:radial-gradient(circle at 88% 42%,rgba(255,226,150,.34) 0,rgba(255,214,150,.12) 26%,rgba(36,24,70,.5) 62%);pointer-events:none}
+.ds-clock{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*6);background:var(--lcd);padding:6px 10px 7px;text-align:center;line-height:1.2;white-space:nowrap}
+.ds-clock b{display:block;font-weight:400;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* top screen, something picked */
+.room .ds-card{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:10px;padding:10px;background:radial-gradient(var(--quilt) 1px,transparent 1.5px) 0 0/8px 8px}
+.room .ds-card.quiet{grid-template-rows:1fr;gap:16px}.room .quiet .ds-shot{--s:24cqw}
+.room .ds-shot{--s:calc(32.96cqw - 114px);width:var(--s);height:var(--s);align-self:center;background:var(--c1);padding:5px;overflow:hidden;min-height:0;position:relative}
+.room .ds-shot .s-art{position:absolute;inset:5px;width:auto;height:auto}
+.room .ds-facts{align-self:center;padding-right:4px}
+.room .ds-scr h2{font:400 17px/1.3 'DotGothic16',monospace;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.room .ds-scr .ds-where{font-size:13px;line-height:1.35;display:block;margin-top:3px}
+.room .ds-scr .s-hearts{display:flex;gap:3px;margin-top:9px;height:18px}.room .ds-scr .s-heart{width:20px;height:18px}
+.room .ds-talk{grid-column:1/-1;background:var(--paper);color:var(--ink);padding:9px 12px;height:84px;overflow:auto;font-size:14px;line-height:1.5;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:none}
+.room .ds-talk::-webkit-scrollbar{display:none}
+.room .ds-talk.on::after{content:'';display:inline-block;width:7px;height:13px;margin-left:2px;vertical-align:-2px;background:var(--heart)}
+
+/* bottom screen: every thing is a little cartridge, and its color says what kind it is */
+.room .ds-shelf{display:flex;align-items:center;justify-content:space-between;flex:none;height:38px;padding-bottom:8px;background:var(--trim) left bottom repeat-x,linear-gradient(var(--bar),var(--bar)) 0 0/100% 32px no-repeat;color:var(--title);font-size:14px;image-rendering:pixelated}
+.room .ds-shelf>span{display:flex;align-items:center;gap:7px}
+.room .ds-shelf button{width:44px;height:30px;display:grid;place-items:center}
+.room .ds-shelf svg{width:12px;height:12px;fill:currentColor;shape-rendering:crispEdges}.room .ds-shelf span svg{width:18px;height:18px}
+.room .ds-menu{flex:1;overflow:auto;overscroll-behavior:contain;padding:9px 10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 10px;align-content:start;grid-auto-rows:max-content;scrollbar-width:none}
+.room .ds-menu::-webkit-scrollbar{display:none}
+.room .ds-menu .ds-none{grid-column:1/-1}
+.room .ds-ic{position:relative;aspect-ratio:1/1.08}
+.room .cart{position:absolute;inset:0;background:var(--c1);transition:transform .1s steps(2)}
+.room.dark .cart,.room.dark .ds-shot{background:color-mix(in srgb,var(--c1) 78%,#fff)}
+.room .cart::before{content:'';position:absolute;left:24%;right:24%;top:3px;height:5px;background:repeating-linear-gradient(90deg,rgba(80,40,60,.28) 0 2px,transparent 2px 5px)}
+.room .cart .s-art{position:absolute;inset:11px 5px 6px;width:auto;height:auto}
+.room .ds-scr .s-art b{font:12px/1.12 'DotGothic16',monospace;padding:2px 3px;border-radius:0;max-width:100%}
+.room .ds-shot .s-art b{font-size:14px}
+.room .ds-ic[aria-pressed=true] .cart{transform:translateY(-2px)}
+.room .ds-ic[aria-pressed=true]::after,.room .ds-ic:focus-visible::after{content:'';position:absolute;inset:-5px;pointer-events:none;animation:nudge .8s steps(1) infinite;
+background:linear-gradient(var(--heart),var(--heart)) 0 0/11px 3px,linear-gradient(var(--heart),var(--heart)) 0 0/3px 11px,linear-gradient(var(--heart),var(--heart)) 100% 0/11px 3px,linear-gradient(var(--heart),var(--heart)) 100% 0/3px 11px,linear-gradient(var(--heart),var(--heart)) 0 100%/11px 3px,linear-gradient(var(--heart),var(--heart)) 0 100%/3px 11px,linear-gradient(var(--heart),var(--heart)) 100% 100%/11px 3px,linear-gradient(var(--heart),var(--heart)) 100% 100%/3px 11px;background-repeat:no-repeat}
+.room .ds-ic:focus-visible{outline:0}
+@keyframes nudge{50%{inset:-7px}}
+.room .ds-none .lk{min-height:44px;color:var(--pink);font-weight:700}
+
+@container dsfit (max-width:600px){
+.room .ds{--ds:var(--dst);--W:1002;--H:1567;max-width:440px;--u:.3817cqw}
+.room .ds-top{left:14.5%;top:4.95%;width:71%;height:28.4%}.room .ds-low{left:16.7%;top:45.3%;width:66.2%;height:28.9%}
+.room .ds-pad{--x:17.76;--y:84.88;--w:20.56}.room .k-top{--x:81.14;--y:80.41;--w:7.39}.room .k-right{--x:88.52;--y:85;--w:7.39}.room .k-bottom{--x:81.14;--y:89.73;--w:7.39}.room .k-left{--x:73.55;--y:85;--w:7.39}
+.room .k-start{--x:43.01;--y:88.58;--w:4.99;--reach:-60%}.room .k-select{--x:54.59;--y:88.58;--w:4.99;--reach:-60%}.room .k-mine{--x:50;--y:39.15;--w:4;--reach:-80%}
+.room .ds-key b{font-size:3.7cqw}.room .k-start b,.room .k-select b{left:50%;top:132%;transform:translateX(-50%)!important;font-size:max(9px,2.3cqw)}
+.room .ds-card{gap:7px;padding:7px}.room .ds-card.quiet{gap:10px}.room .ds-shot{--s:calc(44.4cqw - 79px);padding:4px}.room .quiet .ds-shot{--s:32cqw}.room .ds-shot .s-art{inset:4px}
+.room .ds-scr h2{font-size:15px;line-height:1.2;-webkit-line-clamp:2}.room .ds-scr .ds-where{margin-top:1px;line-height:1.25}.room .ds-scr .s-hearts{margin-top:5px;height:13px;gap:2px}.room .ds-scr .s-heart{width:15px;height:13px}
+.room .ds-talk{height:58px;padding:6px 9px;font-size:13px;line-height:1.45}
+.room .ds-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 9px;padding:8px 9px 12px}
+.room .ds-shot .s-art b{font-size:12px}
+.ds-clock{padding:4px 7px 5px;left:calc(var(--u)*3);top:calc(var(--u)*2)}.ds-room{font-size:11px}.ds-clock b{font-size:19px}
+}
+@container dsfit (max-width:310px){.room .it-phone{display:none}.room .k-start b,.room .k-select b{font-size:7.5px;letter-spacing:0}.ds-clock b{font-size:17px}.room .ds-room{font-size:10px}
+.room .ds-talk{height:44px}.room .ds-shot{--s:calc(44.4cqw - 65px)}.room .ds-scr h2{font-size:14px}.room .ds-menu{gap:9px 7px;padding:7px 7px 10px}.room .cart .s-art{inset:10px 4px 5px}.room .ds-scr .cart .s-art b{padding:1px;letter-spacing:-.05em}}
+@media(prefers-reduced-motion:reduce){.ds-fit *,.ds-fit *::before,.ds-fit *::after{animation:none!important;transition:none!important}}
