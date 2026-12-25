@@ -1,4 +1,4 @@
-import { picOf, posed, quarters } from '../../data/shelf'
+import { heartWords, picOf, posed, quarters } from '../../data/shelf'
 
 // 9 by 9 pixel pictures, one per shelf
 const pictures = {
@@ -36,7 +36,7 @@ export function Heart({ full = 0 }) {
 
 export function Hearts({ n }) {
   if (!n) return null
-  return <span className="s-hearts" role="img" aria-label={`${n} out of 5 hearts`}>{[1, 2, 3, 4, 5].map((i) => <Heart key={i} full={quarters(n, i)} />)}</span>
+  return <span className="s-hearts" role="img" aria-label={`${heartWords(n)} out of 5 hearts`}>{[1, 2, 3, 4, 5].map((i) => <Heart key={i} full={quarters(n, i)} />)}</span>
 }
 
 // its picture, or its name on some fabric when it doesn't have one

@@ -22,3 +22,12 @@ export const posed = (look) => {
   const { x, y, zoom } = look || middle
   return { objectPosition: `${x}% ${y}%`, transformOrigin: `${x}% ${y}%`, transform: zoom > 1 ? `scale(${zoom})` : undefined }
 }
+
+// the same things in words, for anyone listening instead of looking
+const parts = ['', ' and a quarter', ' and a half', ' and three quarters']
+export const heartWords = (n) => {
+  const whole = Math.floor(n)
+  const part = parts[Math.round((n - whole) * 4) % 4]
+  return whole ? `${whole}${part}` : part.replace(' and ', '')
+}
+export const outLoud = (t) => [t.name, `${t.kind}, ${spots[t.spot]}`, t.hearts ? `${heartWords(t.hearts)} out of 5 hearts` : '', t.why].filter(Boolean).join('. ')

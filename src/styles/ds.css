@@ -126,5 +126,5 @@ background:linear-gradient(var(--heart),var(--heart)) 0 0/11px 3px,linear-gradie
 .ds-clock{padding:4px 7px 5px;left:calc(var(--u)*3);top:calc(var(--u)*2)}.ds-room{font-size:11px}.ds-clock b{font-size:19px}
 }
 @container dsfit (max-width:310px){.room .it-phone{display:none}.room .k-start b,.room .k-select b{font-size:7.5px;letter-spacing:0}.ds-clock b{font-size:17px}.room .ds-room{font-size:10px}
-.room .ds-talk{height:44px}.room .ds-shot{--s:calc(44.4cqw - 65px)}.room .ds-scr h2{font-size:14px}.room .ds-menu{gap:9px 7px;padding:7px 7px 10px}.room .cart .s-art{inset:10px 4px 5px}.room .ds-scr .cart .s-art b{padding:1px;letter-spacing:-.05em}}
+.room .ds-talk{height:42px;padding:4px 8px}.room .ds-card{gap:5px 7px;padding:6px}.room .ds-shot{--s:calc(44.4cqw - 65px)}.room .quiet .ds-shot{--s:25cqw}.room .ds-scr h2{font-size:13px;line-height:1.15}.room .ds-scr .ds-where{font-size:11.5px}.room .ds-scr .s-hearts{margin-top:3px;height:13px}.room .ds-scr .s-heart{width:15px;height:13px}.room .ds-menu{gap:9px 7px;padding:7px 7px 10px}.room .cart .s-art{inset:10px 4px 5px}.room .ds-scr .cart .s-art b{padding:1px;letter-spacing:-.05em}}
 @media(prefers-reduced-motion:reduce){.ds-fit *,.ds-fit *::before,.ds-fit *::after{animation:none!important;transition:none!important}}

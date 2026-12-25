@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { onShelf, shelves, spots } from '../../data/shelf'
+import { onShelf, outLoud, shelves, spots } from '../../data/shelf'
 import { sound } from '../../sounds'
 import Kao from './Kao'
 import { Arrow, Art, Gif, Hearts, Pix } from './ShelfBits'
@@ -9,8 +9,10 @@ import { Arrow, Art, Gif, Hearts, Pix } from './ShelfBits'
 const ring = shelves.map(([name]) => name)
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const moves = { up: 'up, one row', down: 'down, one row', left: 'left, the cartridge before', right: 'right, the next cartridge' }
+
 // the top screen when nothing's picked: a little room, and what time it is
-function Room({ onLamp, onTv }) {
+function Room({ onLamp, onTv, other }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const tick = setInterval(() => setNow(new Date()), 5000)
@@ -25,7 +27,7 @@ function Room({ onLamp, onTv }) {
       <span className="ds-it it-phone"><Gif name="phone" /></span>
       <span className="ds-dark" aria-hidden="true" />
       <button className="ds-it it-tv" onClick={onTv} aria-label="the tv, pick something for me"><Gif name="tv" /></button>
-      <button className="ds-it it-lamp" onClick={onLamp} aria-label="the lamp, day or night"><Gif name="lamp" /></button>
+      <button className="ds-it it-lamp" onClick={onLamp} aria-label={`the lamp, switch to ${other}`}><Gif name="lamp" /></button>
       <span className="ds-clock s-cut">
         <b>{now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase()}</b>
         {now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toLowerCase()}
@@ -76,7 +78,9 @@ function Ds({ things, broken, retry }) {
   const [picked, setPicked] = useState(null)
   const [on, setOn] = useState(true)
   const [tilt, setTilt] = useState('')
+  const [turned, setTurned] = useState(false)   // the last thing that happened was a new shelf
   const menu = useRef(null)
+  const top = useRef(null)
 
   const list = onShelf(things || [], shelf)
   const at = list.findIndex((t) => t.id === picked)
@@ -94,13 +98,16 @@ function Ds({ things, broken, retry }) {
   const pick = (k) => {
     if (!list[k]) return
     setPicked(list[k].id)
+    setTurned(false)
     sound('pop')
-    if (menu.current?.contains(document.activeElement)) menu.current.children[k]?.focus({ preventScroll: true })
+    // the tv goes away once it picks something, so keyboards follow it to the cartridge
+    if ([menu, top].some((s) => s.current?.contains(document.activeElement))) menu.current.children[k]?.focus({ preventScroll: true })
   }
   const awake = (fn) => () => (on ? fn() : setOn(true))
   const home = () => setPicked(null)
   const turn = (d) => {
     setShelf(ring[(ring.indexOf(shelf) + d + ring.length) % ring.length])
+    setTurned(true)
     if (menu.current) menu.current.scrollTop = 0
     sound('flip')
   }
@@ -110,6 +117,7 @@ function Ds({ things, broken, retry }) {
     if (k === at) k = (k + 1) % list.length
     pick(k)
   }
+  const other = theme === 'dark' ? 'day' : 'night'
   const lamp = () => {
     sound(theme === 'dark' ? 'lampOn' : 'lampOff')
     toggleTheme()
@@ -140,15 +148,15 @@ function Ds({ things, broken, retry }) {
   const t = list[at]
   const count = `${list.length} ${list.length === 1 ? 'thing' : 'things'}`
   const says = !on ? 'the ds is off'
-    : t ? `${t.name}. ${t.kind}, ${spots[t.spot]}.${t.hearts ? ` ${t.hearts} out of 5 hearts.` : ''} ${t.why || ''}`
+    : t && !turned ? outLoud(t)
       : things ? `${shelves[ring.indexOf(shelf)][1]} shelf, ${count}` : ''
 
   return (
     <div className="ds-fit">
       <div className={on ? 'ds' : 'ds off'} role="group" aria-label="a pink ds with my shelves on it" onKeyDown={onKeyDown}>
         <p className="s-hush" role="status">{says}</p>
-        <div className="ds-scr ds-top" {...asleep}>
-          {at < 0 ? <Room onLamp={lamp} onTv={surprise} /> : <Card key={picked} t={list[at]} />}
+        <div className="ds-scr ds-top" ref={top} {...asleep}>
+          {at < 0 ? <Room onLamp={lamp} onTv={surprise} other={other} /> : <Card key={picked} t={list[at]} />}
         </div>
         <div className="ds-scr ds-low" {...asleep}>
           <div className="ds-shelf">
@@ -168,14 +176,14 @@ function Ds({ things, broken, retry }) {
           </div>
         </div>
         <div className={`ds-pad ${tilt}`}><i />
-          {['up', 'down', 'left', 'right'].map((dir) => <button key={dir} className={`d-${dir}`} aria-label={dir} onClick={() => step(dir)} />)}
+          {['up', 'down', 'left', 'right'].map((dir) => <button key={dir} className={`d-${dir}`} aria-label={moves[dir]} onClick={() => step(dir)} />)}
         </div>
         {key('top', 'X, pick something for me', awake(surprise), 'X')}
         {key('right', 'A, next shelf', awake(() => turn(1)), 'A')}
         {key('left', 'Y, previous shelf', awake(() => turn(-1)), 'Y')}
         {key('bottom', 'B, back to the clock', awake(home), 'B')}
         {key('start', 'start, turn it on or off', power, 'START')}
-        {key('select', 'select, day or night', lamp, 'SELECT')}
+        {key('select', `select, switch to ${other}`, lamp, 'SELECT')}
         {/* the camera in the hinge is my way in. it's locked, so finding it is fine. */}
         <button className="ds-key k-mine" tabIndex={-1} aria-hidden="true" onClick={() => navigate('/desk')} />
       </div>
