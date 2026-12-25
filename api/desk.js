@@ -21,7 +21,7 @@ function tidy(t) {
   const name = String(t?.name ?? '').trim().slice(0, 80)
   if (!name) throw no(400, 'it needs a name')
   if (!KINDS.includes(t.kind) || !SPOTS.includes(t.spot)) throw no(400, "that doesn't fit anywhere")
-  const hearts = Number.isInteger(t.hearts) && t.hearts >= 0 && t.hearts <= 5 ? t.hearts : 0
+  const hearts = typeof t.hearts === 'number' && Number.isInteger(t.hearts * 4) && t.hearts >= 0 && t.hearts <= 5 ? t.hearts : 0
   return { name, kind: t.kind, spot: t.spot, hearts, why: String(t.why ?? '').trim().slice(0, 600), hidden: t.hidden === true }
 }
 

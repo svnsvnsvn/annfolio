@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser'
 import Box from '../../components/room/Box'
 import { Art, Gif, Heart, Hearts, Pix } from '../../components/room/ShelfBits'
-import { kinds, picOf, spots } from '../../data/shelf'
+import { kinds, picOf, quarters, spots } from '../../data/shelf'
 import { ask, shrink } from '../../deskService'
 import '../../styles/desk.css'
 
@@ -81,6 +81,9 @@ function Choice({ label, options, value, onPick }) {
   )
 }
 
+// tapping a heart fills up to it. tapping the last one again takes a quarter off until it's empty.
+const tapped = (hearts, n) => (hearts > n - 1 && hearts <= n ? hearts - 0.25 : n)
+
 /* for putting one thing in */
 function Write({ start, onSaved, onStop, onLocked }) {
   const [t, setT] = useState(start)
@@ -135,8 +138,11 @@ function Write({ start, onSaved, onStop, onLocked }) {
         <label className="f"><span>what is it</span><input type="text" ref={name} value={t.name} maxLength={80} autoComplete="off" onChange={(e) => set({ name: e.target.value })} /></label>
         <Choice label="what kind" options={kinds.map((k) => [k, k, k])} value={t.kind} onPick={(kind) => set({ kind })} />
         <Choice label="where are you with it" options={Object.entries(spots)} value={t.spot} onPick={(spot) => set({ spot })} />
-        <div className="f" role="group" aria-label="hearts"><span>hearts, only if you want</span>
-          <div className="d-hearts">{[1, 2, 3, 4, 5].map((n) => <button type="button" key={n} aria-pressed={n <= t.hearts} aria-label={n === 1 ? '1 heart' : `${n} hearts`} onClick={() => set({ hearts: t.hearts === n ? 0 : n })}><Heart on={n <= t.hearts} /></button>)}</div>
+        <div className="f" role="group" aria-label="hearts"><span>hearts, only if you want. tap again for less</span>
+          <div className="d-hearts">
+            {[1, 2, 3, 4, 5].map((n) => <button type="button" key={n} aria-label={n === 1 ? '1 heart' : `${n} hearts`} onClick={() => set({ hearts: tapped(t.hearts, n) })}><Heart full={quarters(t.hearts, n)} /></button>)}
+            <output aria-label="hearts so far">{t.hearts || ''}</output>
+          </div>
         </div>
         <label className="f"><span>why, only if you feel like it</span><textarea value={t.why} maxLength={600} rows={4} onChange={(e) => set({ why: e.target.value })} /></label>
         <label className="d-hide"><input type="checkbox" checked={t.hidden} onChange={(e) => set({ hidden: e.target.checked })} />keep it hidden for now</label>

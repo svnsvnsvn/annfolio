@@ -12,3 +12,6 @@ export const onShelf = (things, shelf) => things
   .sort((a, b) => order[a.spot] - order[b.spot] || b.at - a.at)
 
 export const picOf = (t) => t.preview || (t.pic ? `/api/shelf?pic=${encodeURIComponent(t.pic)}` : '')
+
+// how many quarters of heart number i are full when it got n hearts
+export const quarters = (n, i) => Math.max(0, Math.min(4, Math.round((n - i + 1) * 4)))

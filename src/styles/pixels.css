@@ -20,7 +20,7 @@
 .room .cotd{text-align:center}
 .room .cotd-top{display:flex;gap:6px;align-items:flex-end;margin-bottom:4px}
 .room .cotd button{padding:0;border:1px solid var(--line);border-radius:5px;cursor:pointer;transition:transform .15s ease}
-.room .cotd button:hover{transform:translateY(-2px)}
+@media (hover:hover){.room .cotd button:hover{transform:translateY(-2px)}}
 .room .cotd button:focus-visible{outline:2px dashed #AD4D73;outline-offset:2px}
 .room .cotd-main{flex:1;height:55px}
 .room .cotd b{display:block;font-weight:400;font-size:13px;color:var(--pink)}
@@ -41,12 +41,16 @@
 /* where the color and its name come from: a little tag on the swatch when you hover, always there on phones */
 .room .cotd-top{position:relative}
 .room .cotd-from{position:absolute;left:7px;right:7px;bottom:7px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:8px;padding:4px 6px;font-size:10px;line-height:1.5;color:var(--soft);background:var(--paper);border-radius:3px;opacity:0;transition:opacity .15s ease}
+.room .cotd-from{pointer-events:none}.room .cotd-from a{pointer-events:auto}
 .room .cotd-top:hover .cotd-from,.room .cotd-top:focus-within .cotd-from{opacity:1}
 @media (hover:none){
 .room .cotd{display:flex;flex-direction:column}
 .room .cotd-top{display:contents}
 .room .cotd-main{flex:none;height:64px;margin-bottom:5px}
-.room .cotd-from{position:static;order:9;padding:8px 0 0;background:none;opacity:1}
+.room .cotd-from{position:static;order:9;padding:4px 0 0;background:none;opacity:1;font-size:12px}
+.room .cotd-from a{display:inline-block;padding:13px 4px}
+.room .cotd-with{gap:8px;font-size:12px}
+.room .cotd .cotd-with button{width:44px;height:44px;touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.room .cotd-from{transition:none}}
 

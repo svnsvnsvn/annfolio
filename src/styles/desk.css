@@ -50,9 +50,9 @@
 .room .d-seg button{min-height:44px;padding:0 13px;display:flex;align-items:center;gap:8px;border:0;border-radius:8px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
 .d-seg .s-pix{width:18px;height:18px;opacity:.8}
 .room .d-seg [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--heart);font-weight:700;color:var(--pink)}
-.d-hearts{display:flex;margin-left:-5px}
-.room .d-hearts button{border:0;background:none;padding:8px 6px}
-.d-hearts .s-heart{width:34px;height:30px;display:block;transition:transform .12s}.d-hearts button:hover .s-heart{transform:scale(1.12)}
+.d-hearts{display:flex;align-items:center;margin-left:-5px}.d-hearts output{min-width:42px;margin-left:8px;font:16px 'DotGothic16',monospace;color:var(--title)}
+.room .d-hearts button{border:0;background:none;padding:8px 5px;touch-action:manipulation}
+.d-hearts .s-heart{width:36px;height:30px;display:block}@media(hover:hover){.d-hearts button:hover .s-heart{fill:color-mix(in srgb,var(--empty) 80%,var(--heart))}}
 .d-hide{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.d-hide input{width:20px;height:20px;accent-color:var(--heart)}
 .d-act{display:flex;align-items:center;gap:18px;margin:4px 0 8px}
 .d-list{list-style:none;margin:0;padding:0}
@@ -73,5 +73,5 @@
 .d-pic .s-art{inset:17px 7px 8px}.d-pic .cart::before{top:5px;height:7px}.d-pic .s-art b{font-size:13px}
 .room .d-row{grid-template-columns:46px minmax(0,1fr)}.d-row .s-hearts{grid-column:2}.d-row{row-gap:4px!important}
 }
-@media(max-width:350px){.d-hearts .s-heart{width:27px;height:24px}.room .d-hearts button{padding:10px 5px}}
+@media(max-width:350px){.d-hearts .s-heart{width:24px;height:20px}.room .d-hearts button{padding:12px 8px}}
 @media(prefers-reduced-motion:reduce){.desk *{animation:none!important;transition:none!important}}
