@@ -108,7 +108,8 @@ async function github(path, options = {}) {
       Authorization: `Bearer ${process.env.PRIVATE_REPO_TOKEN}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'svn7svn',
+      // not svn7svn: github turns away anything that starts with svn, thinking it's subversion
+      'User-Agent': 'annfolio',
       ...options.headers
     }
   })
