@@ -47,7 +47,7 @@ export function SimpleWork() {
       <p className="mn-sub">used: {w.used}</p>
       {w.github && <p><a href={w.github} target="_blank" rel="noreferrer">see the code on github</a></p>}
       {w.devpost && <p><a href={w.devpost} target="_blank" rel="noreferrer">see it on devpost</a></p>}
-      {w.deck && <p><a href={w.deck} target="_blank" rel="noreferrer">see the slides</a></p>}
+      {w.video && <p><a href={w.video} target="_blank" rel="noreferrer">watch the video</a></p>}
       <p><Link to="/#projects">back</Link></p>
     </section>
   )

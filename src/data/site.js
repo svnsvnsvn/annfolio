@@ -26,7 +26,31 @@ export const works = [
     desc: 'Cog learns from decisions you felt good about and uses that history to guide your next move. One of my first design projects, made with Kenna Chhoeng and Belle Chhoeng for FigBuild 2026. You tell it a decision by text or voice, rate how you felt about the choice afterward, and it uses those satisfaction scores to suggest options that worked out well before, so everyday choices wear you out a little less.',
     used: 'Figma (interactive prototype), React',
     hi: 'I made it in a weekend with friends for Figma\'s FigBuild designathon. It was my first designathon and so much fun, and it let me practice prototyping.',
-    github: null, devpost: 'https://devpost.com/software/cog-figbuild-2026-vp16rh', deck: 'https://www.figma.com/deck/tpyO0Mni9RDAkqZn3I72AT/COG_Slides',
+    github: null, devpost: 'https://devpost.com/software/cog-figbuild-2026-vp16rh', video: 'https://vimeo.com/1172002106',
+    // what each slide says, in order. the pictures are /img/cog/01.webp and up
+    slides: [
+      'Cog. Clear the fog. By Ann Ubaka, Kenna Chhoeng and Belle Chhoeng',
+      'The problem: have you ever wished you could know which decision would make you feel better?',
+      'Our sense: what if your brain could remember what made previous decisions successful?',
+      'Meet Benji, a full time student and worker who wakes up anxious about everything on his plate',
+      'With many possibilities, his thoughts feel scattered and he second guesses where to begin',
+      'Introducing Cog, the app his friend told him to download',
+      'Benji tells Cog on his watch that he needs help prioritizing his to-do lists, then opens his phone to see more',
+      'How it works: Cog learns from your past experiences and satisfaction to help you make faster choices',
+      'The loop: ask Cog, Cog analyzes your pattern, Cog recommends options, you choose, Cog learns',
+      'Enter your choices by text or by voice',
+      'Past decisions screen with decision frequency by day',
+      'A past decision with its satisfaction score of 91%',
+      'Brain chemical timeline: dopamine, cortisol and serotonin through the day',
+      'Body signal map: how hunger and stress affect decisions',
+      'Highly satisfied decision chart: which decisions led to high satisfaction',
+      'Edge cases',
+      'Edge case, preference changes: users can update preferences and give quick feedback',
+      'Edge case, poor satisfaction feedback: Cog infers satisfaction from behavior',
+      'More edge cases: reinforcing bad habits and high stakes decisions',
+      'Assets: wavelength, nav bars, chat boxes, microphone, calendar and the drawings of Benji',
+      'Thank you!'
+    ],
     simple: 'decision helper prototype, FigBuild 2026', tag: 'figma'
   },
   {
