@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { sound } from '../../sounds'
 
 const file = (slug, i) => `/img/${slug}/${String(i + 1).padStart(2, '0')}.webp`
 
@@ -8,7 +9,11 @@ function Slides({ slug, name, slides }) {
   const startX = useRef(null)
   const swiped = useRef(false)
   const last = slides.length - 1
-  const go = (i) => setOn(Math.max(0, Math.min(last, i)))
+  const go = (i) => {
+    const to = Math.max(0, Math.min(last, i))
+    if (to !== on) sound('flip')
+    setOn(to)
+  }
 
   // have the next one ready so flipping feels instant
   useEffect(() => {

@@ -13,6 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@anaarsonist/ruido": "0.2.3",
     "@vercel/analytics": "^2.0.1",
     "daily-color": "^4.3.0",
     "react": "^18.2.0",

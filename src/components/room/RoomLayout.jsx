@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links, hasNewNote } from '../../data/site'
+import { setSound, sound, soundIsOn } from '../../sounds'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
@@ -26,7 +28,17 @@ function Logo() {
 function RoomLayout({ children }) {
   const { theme, toggleTheme, toggleMode } = useTheme()
   const dark = theme === 'dark'
+  const [noisy, setNoisy] = useState(soundIsOn)
   const { pathname } = useLocation()
+  const flipLamp = () => {
+    sound(dark ? 'lampOn' : 'lampOff')
+    toggleTheme()
+  }
+  const flipSound = () => {
+    setSound(!noisy)
+    setNoisy(!noisy)
+    sound('pop')
+  }
   const home = pathname === '/'
   // the profile column is only on home and about, so shorter pages aren't left with a tall empty middle
   const withMe = home || pathname === '/about'
@@ -50,8 +62,9 @@ function RoomLayout({ children }) {
           </div>
           <div className="strip">
             <div className="modes">
-              view: <button className="lk" onClick={toggleTheme}>{dark ? 'day mode' : 'night mode'}</button>
+              view: <button className="lk" onClick={flipLamp}>{dark ? 'day mode' : 'night mode'}</button>
               &nbsp;&nbsp; <button className="lk" onClick={toggleMode}>simple mode</button>
+              &nbsp;&nbsp; <button className="lk" onClick={flipSound} title={noisy ? 'turn sounds off' : 'turn sounds on'}>{noisy ? 'sound off' : 'sound on'}</button>
             </div>
           </div>
 
@@ -116,7 +129,7 @@ function RoomLayout({ children }) {
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
               <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
             </div>
-            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a><br />the cat is <a href="https://en.wikipedia.org/wiki/Neko_(software)" target="_blank" rel="noreferrer">neko</a> by kenji gotoh</span>
+            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a><br />the cat is <a href="https://en.wikipedia.org/wiki/Neko_(software)" target="_blank" rel="noreferrer">neko</a> by kenji gotoh<br />sounds made with <a href="https://github.com/AnaArsonist/ruido" target="_blank" rel="noreferrer">ruido</a></span>
           </footer>
         </div>
       </div>

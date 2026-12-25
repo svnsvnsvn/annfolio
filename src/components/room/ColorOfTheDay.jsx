@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { sound } from '../../sounds'
 import Box from './Box'
 import { colorFor, friends, nameFor } from '../../data/colors'
 
@@ -16,6 +17,7 @@ function ColorOfTheDay() {
   }, [today])
 
   const copy = (c) => navigator.clipboard?.writeText(c).then(() => {
+    sound('pop')
     setCopied(c)
     setTimeout(() => setCopied(''), 1600)
   }).catch(() => {})
