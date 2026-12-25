@@ -9,11 +9,11 @@
 --puff:#FFFAFB;--clouds:url(/img/bed/clouds-day.png);--puffs:url(/img/bed/puffs-day.png);
 color:var(--ink)}
 .room.dark{
---blanket:#2B3259;--check:rgba(92,103,158,.22);--sheet:#3B4374;--quilt:#454E83;
---paper:#313866;--line:#5A649B;--bar:#454D84;--barcheck:rgba(120,130,190,.2);--title:#F3C1D1;--halo:#2F3663;
---ink:#E4E7F6;--soft:#B7BFE0;--pink:#F3C1D1;--tint:#394172;--dots:#4D568D;
+--blanket:#262D55;--check:rgba(104,117,178,.2);--sheet:#3B2F52;--quilt:#4E3F69;
+--paper:#483A62;--line:#7A5C83;--bar:#69496F;--barcheck:rgba(226,150,182,.17);--title:#FFDCE6;--halo:#533A5C;
+--ink:#F3EAF5;--soft:#CFBFDA;--pink:#F8BFD2;--tint:#56466F;--dots:#66527F;--leaf:#BFD198;
 --lace:url(/img/bed/lace-night.png);--trim:url(/img/bed/trim-night.png);--bow:url(/img/bed/bow-night.png);
---puff:#59639B;--clouds:url(/img/bed/clouds-night.png);--puffs:url(/img/bed/puffs-night.png);
+--puff:#6E5478;--clouds:url(/img/bed/clouds-night.png);--puffs:url(/img/bed/puffs-night.png);
 color:var(--ink)}
 
 /* the blanket */
@@ -53,7 +53,7 @@ background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelat
 .room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
 
 /* the lights are off for the pictures too */
-.room.dark .works img,.room.dark .chars img,.room.dark .np-hero img,.room.dark .log img,.room.dark .blinkies img,.room.dark .friends img,.room.dark .inner>img,.room.dark .inner>picture img,.room.dark .cotd-top img,.room.dark .peek>picture img,.room.dark .ruffle::after{filter:brightness(.9) saturate(.94)}
+.room.dark .works img,.room.dark .chars img,.room.dark .np-hero img,.room.dark .log img,.room.dark .blinkies img,.room.dark .friends img,.room.dark .inner>img,.room.dark .inner>picture img,.room.dark .cotd-top img,.room.dark .peek>picture img,.room.dark .ruffle::after{filter:brightness(.95)}
 .room.dark .works a:hover img{filter:none}
 
 /* now playing */
@@ -117,5 +117,26 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .friends{gap:8px}
 }
 
-/* a softer blue behind the portrait at night so her hair still shows */
+/* Night has its own things too: stars stitched on the blanket, and every small part
+   that room.css still colored for the old navy site. */
+.room.dark .bg{background-image:url(/img/bed/stars-night.png),linear-gradient(var(--check) 50%,transparent 50%),linear-gradient(90deg,var(--check) 50%,transparent 50%);background-size:240px 240px,24px 24px,24px 24px;background-attachment:scroll}
 .room.dark .ruffle .pat{background-color:#6373AE;background-image:radial-gradient(#8E9CCF 2.3px,transparent 2.7px),radial-gradient(#8E9CCF 1.5px,transparent 1.9px)}
+.room.dark a,.room.dark button.lk,.room.dark .strip button.lk,.room.dark .sub,.room.dark .feel-t,.room.dark .past-cap b,.room.dark .past-row [aria-pressed=true] span,.room.dark .cov .rate,.room.dark .cal .sun{color:var(--pink)!important}
+.room.dark .cal .sat{color:#B4C6F2!important}
+.room.dark .post-t{color:var(--ink)}
+.room.dark .facts b,.room.dark .log b,.room.dark .gb b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:var(--leaf)}
+.room.dark .sub,.room.dark .pager{border-color:var(--dots)}
+.room.dark .wl-s,.room.dark .mcol span,.room.dark .shelf .muted,.room.dark .rec,.room.dark .log .rss-row,.room.dark .tags,.room.dark .kjp,.room.dark .form label{color:var(--soft)!important}
+.room.dark .track,.room.dark .fph,.room.dark .cov .poster,.room.dark .song .art,.room.dark .shelf-k .poster,.room.dark .cov .poster .kind{background:var(--tint);color:var(--soft)}
+.room.dark .track,.room.dark .fph,.room.dark .cov .poster,.room.dark .song .art{border-color:var(--line)}
+.room.dark .form input,.room.dark .form textarea{background:var(--sheet);border-color:var(--line);color:var(--ink)}
+.room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,var(--sheet) 8px 16px);text-shadow:0 0 3px var(--sheet),0 0 3px var(--sheet)}
+.room.dark .rss{color:var(--paper)!important}
+.room.dark .np-hole{background:var(--bar)}
+.room.dark .np-note{text-shadow:1px 1px 0 var(--sheet)}
+.room.dark .foot{color:#E9DCEE}
+.room.dark .foot>.muted{color:inherit!important}
+.room.dark .song{border-color:var(--dots)}
+.room.dark .song b,.room.dark .song b a{color:var(--ink)!important}
+.room.dark .today b,.room.dark .np-note{color:var(--pink)}
+.room.dark .logo{text-shadow:0 1px 5px rgba(38,45,85,.75)}
