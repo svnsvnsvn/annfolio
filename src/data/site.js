@@ -69,14 +69,6 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   },
   {
-    slug: 'k4s', name: 'K4S Ment Care', what: 'mentorship tracker', img: '/img/work-k4s.jpg', thumb: '/img/thumb-k4s.jpg',
-    alt: 'the student application form in K4S Ment Care, in navy and gold. it\'s on the last step, where you review your personal info and emergency contact before submitting',
-    desc: 'A web based mentorship tracking system developed for Krumpin 4 Success, supporting underserved youth through structured mentorship programs. This semester long project was completed in collaboration with two other students. The system includes role based authentication, user management, service and section management, attendance tracking, and student enrollment. Built as part of The Sunflower Network initiative.',
-    used: 'ASP.NET, C#',
-    hi: 'It was fun, and it let me practice using the stack.',
-    github: 'https://github.com/svnsvnsvn/K4S-System-Enhancement-Project', simple: 'mentorship tracker', tag: 'asp.net'
-  },
-  {
     slug: 'ada', name: 'Ada', what: 'team doc assistant, senior capstone', img: '/img/work-ada.jpg',
     alt: 'the Ada home page, off white with big serif letters that say the warm heart of your work. under it is a search box, and an answer that shows the two files it came from',
     desc: 'Ada is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Ada answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
