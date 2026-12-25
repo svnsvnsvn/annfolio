@@ -51,16 +51,17 @@ export const works = [
     github: 'https://github.com/juSeniorCapstone/DigitalAssistant', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
-    slug: 'svn7svn', name: 'svn7svn', what: 'the site you\'re on', img: '/img/work-svn7svn.jpg',
+    slug: 'svn7svn', name: 'svn7svn', what: 'the site you\'re on', img: '/img/work-svn7svn.jpg', night: '/img/work-svn7svn-night.jpg',
     desc: 'a little corner of the web i made.',
     used: 'React, Vite, custom CSS, Spotify API, Vercel',
     hi: 'I have fun making it, and it lets me look back on what I\'ve accomplished.',
     github: 'https://github.com/svnsvnsvn/annfolio', simple: 'the site you\'re on, drawings included', tag: 'react',
+    // night is the same page in dark mode, shown when the visitor is in dark mode.
     // older versions of the site, oldest first. the newest one is the page's main picture
     versions: [
-      { img: '/img/past-first.jpg', when: 'aug 2025', name: 'the first one', note: 'a terminal with a typing prompt and a tiny Toro in the corner.' },
-      { img: '/img/past-terminal.jpg', when: 'aug 2025 to dec 2026', name: 'terminal era', note: 'rounder boxes, a light mode and a music button. it sat like this for over a year.' },
-      { img: '/img/work-svn7svn.jpg', when: 'dec 2026 to now', name: 'this one', note: 'the site you\'re on.' }
+      { img: '/img/past-first.jpg', night: '/img/past-first-night.jpg', when: 'aug 2025', name: 'the first one', note: 'a terminal with a typing prompt and a tiny Toro in the corner.' },
+      { img: '/img/past-terminal.jpg', night: '/img/past-terminal-night.jpg', when: 'aug 2025 to dec 2026', name: 'terminal era', note: 'rounder boxes, new fonts and a music button. it sat like this for over a year.' },
+      { img: '/img/work-svn7svn.jpg', night: '/img/work-svn7svn-night.jpg', when: 'dec 2026 to now', name: 'this one', note: 'the site you\'re on.' }
     ]
   }
 ]

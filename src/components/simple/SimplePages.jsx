@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { simpleSections, works, notes, contactOpen, wip } from '../../data/site'
+import { useTheme } from '../../context/hooks'
 import { ContactForm } from '../../pages/room/Contact'
 
 export function SimpleHome() {
@@ -33,6 +34,7 @@ export function SimpleHome() {
 }
 
 export function SimpleWork() {
+  const night = useTheme().theme === 'dark'
   const { slug } = useParams()
   const w = works.find((x) => x.slug === slug)
   if (!w) return <SimpleMissing />
@@ -40,7 +42,7 @@ export function SimpleWork() {
     <section>
       <h2>project</h2>
       <div className="row"><span style={{ fontWeight: 500 }}>{w.name}</span><span className="muted">{w.tag}</span></div>
-      <img className="shot" src={w.wide || w.img} alt={`${w.name} screenshot`} />
+      <img className="shot" src={(night && w.night) || w.wide || w.img} alt={`${w.name} screenshot`} />
       <p>{w.desc}</p>
       <p className="mn-sub">used: {w.used}</p>
       {w.github && <p><a href={w.github} target="_blank" rel="noreferrer">see the code on github</a></p>}

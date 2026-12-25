@@ -23,7 +23,7 @@ function Home() {
       <Box title="recent works" innerClass="works">
         {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={w.thumb || w.img} alt={`${w.name} screenshot`} />
+            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt={`${w.name} screenshot`} />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}

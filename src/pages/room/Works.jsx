@@ -1,11 +1,13 @@
 import { Link, useParams } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
+import { useTheme } from '../../context/hooks'
 import PastLives from '../../components/room/PastLives'
 import { works } from '../../data/site'
 import NotFound from './NotFound'
 
 export function WorksList() {
+  const night = useTheme().theme === 'dark'
   return (
     <Box level={1} title="works">
       <Crumb trail={[{ label: 'works' }]} />
@@ -13,7 +15,7 @@ export function WorksList() {
       <div className="works" style={{ marginTop: 6 }}>
         {works.map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={w.thumb || w.img} alt={`${w.name} screenshot`} />
+            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt={`${w.name} screenshot`} />
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}
