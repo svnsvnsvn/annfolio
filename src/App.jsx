@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useTheme } from './context/hooks'
+import Neko from './components/Neko'
 import RoomLayout from './components/room/RoomLayout'
 import SimpleLayout from './components/simple/SimpleLayout'
 import { SimpleHome, SimpleWork, SimpleNote, SimpleContact } from './components/simple/SimplePages'
@@ -19,6 +20,7 @@ import { works } from './data/site'
 function CuteSite() {
   return (
     <RoomLayout>
+      <Neko />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

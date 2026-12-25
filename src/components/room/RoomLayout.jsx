@@ -116,7 +116,7 @@ function RoomLayout({ children }) {
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
               <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
             </div>
-            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a></span>
+            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a><br />the cat is <a href="https://en.wikipedia.org/wiki/Neko_(software)" target="_blank" rel="noreferrer">neko</a> by kenji gotoh</span>
           </footer>
         </div>
       </div>
