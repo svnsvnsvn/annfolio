@@ -167,7 +167,7 @@ function Ds({ things, broken, retry }) {
           <div className="ds-menu" ref={menu}>
             {list.map((t, k) => (
               <button className="ds-ic" key={t.id} aria-label={t.name} aria-pressed={k === at} onClick={() => pick(k)}>
-                <span className={`cart s-cut kind-${t.kind}`}><Art thing={t} /></span>
+                <span className={`cart kind-${t.kind}`}><Art thing={t} /></span>
               </button>
             ))}
             {!list.length && <p className="ds-none">
@@ -188,7 +188,7 @@ function Ds({ things, broken, retry }) {
         <button className="ds-key k-mine" tabIndex={-1} aria-hidden="true" onClick={() => navigate('/desk')} />
       </div>
       <p className="ds-tip">tap a cartridge, or press x and it picks for you</p>
-      <p className="ds-thanks">the stylus is cut from <a href="https://commons.wikimedia.org/wiki/File:Nintendo_DS_Rose.JPG" target="_blank" rel="noreferrer">a photo by savant-fou</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">cc by-sa 3.0</a></p>
+      <p className="ds-thanks">the stylus is cut from <a href="https://commons.wikimedia.org/wiki/File:Nintendo_DS_Rose.JPG" target="_blank" rel="noreferrer">a photo by savant-fou</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">cc by-sa 3.0</a>. the cartridges are <a href="https://commons.wikimedia.org/wiki/File:Nintendo_game_cards.jpg" target="_blank" rel="noreferrer">a photo by derrick rossignol</a> that i cut out and colored in, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">cc by-sa 4.0</a></p>
     </div>
   )
 }

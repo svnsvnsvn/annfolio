@@ -91,7 +91,7 @@ function Picture({ t, onFile, onPose }) {
 
   if (!picOf(t)) return (
     <div className="d-pic">
-      <label className={`cart s-cut kind-${t.kind}`}><Art thing={t} />{choose}</label>
+      <label className={`cart kind-${t.kind}`}><Art thing={t} />{choose}</label>
       <p>tap to add a picture. without one it wears fabric.</p>
     </div>
   )
@@ -123,7 +123,7 @@ function Picture({ t, onFile, onPose }) {
 
   return (
     <div className="d-pic has">
-      <div className={`cart s-cut kind-${t.kind}`} role="group" tabIndex={0} aria-label="the picture, arrow keys move it" onKeyDown={arrows}
+      <div className={`cart kind-${t.kind}`} role="group" tabIndex={0} aria-label="the picture, arrow keys move it" onKeyDown={arrows}
         onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); from.current = [e.clientX, e.clientY] }} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop}>
         <Art thing={t} />
       </div>

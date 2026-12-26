@@ -89,7 +89,7 @@ background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*
 .room .ds-talk::-webkit-scrollbar{display:none}
 .room .ds-talk.on::after{content:'';display:inline-block;width:7px;height:13px;margin-left:2px;vertical-align:-2px;background:var(--heart)}
 
-/* bottom screen: every thing is a little cartridge, and its color says what kind it is */
+/* bottom screen: every thing is a real cartridge, and its color says what kind it is */
 .room .ds-shelf{display:flex;align-items:center;justify-content:space-between;flex:none;height:38px;padding-bottom:8px;background:var(--trim) left bottom repeat-x,linear-gradient(var(--bar),var(--bar)) 0 0/100% 32px no-repeat;color:var(--title);font-size:14px;image-rendering:pixelated}
 .room .ds-shelf>span{display:flex;align-items:center;gap:7px}
 .room .ds-shelf button{width:44px;height:30px;display:grid;place-items:center}
@@ -97,11 +97,14 @@ background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*
 .room .ds-menu{flex:1;overflow:auto;overscroll-behavior:contain;padding:9px 10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 10px;align-content:start;grid-auto-rows:max-content;scrollbar-width:none}
 .room .ds-menu::-webkit-scrollbar{display:none}
 .room .ds-menu .ds-none{grid-column:1/-1}
-.room .ds-ic{position:relative;aspect-ratio:1/1.08}
-.room .cart{position:absolute;inset:0;background:var(--c1);transition:transform .1s steps(2)}
-.room.dark .cart,.room.dark .ds-shot{background:color-mix(in srgb,var(--c1) 78%,#fff)}
-.room .cart::before{content:'';position:absolute;left:24%;right:24%;top:3px;height:5px;background:repeating-linear-gradient(90deg,rgba(80,40,60,.28) 0 2px,transparent 2px 5px)}
-.room .cart .s-art{position:absolute;inset:11px 5px 6px;width:auto;height:auto}
+.room .ds-ic{position:relative;aspect-ratio:33/35}
+.kind-movies{--cart:url(/img/ds/cart-movies.webp)}.kind-shows{--cart:url(/img/ds/cart-shows.webp)}.kind-anime{--cart:url(/img/ds/cart-anime.webp)}.kind-misc{--cart:url(/img/ds/cart-misc.webp)}
+.room .cart{position:absolute;inset:0;transition:transform .1s steps(2);filter:drop-shadow(0 2px 1px rgba(80,40,60,.28))}
+.room.dark .ds-shot{background:color-mix(in srgb,var(--c1) 78%,#fff)}
+/* the plastic sits on top and the picture shows through where the sticker goes */
+.room .cart::after{content:'';position:absolute;inset:0;background:var(--cart) 0 0/100% 100%;pointer-events:none}
+.room.dark .cart::after{filter:brightness(.86)}
+.room .cart .s-art{position:absolute;inset:5% 9% 8% 6.7%;width:auto;height:auto}
 .room .ds-scr .s-art b{font:12px/1.12 'DotGothic16',monospace;padding:2px 3px;border-radius:0;max-width:100%}
 .room .ds-shot .s-art b{font-size:14px}
 .room .ds-ic[aria-pressed=true] .cart{transform:translateY(-2px)}
@@ -126,5 +129,5 @@ background:linear-gradient(var(--heart),var(--heart)) 0 0/11px 3px,linear-gradie
 .ds-clock{padding:4px 7px 5px;left:calc(var(--u)*3);top:calc(var(--u)*2)}.ds-room{font-size:11px}.ds-clock b{font-size:19px}
 }
 @container dsfit (max-width:310px){.room .it-phone{display:none}.room .k-start b,.room .k-select b{font-size:7.5px;letter-spacing:0}.ds-clock b{font-size:17px}.room .ds-room{font-size:10px}
-.room .ds-talk{height:42px;padding:4px 8px}.room .ds-card{gap:5px 7px;padding:6px}.room .ds-shot{--s:calc(44.4cqw - 65px)}.room .quiet .ds-shot{--s:25cqw}.room .ds-scr h2{font-size:13px;line-height:1.15}.room .ds-scr .ds-where{font-size:11.5px}.room .ds-scr .s-hearts{margin-top:3px;height:13px}.room .ds-scr .s-heart{width:15px;height:13px}.room .ds-menu{gap:9px 7px;padding:7px 7px 10px}.room .cart .s-art{inset:10px 4px 5px}.room .ds-scr .cart .s-art b{padding:1px;letter-spacing:-.05em}}
+.room .ds-talk{height:42px;padding:4px 8px}.room .ds-card{gap:5px 7px;padding:6px}.room .ds-shot{--s:calc(44.4cqw - 65px)}.room .quiet .ds-shot{--s:25cqw}.room .ds-scr h2{font-size:13px;line-height:1.15}.room .ds-scr .ds-where{font-size:11.5px}.room .ds-scr .s-hearts{margin-top:3px;height:13px}.room .ds-scr .s-heart{width:15px;height:13px}.room .ds-menu{gap:9px 7px;padding:7px 7px 10px}.room .ds-scr .cart .s-art b{padding:1px;letter-spacing:-.05em}}
 @media(prefers-reduced-motion:reduce){.ds-fit *,.ds-fit *::before,.ds-fit *::after{animation:none!important;transition:none!important}}

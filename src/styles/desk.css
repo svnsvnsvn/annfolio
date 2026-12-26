@@ -36,14 +36,11 @@
 .room .d-paper p{margin:0 0 10px}
 .d-write{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
 .d-pic{text-align:center;color:var(--soft);font-size:13px;position:sticky;top:12px}
-.d-pic .cart{display:block;aspect-ratio:1/1.08;cursor:pointer;margin-bottom:9px}
-.d-pic .cart{position:relative;inset:auto;background:var(--c1)}
-.dark .d-pic .cart{background:color-mix(in srgb,var(--c1) 78%,#fff)}
-.d-pic .cart::before{content:'';position:absolute;left:24%;right:24%;top:7px;height:10px;background:repeating-linear-gradient(90deg,rgba(80,40,60,.28) 0 4px,transparent 4px 10px)}
-.d-pic .s-art{position:absolute;inset:24px 11px 13px;width:auto;height:auto}
+.d-pic .cart{display:block;aspect-ratio:33/35;cursor:pointer;margin-bottom:9px}
+.d-pic .cart{position:relative;inset:auto}
 .d-pic .s-art b{font-size:17px;overflow-wrap:anywhere}
 .d-pic.has .cart{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.d-pic.has .cart:active{cursor:grabbing}
-.room .d-pic.has .cart:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--heart)}
+.room .d-pic.has .cart:focus-visible{outline:3px solid var(--heart);outline-offset:2px}
 .d-pose label{display:flex;align-items:center;gap:10px;min-height:44px}.d-pose [type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--heart);cursor:pointer}
 .d-pose .d-swap{position:relative;justify-content:center;border-radius:8px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}
 .d-pose .d-swap:focus-within{box-shadow:inset 0 0 0 2px var(--heart)}
@@ -75,7 +72,7 @@
 .d-paper{padding:16px 0 8px}.room .d-tabs button{font-size:13px}
 .d-write{grid-template-columns:minmax(0,1fr);gap:16px}
 .d-pic{position:static;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;text-align:left}.d-pic .cart{margin:0}.d-pic.has{grid-template-columns:150px minmax(0,1fr)}
-.d-pic .s-art{inset:17px 7px 8px}.d-pic .cart::before{top:5px;height:7px}.d-pic .s-art b{font-size:13px}
+.d-pic .s-art b{font-size:13px}
 .room .d-row{grid-template-columns:46px minmax(0,1fr)}.d-row .s-hearts{grid-column:2}.d-row{row-gap:4px!important}
 }
 @media(max-width:350px){.d-hearts .s-heart{width:24px;height:20px}.room .d-hearts button{padding:12px 8px}}
