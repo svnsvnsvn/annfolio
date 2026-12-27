@@ -215,8 +215,16 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 @keyframes podwait{50%{opacity:.25}}
 .room .pod-song{color:inherit;text-decoration:none;display:flex;align-items:center;gap:3cqw;padding:0 3.4cqw}
 .room .pod-song img{width:34cqw;height:34cqw;flex:none;object-fit:cover}
-.room .pod-song p{margin:0;min-width:0;font-weight:400;font-size:5.7cqw;line-height:1.25;color:#444;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:anywhere}
+.room .pod-song p{margin:0;min-width:0;font-weight:400;font-size:5.7cqw;line-height:1.25;color:#444;flex:1}
 .room .pod-song b{display:block;color:#111;margin-bottom:1.6cqw}
+/* long names go around like on a real one. they wait a moment at the start of every lap */
+.room .slide{display:block;overflow:hidden;white-space:nowrap}
+.room .slide>span,.room .slide>span>span{display:inline-block}
+.room .slide-again{padding-left:9cqw}
+.room .slide-go{animation:slideby linear infinite}
+@keyframes slideby{0%,18%{transform:none}100%{transform:translateX(calc(-50% - 4.5cqw))}}
+@media (hover:hover){.room .pod-screen :hover>.slide-go{animation-play-state:paused}}
+.room .pod-song:focus-visible .slide-go{animation-play-state:paused}
 .room .pod-list{list-style:none;margin:0;padding:0;overflow:hidden}
 .room .pod-list button{display:block;width:100%;height:10.45cqw;padding:0 3cqw;border:0;background:none;color:inherit;font:inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .room .pod-list .here{background:linear-gradient(#5DB4EC,#1A78C8);color:#fff}
@@ -236,4 +244,4 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .np a.pod-song,.room .np a.pod-song:hover{text-decoration:none!important}
 @media (hover:hover){.room .pod-song:hover b{color:#1A78C8}}
 .room .pod-song:focus-visible{outline:2px solid #1A78C8;outline-offset:-3px}
-@media (prefers-reduced-motion:reduce){.room .pod *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.room .pod *{animation:none!important}.room .pod-song .slide{white-space:normal;overflow-wrap:anywhere}.room .slide-again{display:none!important}}

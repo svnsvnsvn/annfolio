@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import spotifyService from '../../services/spotifyService'
 import { songId, useSnippet } from '../../snippet'
 import { colorFor } from '../../data/colors'
+import Slide from './Slide'
 import { useToday } from '../../hooks/useToday'
 
 // spotify's covers come in a few sizes, and this swaps a tiny one for a medium one
@@ -108,13 +109,13 @@ function NowPlaying() {
           {screen === 'song' && song && (
             <a className="pod-song" href={song.spotifyUrl} target="_blank" rel="noreferrer" aria-label={`${song.name} by ${song.artist}, on spotify`}>
               {song.albumArt && <img src={cover(song.albumArt)} alt="" />}
-              <p><b>{song.name}</b>{song.artist}</p>
+              <p><b><Slide>{song.name}</Slide></b><Slide>{song.artist}</Slide></p>
             </a>
           )}
           {screen === 'songs' && (
             <ul className="pod-list" ref={list}>
               {songs.map((s, k) => (
-                <li key={songId(s.spotifyUrl)}><button tabIndex={-1} className={k === row ? 'here' : undefined} onClick={() => choose(k)}>{s.name}</button></li>
+                <li key={songId(s.spotifyUrl)}><button tabIndex={-1} className={k === row ? 'here' : undefined} onClick={() => choose(k)}>{k === row ? <Slide>{s.name}</Slide> : s.name}</button></li>
               ))}
             </ul>
           )}
