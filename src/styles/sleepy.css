@@ -1,11 +1,24 @@
-/* the sleeping pixel Seven in the banner: her drawn dream bubbles breathe, and pop when she's poked */
+/* the sleeping pixel Seven in the banner: she and her drawn dream bubbles breathe, and poking her twice lets the bubbles loose */
 .sleepy-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.sleepy{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:default;-webkit-tap-highlight-color:transparent}
+.sleepy{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sleepy-me,.sleepy-me i{position:absolute;inset:0;transform-origin:50% 100%}
+.sleepy-me i{background:url(/img/sleepy-day.webp) 0 0/100% 100%;animation:snooze 3.4s ease-in-out infinite}
+.room.dark .sleepy-me i{background-image:url(/img/sleepy-night.webp)}
 .dream-patch{position:absolute;pointer-events:none}
 .dream{position:absolute;pointer-events:none;transform-origin:70% 80%;animation:breathe 3.4s ease-in-out infinite}
 .dream.small{transform-origin:80% 90%;animation-delay:-.5s}
 .sleepy:hover~.dream{animation-duration:2.2s}
-.dream.pop{animation:pop .5s ease-out forwards,breathe 3.4s ease-in-out .9s infinite}
+.dream.regrow{animation:regrow .7s ease-out,breathe 3.4s ease-in-out .7s infinite}
 @keyframes breathe{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2px,-4px) scale(1.1)}}
-@keyframes pop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.35);opacity:.9}55%{transform:scale(1.4);opacity:0}100%{transform:scale(.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.dream,.dream.pop{animation:none}}
+@keyframes snooze{50%{transform:scale(1.006,1.016)}}
+@keyframes regrow{0%{transform:scale(0)}65%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* the loose bubbles, and what they're carrying */
+.dream-px,.dream-held{position:fixed;left:0;top:0;pointer-events:none}
+.dream-px{z-index:60;image-rendering:pixelated}
+.dream-held{z-index:50;right:0;bottom:0;overflow:hidden}
+.held{position:absolute;left:0;top:0;will-change:transform}
+.held img{max-width:none}
+.grab{position:absolute;left:0;top:0;border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.grab:active{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.dream,.dream.regrow,.sleepy-me i{animation:none}.sleepy{cursor:default}}

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import Box from '../../components/room/Box'
 import Characters from '../../components/room/Characters'
@@ -8,13 +9,16 @@ import { useTheme } from '../../context/hooks'
 import { works, notes, foods, wip } from '../../data/site'
 import { FoodPhoto } from './Food'
 
+// word by word, so my dream bubbles can carry them off one at a time
+const hi = 'hi hi, welcome! this site is my portfolio, my blog and my little corner of the web all in one. click around and stay a while'
+
 function Home() {
   const night = useTheme().theme === 'dark'
   return (
     <>
       <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue, a white cat, cheering with both arms up" style={{ width: 96, flex: 'none' }} />
-        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my blog and my little corner of the web all in one. click around and stay a while <Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
+        <div className="hi" style={{ paddingBottom: 4 }}>{hi.split(' ').map((w, i) => <Fragment key={i}><span>{w}</span> </Fragment>)}<Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
         {night
           ? <PixelGif key="night" name="good-night" className="hello" alt="a little white bear in a blue nightcap hugging a pillow, with a sign that says good night" width="130" height="94" />
           : <PixelGif key="day" name="hello" className="hello" alt="a pink bunny with a flowery sign that says hello" width="130" height="109" />}

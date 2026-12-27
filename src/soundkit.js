@@ -4,7 +4,7 @@ import { reverb } from '@anaarsonist/ruido/effects'
 
 // a small bedroom with a lot of blankets in it
 const bedroom = reverb({ decay: 0.22, predelay: 0.004, damping: 0.9, tone: 2200, mix: 0.09 })
-const cue = (gain, layers) => defineCue({ gain, room: 0, effects: [bedroom], vary: { pitch: 0.012, level: 0.08 }, layers })
+const cue = (gain, layers, more) => defineCue({ gain, room: 0, effects: [bedroom], vary: { pitch: 0.012, level: 0.08 }, layers, ...more })
 
 const cues = {
   // the switch on a bedside lamp: the press, then the spring letting go.
@@ -34,7 +34,28 @@ const cues = {
     tone({ frequency: 420, glideTo: 880, glideTime: 0.045, attack: 0.003, decay: 0.07, peak: 0.16 }),
     struck({ frequency: 880, material: 'marimba', decay: 0.16, peak: 0.035, offset: 0.03, hardness: 0 }),
   ]),
+  // my dream bubble filling up: a soft breath with one small lift. the second poke plays it higher
+  swell: cue(1, [
+    tone({ frequency: 294, glideTo: 392, glideTime: 0.06, attack: 0.012, decay: 0.15, peak: 0.13 }),
+    tone({ frequency: 784, attack: 0.02, decay: 0.09, peak: 0.02, offset: 0.03 }),
+  ]),
+  // it goes: the skin snaps up, then the air in it lands on the blankets
+  burst: cue(0.7, [
+    tone({ frequency: 262, glideTo: 659, glideTime: 0.045, attack: 0.003, decay: 0.1, peak: 0.2 }),
+    knock(196, { decay: 0.06, peak: 0.18 }),
+    struck({ frequency: 523.25, material: 'marimba', decay: 0.26, peak: 0.05, offset: 0.035, hardness: 0 }),
+  ]),
+  // one of the little ones. dream.js tunes it by size
+  bubble: cue(1, [
+    tone({ frequency: 420, glideTo: 880, glideTime: 0.045, attack: 0.003, decay: 0.07, peak: 0.16 }),
+    struck({ frequency: 880, material: 'marimba', decay: 0.16, peak: 0.035, offset: 0.03, hardness: 0 }),
+  ], { retrigger: 'stack', minInterval: 0.03 }),
+  // what it was carrying drops back onto the bed
+  land: cue(1, [
+    knock(262, { attack: 0.004, decay: 0.045, peak: 0.13 }),
+    thud(190, { decay: 0.05, peak: 0.16 }),
+  ], { minInterval: 0.05, vary: { pitch: 0.06, level: 0.15 } }),
 }
 
-export const playSound = (name) => play(cues[name])
+export const playSound = (name, how) => play(cues[name], how)
 export default cues

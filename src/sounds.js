@@ -1,4 +1,4 @@
-// Three little sounds, made with ruido. Off until someone turns them on, and
+// Little sounds, made with ruido. Off until someone turns them on, and
 // nothing is downloaded before that.
 let on = false
 try { on = localStorage.getItem('sound') === 'on' } catch { /* private mode */ }
@@ -14,7 +14,7 @@ export function setSound(next) {
   try { localStorage.setItem('sound', on ? 'on' : 'off') } catch { /* private mode */ }
 }
 
-// lampOff, lampOn, flip or pop
-export function sound(name) {
-  if (on) load().then((k) => on && k.playSound(name)).catch(() => {})
+// the names are in soundkit.js
+export function sound(name, how) {
+  if (on) load().then((k) => on && k.playSound(name, how)).catch(() => {})
 }
