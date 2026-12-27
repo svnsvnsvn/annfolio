@@ -90,6 +90,24 @@ const cues = {
     fm({ frequency: 784, ratio: 2, index: 0.7, indexTo: 0.1, attack: 0.005, decay: 0.12, peak: 0.06, offset: 0.07 }),
     fm({ frequency: 523.25, ratio: 2, index: 0.5, indexTo: 0.05, attack: 0.006, decay: 0.22, peak: 0.07, offset: 0.16 }),
   ]),
+  // the trash in the gather demo. each one sounds like what it's made of, so you hear the answer
+  // an empty bottle set down on its side: hard glass with a hollow middle
+  bottle: cue(0.9, [
+    struck({ frequency: 1046.5, material: 'glass', decay: 0.24, peak: 0.075, hardness: 1600 }),
+    knock(392, { decay: 0.05, peak: 0.14 }),
+  ]),
+  // a flicked can: thin tin that rings for a second and rocks back once
+  can: cue(1.35, [
+    click(1700, { decay: 0.01, peak: 0.14 }),
+    struck({ frequency: 784, material: 'metal', decay: 0.13, peak: 0.075, hardness: 1200 }),
+    struck({ frequency: 880, material: 'metal', decay: 0.07, peak: 0.03, offset: 0.085, hardness: 900 }),
+  ]),
+  // an egg carton: soft paper pulp, nothing in it rings
+  eggs: cue(1, [
+    knock(294, { attack: 0.004, decay: 0.035, peak: 0.2 }),
+    thud(196, { decay: 0.05, peak: 0.14 }),
+    knock(262, { attack: 0.004, decay: 0.03, peak: 0.09, offset: 0.07 }),
+  ]),
 }
 
 export const playSound = (name, how) => play(cues[name], how)

@@ -20,12 +20,12 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
   },
   {
-    slug: 'gather', name: 'Gather', what: 'waste image classifier', img: '/img/work-gather.jpg', thumb: '/img/thumb-gather.jpg',
+    slug: 'gather', name: 'Gather', what: 'waste image classifier', img: '/img/work-gather.jpg',
     alt: 'the Gather app: a cream card on forest green with an empty bottle, a drink can and an egg carton on it. the can is traced in pink and the answer under it says metal, over 99% sure',
     desc: 'Show it a photo of something you\'re about to throw out and it tells you what it is and which bin it goes in. It sorts photos into 12 kinds of waste with a MobileNetV2 I retrained on about 12,400 photos. The first dataset I tried had 60 categories, which was way too much for a first computer vision project.',
     used: 'TensorFlow, MobileNetV2, image classification',
     hi: 'It taught me to scope down and really learn the ML pipeline, from preparing the data to deploying the model.',
-    github: 'https://github.com/svnsvnsvn/Gather', simple: 'waste image classifier', tag: 'tensorflow'
+    live: 'https://gather-ymwp.onrender.com', github: 'https://github.com/svnsvnsvn/gather', simple: 'waste image classifier', tag: 'tensorflow'
   },
   {
     slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog-wide.jpg',

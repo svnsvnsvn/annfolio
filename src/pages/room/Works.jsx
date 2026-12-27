@@ -3,6 +3,7 @@ import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
 import { useTheme } from '../../context/hooks'
 import PastLives from '../../components/room/PastLives'
+import GatherDemo from '../../components/room/GatherDemo'
 import Slides from '../../components/room/Slides'
 import { works } from '../../data/site'
 import NotFound from './NotFound'
@@ -16,7 +17,9 @@ export function WorksList() {
       <div className="works" style={{ marginTop: 6 }}>
         {works.map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />
+            {w.slug === 'gather'
+              ? <GatherDemo little />
+              : <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />}
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}
@@ -38,13 +41,15 @@ function Work() {
       {P.versions
         ? <PastLives versions={P.versions} name={P.name} />
         : P.slides ? <Slides key={P.slug} slug={P.slug} name={P.name} slides={P.slides} />
+        : P.slug === 'gather' ? <GatherDemo live={P.live} />
         : <img className="pic" src={P.wide || P.img} alt={P.alt} style={{ width: '100%', margin: '4px 0 6px' }} />}
       <h2 className="sub">what it is</h2><p>{P.desc}</p>
       <h2 className="sub">what i used</h2><p>{P.used}</p>
       <h2 className="sub">what i&apos;m proud of</h2><p>{P.hi}</p>
-      {(P.github || P.devpost || P.video) && (
+      {(P.live || P.github || P.devpost || P.video) && (
         <>
           <h2 className="sub">links</h2>
+          {P.live && <p><a href={P.live} target="_blank" rel="noreferrer">try it with your own photo »</a></p>}
           {P.github && <p><a href={P.github} target="_blank" rel="noreferrer">see the code on github »</a></p>}
           {P.devpost && <p><a href={P.devpost} target="_blank" rel="noreferrer">see it on devpost »</a></p>}
           {P.video && <p><a href={P.video} target="_blank" rel="noreferrer">watch the video »</a></p>}

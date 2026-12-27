@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
+import GatherDemo from '../../components/room/GatherDemo'
 import Box from '../../components/room/Box'
 import Characters from '../../components/room/Characters'
 import Kao from '../../components/room/Kao'
@@ -30,7 +31,9 @@ function Home() {
       <Box title="recent works" innerClass="works">
         {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
-            <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />
+            {w.slug === 'gather'
+              ? <GatherDemo little />
+              : <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />}
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
         ))}

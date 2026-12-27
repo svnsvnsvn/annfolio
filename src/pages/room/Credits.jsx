@@ -11,6 +11,7 @@ const thanks = [
   ['pixel bits', <A key="a" to="https://www.sweetcharm.net/">sweetcharm</A>],
   ['the cat', <><A to="https://en.wikipedia.org/wiki/Neko_(software)">neko</A> by kenji gotoh</>],
   ['button sounds', <>made with <A to="https://github.com/AnaArsonist/ruido">ruido</A></>],
+  ['trash in the gather demo', <A key="a" to="https://github.com/garythung/trashnet">trashnet</A>],
   ['ds music', <>
     <A to={`${oga}cutie-pie`}>cutie pie</A> by francisleemusic, <A to="https://creativecommons.org/licenses/by/3.0/">cc by 3.0</A><br />
     <A to={`${oga}blueberries`}>blueberries</A> by viktor kraus, shortened, <A to="https://creativecommons.org/licenses/by/3.0/">cc by 3.0</A><br />
