@@ -1,7 +1,7 @@
 // Every page of the site is the same app, so without help search engines think they're all one page
 // and pick a random project to show for it. This writes each page its own html file with its own
 // title, description and address. /ann is the resume link: same site, but the preview says Ann Ubaka.
-import { works, wip, notes } from '../src/data/site.js'
+import { works } from '../src/data/site.js'
 import { workNoscript } from './plain-text.js'
 
 const SITE = 'https://svn7svn.com'
@@ -62,8 +62,7 @@ export default function pages() {
         ['/life', 'life outside of work', 'what i\'m watching, playing and listening to.'],
         ['/contact', 'say hi', 'come say hi.'],
         ['/credits', 'credits', 'the people whose things i used.'],
-        ...works.map((w) => [`/works/${w.slug}`, w.name, short(w.desc)]),
-        ...(wip.notes ? [] : [['/blog', 'blog', 'posts from seven.'], ...notes.map((n) => [`/blog/${n.slug}`, n.t || n.simpleTitle, n.simpleSub])])
+        ...works.map((w) => [`/works/${w.slug}`, w.name, short(w.desc)])
       ]
       for (const [path, name, desc] of list) write(`${path.slice(1)}/index.html`, { title: `${name} ♡ svn7svn`, desc, path })
 

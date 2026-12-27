@@ -168,3 +168,11 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .np.snip .np-disc{animation:npspin 3s linear infinite}
 @media (hover:none){.room .song .art i{opacity:1;background:rgba(74,33,54,.34)}}
 @media (prefers-reduced-motion:reduce){.room .song .art svg,.room .np.snip .np-disc{animation:none}}
+
+/* blog posts */
+.room .post-p{white-space:pre-line;overflow-wrap:anywhere}
+.mn .post-p{white-space:pre-line;overflow-wrap:anywhere}
+.room .post-pic{width:min(200px,45%);height:auto}
+
+/* she wears black, so at night she gets a thin edge of moonlight */
+.room.dark .friends picture img{filter:drop-shadow(1px 0 0 #A591C6) drop-shadow(-1px 0 0 #A591C6)}

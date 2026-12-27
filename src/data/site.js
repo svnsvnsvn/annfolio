@@ -1,9 +1,9 @@
 // Everything the redesigned site shows, in one place.
-// Lines marked "(sample)" are stand-ins until Seven writes her own.
+// Blog posts and the ds shelves aren't in here. They get added on /desk and live in annfolio-private.
 
 // sections still being built: true shows "under construction" instead of unfinished content.
 // flip one to false once it has real things in it.
-export const wip = { food: true, notes: true }
+export const wip = { food: true }
 
 // alt is what the picture looks like, for anyone who can't see it. if a picture changes, change its words too
 const siteDay = 'this site in cute mode: a lace-trimmed page on blue gingham with little pixel clouds. a rainbow runs across the banner, where a pixel Seven with long black pigtails sleeps on a white bunny. the boxes have pink gingham bars and tiny bows'
@@ -93,23 +93,6 @@ export const works = [
   }
 ]
 
-// the "new!" badge on notes shows only while the newest note is this many days old
-export const NEW_NOTE_DAYS = 14
-// a note can have its own picture: pic: { src: '/img/....jpg', alt: 'what it shows' }. no pic, no picture.
-
-// newest first
-export const notes = [
-  {
-    slug: 'site-makeover', d: '2026.12.12', simpleWhen: 'dec 2026',
-    simpleTitle: 'redoing my corner of the web', simpleSub: 'about the new site',
-    t: 'the site got a makeover! new layout, night mode and a simple mode',
-    body: [
-      '(sample) this is where the whole post goes. a post reads like a little blog post: a few short paragraphs in your own words, with a picture or two if you like.',
-      '(sample) the homepage only shows one line per post, so this page is where the rest of the story lives.'
-    ]
-  }
-]
-
 export const research = [
   { year: '2026', when: 'Jan 2025 to May 2026', title: 'Florida work zone crash analysis', award: 'published at CRC 2026', where: '1st place poster at the JU Research Symposium',
     desc: 'Analyzed 7+ years of FDOT crash data to uncover temporal and spatial patterns in work zone safety across Florida. Applied machine learning clustering techniques to identify high-risk zones and developed predictive models for crash severity. Published as first author in the Construction Research Congress 2026 proceedings (ASCE) as "Construction Work Zone Safety: Identifying Critical Crash Factors and Patterns in Florida", with Abdallah Alsammani, Mohamed Khalafalla and Doreen Kobelo Regalado. Awarded 1st Place Poster at the 2025 JU Research Symposium.',
@@ -119,12 +102,9 @@ export const research = [
     link: 'https://github.com/svnsvnsvn/REU-2024-YOLOP' }
 ]
 
-// yummy eats: not every meal, just the good ones. newest first (sample until real photos arrive)
-export const foods = [
-  { slug: '2026-12-10', t: 'dish name', d: '2026.12.10', w: 'homemade', photo: null },
-  { slug: '2026-12-06', t: 'dish name', d: '2026.12.06', w: 'eating out', photo: null },
-  { slug: '2026-11-29', t: 'dish name', d: '2026.11.29', w: 'a little treat', photo: null }
-]
+// yummy eats: not every meal, just the good ones. newest first.
+// each one is { slug: '2026-12-10', t: 'what it is', d: '2026.12.10', w: 'homemade', photo: '/img/....jpg', words: 'how it was' }
+export const foods = []
 
 export const characters = [
   { img: '/img/saiki.jpg', name: 'saiki k', alt: 'Saiki K with pink hair and green glasses, very happy about a giant coffee jelly' },
@@ -152,8 +132,7 @@ export const simpleSections = [
     { a: 'JU ACM', b: 'president', when: '2024 to 2026' }
   ] },
   { title: 'research', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
-  { title: 'projects', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
-  ...(wip.notes ? [] : [{ title: 'blog', id: 'blog', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/blog/' + n.slug })) }])
+  { title: 'projects', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) }
 ]
 
 // the message form is paused (it got something inappropriate). set to true to turn it back on.
@@ -166,11 +145,4 @@ export const links = {
   email: 'ubaka@purdue.edu',
   github: 'https://github.com/svnsvnsvn',
   linkedin: 'https://www.linkedin.com/in/helloworld7/'
-}
-
-// true while the newest note is fresh enough for the "new!" badge
-export function hasNewNote(today = new Date()) {
-  if (wip.notes || !notes.length) return false
-  const [y, m, d] = notes[0].d.split('.').map(Number)
-  return (today - new Date(y, m - 1, d)) / 86400000 <= NEW_NOTE_DAYS
 }

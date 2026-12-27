@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
-import { links, hasNewNote } from '../../data/site'
+import { links } from '../../data/site'
+import { isNew, usePosts } from '../../posts'
+import PixelGif from './PixelGif'
 import { onSoundChange, setSound, sound, soundIsOn } from '../../sounds'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
@@ -26,6 +28,7 @@ function Logo() {
 
 // The cute homepage shell: banner, three columns and footer. Pages go in the middle.
 function RoomLayout({ children }) {
+  const posts = usePosts()
   const { theme, toggleTheme, toggleMode } = useTheme()
   const dark = theme === 'dark'
   const [noisy, setNoisy] = useState(soundIsOn)
@@ -81,7 +84,7 @@ function RoomLayout({ children }) {
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
               <Box title="personal" innerClass="nav">
-                {nav('/blog', 'blog', hasNewNote() && <span className="new blink">new!</span>)}
+                {nav('/blog', 'blog', isNew(posts) && <span className="new blink">new!</span>)}
                 {nav('/life', 'life outside of work')}
                 {nav('/food', 'yummy eats')}
                 {nav('/guestbook', 'guestbook')}
@@ -129,6 +132,7 @@ function RoomLayout({ children }) {
               <img src="/img/punchy.png" alt="Punchy from Animal Crossing" width="34" />
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
               <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
+              <PixelGif name="bayonetta" className="px" alt="pixel Bayonetta" width="40" height="65" />
             </div>
             <span className="muted">© 2026 svn7svn, drawings by me<br /><Link to="/credits">credits</Link></span>
           </footer>

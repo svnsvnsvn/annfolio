@@ -1,6 +1,7 @@
 // Shared bits for the private page (/desk): who's allowed in, and where things are kept.
 //
-// Things live in the private repo annfolio-private, in shelf/things.json and shelf/pics/.
+// Things live in the private repo annfolio-private: the shelves in shelf/things.json and shelf/pics/,
+// blog posts in blog/posts.json and blog/pics/.
 // Passkeys and one time challenges live in the same Upstash database as the visitor counter.
 //
 // Settings, in the Vercel dashboard:
@@ -10,7 +11,6 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 
 const REPO = process.env.PRIVATE_REPO || 'svnsvnsvn/annfolio-private'
 const GITHUB = process.env.GITHUB_API || 'https://api.github.com'
-const FILE = 'shelf/things.json'
 const DAYS = 14
 
 export const KINDS = ['movies', 'shows', 'anime', 'misc']
@@ -118,20 +118,20 @@ async function github(path, options = {}) {
   return res
 }
 
-export async function readThings() {
-  const res = await github(FILE)
-  if (!res) return { things: [], sha: undefined }
+async function readList(path) {
+  const res = await github(path)
+  if (!res) return { list: [], sha: undefined }
   const file = await res.json()
-  return { things: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')), sha: file.sha }
+  return { list: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')), sha: file.sha }
 }
 
 // read, change, write. if something else saved in between, start over from the newest copy.
-export async function changeThings(change, message) {
+async function changeList(path, change, message) {
   for (let n = 0; ; n++) {
-    const { things, sha } = await readThings()
-    const next = change(things)
+    const { list, sha } = await readList(path)
+    const next = change(list)
     try {
-      await github(FILE, { method: 'PUT', body: JSON.stringify({ message, sha, content: Buffer.from(`${JSON.stringify(next, null, 2)}\n`).toString('base64') }) })
+      await github(path, { method: 'PUT', body: JSON.stringify({ message, sha, content: Buffer.from(`${JSON.stringify(next, null, 2)}\n`).toString('base64') }) })
       return next
     } catch (error) {
       if (error.status !== 409 && error.status !== 422) throw error
@@ -140,19 +140,29 @@ export async function changeThings(change, message) {
   }
 }
 
-export const savePic = (name, bytes) => github(`shelf/pics/${name}`, { method: 'PUT', body: JSON.stringify({ message: 'new picture', content: bytes.toString('base64') }) })
+export const readThings = async () => ({ things: (await readList('shelf/things.json')).list })
+export const changeThings = (change, message) => changeList('shelf/things.json', change, message)
+export const readPosts = async () => (await readList('blog/posts.json')).list
+export const changePosts = (change, message) => changeList('blog/posts.json', change, message)
 
-export async function readPic(name) {
-  const res = await github(`shelf/pics/${name}`, { headers: { Accept: 'application/vnd.github.raw+json' } })
+// where is 'shelf' or 'blog'
+export const savePic = (name, bytes, where = 'shelf') => github(`${where}/pics/${name}`, { method: 'PUT', body: JSON.stringify({ message: 'new picture', content: bytes.toString('base64') }) })
+
+export async function readPic(name, where = 'shelf') {
+  const res = await github(`${where}/pics/${name}`, { headers: { Accept: 'application/vnd.github.raw+json' } })
   return res && Buffer.from(await res.arrayBuffer())
 }
 
-export async function dropPic(name) {
-  const res = await github(`shelf/pics/${name}`)
+export async function dropPic(name, where = 'shelf') {
+  const res = await github(`${where}/pics/${name}`)
   if (!res) return
   const { sha } = await res.json()
-  await github(`shelf/pics/${name}`, { method: 'DELETE', body: JSON.stringify({ message: 'cleaned up a picture', sha }) })
+  await github(`${where}/pics/${name}`, { method: 'DELETE', body: JSON.stringify({ message: 'cleaned up a picture', sha }) })
 }
 
 // what a visitor is allowed to know about a thing
 export const forEveryone = ({ id, name, kind, spot, hearts, why, pic, look, at }) => ({ id, name, kind, spot, hearts, why, pic, look, at })
+
+// newest first. two on the same day go by which was written last.
+export const inOrder = (posts) => [...posts].sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at)
+export const postForEveryone = ({ slug, title, date, words, pic, alt }) => ({ slug, title, date, words, pic, alt })

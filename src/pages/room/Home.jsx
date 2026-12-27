@@ -6,7 +6,8 @@ import Kao from '../../components/room/Kao'
 import Peek from '../../components/room/Peek'
 import PixelGif from '../../components/room/PixelGif'
 import { useTheme } from '../../context/hooks'
-import { works, notes, foods, wip } from '../../data/site'
+import { works, foods, wip } from '../../data/site'
+import { dotted, usePosts } from '../../posts'
 import { FoodPhoto } from './Food'
 
 // word by word, so my dream bubbles can carry them off one at a time
@@ -14,6 +15,7 @@ const hi = 'hi hi, welcome! this site is my portfolio, my blog and my little cor
 
 function Home() {
   const night = useTheme().theme === 'dark'
+  const posts = usePosts()
   return (
     <>
       <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
@@ -45,12 +47,12 @@ function Home() {
       </Box>
       </Peek>
 
-      {/* notes and yummy eats show up here once their wip flag in site.js is off */}
-      {!wip.notes && (
+      {/* the blog shows up here once there's a post, and yummy eats once its wip flag in site.js is off */}
+      {Array.isArray(posts) && posts.length > 0 && (
         <Box title="blog + updates" innerClass="log">
           <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
-          {notes.slice(0, 4).map((n) => (
-            <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/blog/${n.slug}`}>read more »</Link></div>
+          {posts.slice(0, 4).map((p) => (
+            <div key={p.slug}><b>{dotted(p.date)}</b>{p.title} <Link className="open" to={`/blog/${p.slug}`} aria-label={`read ${p.title}`}>read more »</Link></div>
           ))}
           <div style={{ clear: 'both', border: 0, padding: 0 }} />
         </Box>

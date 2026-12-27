@@ -2,7 +2,7 @@
 // Getting in: a passkey (Face ID or a fingerprint). Adding the first one also needs DESK_CODE.
 import { randomBytes } from 'node:crypto'
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from '@simplewebauthn/server'
-import { KINDS, SPOTS, changeThings, dropPic, isMe, isSetUp, keepChallenge, passkeys, readThings, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
+import { KINDS, SPOTS, changePosts, changeThings, dropPic, inOrder, isMe, isSetUp, keepChallenge, passkeys, readPosts, readThings, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
 
 const no = (status, error) => Object.assign(new Error(error), { say: error, status })
 
@@ -30,6 +30,26 @@ function tidy(t) {
   if (!KINDS.includes(t.kind) || !SPOTS.includes(t.spot)) throw no(400, "that doesn't fit anywhere")
   const hearts = typeof t.hearts === 'number' && Number.isInteger(t.hearts * 4) && t.hearts >= 0 && t.hearts <= 5 ? t.hearts : 0
   return { name, kind: t.kind, spot: t.spot, hearts, why: String(t.why ?? '').trim().slice(0, 600), hidden: t.hidden === true, look: pose(t.look) }
+}
+
+const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+
+function tidyPost(p) {
+  const title = String(p?.title ?? '').trim().slice(0, 120)
+  const words = String(p?.words ?? '').replace(/\r\n?/g, '\n').trim()
+  if (!title) throw no(400, 'it needs a title')
+  if (!words && p.hidden !== true) throw no(400, "there's nothing written yet. keep it as a draft for now.")
+  if (words.length > 40000) throw no(413, "that's too long for one post. try splitting it in two.")
+  if (!DAY.test(p.date || '')) throw no(400, 'it needs a date')
+  return { title, words, date: p.date, alt: String(p.alt ?? '').trim().slice(0, 300), hidden: p.hidden === true }
+}
+
+// the end of the post's address, made from its title
+function slugFor(title, id, taken) {
+  const plain = title.normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || id
+  let slug = plain
+  for (let n = 2; taken.has(slug); n++) slug = `${plain}-${n}`
+  return slug
 }
 
 const open = {
@@ -132,6 +152,45 @@ const mine = {
     }, 'took something down')
     if (gone?.pic) await dropPic(gone.pic).catch(() => {})
     return { things }
+  },
+
+  async posts() {
+    return { posts: inOrder(await readPosts()) }
+  },
+
+  async post(_req, _res, { post, picture: data, noPicture }) {
+    const clean = tidyPost(post)
+    const id = /^[a-z0-9]{12}$/.test(post.id || '') ? post.id : null
+    let pic
+    if (data) {
+      const { bytes, type } = picture(data)
+      pic = `${randomBytes(9).toString('hex')}.${type}`
+      await savePic(pic, bytes, 'blog')
+    }
+    let old
+    const saved = { id: id || randomBytes(6).toString('hex'), ...clean }
+    const posts = await changePosts((all) => {
+      const was = all.find((p) => p.id === id)
+      if (id && !was) throw no(404, "that one isn't here anymore")
+      old = (pic || noPicture) && was?.pic
+      // once a post has been up its address never changes, so links to it keep working
+      const out = was?.out || !clean.hidden
+      const slug = was?.out ? was.slug : slugFor(clean.title, saved.id, new Set(all.filter((p) => p.id !== id).map((p) => p.slug)))
+      Object.assign(saved, { slug, out, at: was?.at || Date.now(), pic: pic || (noPicture ? '' : was?.pic) || '' })
+      return was ? all.map((p) => (p.id === id ? saved : p)) : [saved, ...all]
+    }, clean.hidden ? 'saved a draft' : id ? 'fixed up a post' : 'wrote a new post')
+    if (old) await dropPic(old, 'blog').catch(() => {})
+    return { posts: inOrder(posts), saved }
+  },
+
+  async unpost(_req, _res, { id }) {
+    let gone
+    const posts = await changePosts((all) => {
+      gone = all.find((p) => p.id === id)
+      return all.filter((p) => p.id !== id)
+    }, 'took a post down')
+    if (gone?.pic) await dropPic(gone.pic, 'blog').catch(() => {})
+    return { posts: inOrder(posts) }
   }
 }
 

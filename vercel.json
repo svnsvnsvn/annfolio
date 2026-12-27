@@ -55,6 +55,10 @@
   ],
   "rewrites": [
     {
+      "source": "/feed.xml",
+      "destination": "/api/blog?feed=1"
+    },
+    {
       "source": "/ann",
       "destination": "/ann.html"
     },

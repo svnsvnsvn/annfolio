@@ -10,7 +10,7 @@ export function FoodPhoto({ food, big }) {
   if (food.photo) {
     return <img className="pic" src={food.photo} alt={food.t} style={big ? { maxWidth: 320, margin: '6px 0 8px' } : { width: '100%', aspectRatio: '1', objectFit: 'cover' }} />
   }
-  return <div className={big ? 'fph big' : 'fph'}>(sample)<br />food photo</div>
+  return null
 }
 
 export function FoodList() {
@@ -45,8 +45,7 @@ function Food() {
       <h2 className="post-t">{F.t}</h2>
       <div className="post-d">{F.d}, {F.w}</div>
       <FoodPhoto food={F} big />
-      <p>(sample) a few words about it: what it was, where it was from and whether you would have it again.</p>
-      <p>verdict: would eat again <Kao>(๑ᵔ⤙ᵔ๑)</Kao></p>
+      {F.words && <p>{F.words}</p>}
       <div className="pager">
         {older ? <Link to={`/food/${older.slug}`}>« older</Link> : <span />}
         <Link to="/">back to home</Link>

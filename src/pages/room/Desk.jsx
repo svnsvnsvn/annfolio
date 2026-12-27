@@ -5,6 +5,7 @@ import Box from '../../components/room/Box'
 import { Art, Gif, Heart, Hearts, Pix } from '../../components/room/ShelfBits'
 import { kinds, middle, picOf, quarters, spots } from '../../data/shelf'
 import { ask, shrink } from '../../deskService'
+import DeskBlog from './DeskBlog'
 import '../../styles/desk.css'
 
 const blank = { name: '', kind: 'movies', spot: 'done', hearts: 0, why: '', hidden: false, pic: '', preview: '' }
@@ -260,10 +261,12 @@ function Open({ onLocked }) {
       <div className="d-tabs" role="group" aria-label="pages">
         <button aria-pressed={tab === 'new'} onClick={() => { setSay(''); turnTo('new') }}>{editing.id ? 'changing it' : 'something new'}</button>
         <button aria-pressed={tab === 'all'} onClick={() => { setSay(''); turnTo('all') }}>what&apos;s up{count > 0 && ` (${count})`}</button>
+        <button aria-pressed={tab === 'blog'} onClick={() => { setSay(''); turnTo('blog') }}>blog</button>
         <button aria-pressed={tab === 'keys'} onClick={() => { setSay(''); turnTo('keys') }}>lock &amp; keys</button>
       </div>
       <div className="d-paper">
-        <p className="d-say" role="status">{say}{things === null && say && <> <button className="lk" onClick={load}>try again</button></>}</p>
+        {tab !== 'blog' && <p className="d-say" role="status">{say}{things === null && say && <> <button className="lk" onClick={load}>try again</button></>}</p>}
+        {tab === 'blog' && <DeskBlog onLocked={onLocked} />}
         {tab === 'new' && <Write key={fresh} start={editing} onSaved={saved} onStop={() => turnTo('all')} onLocked={onLocked} />}
         {tab === 'all' && (count ? <ul className="d-list">{[...things].sort((a, b) => b.at - a.at).map((t) => <Row key={t.id} t={t} onEdit={() => { setSay(''); turnTo('new', { ...blank, ...t }) }} onRemove={() => remove(t)} />)}</ul>
           : <p>{things ? 'nothing yet. the first thing you put up shows here and on the ds.' : say ? '' : 'loading'}</p>)}
