@@ -148,3 +148,23 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .credits dd{margin:0}
 @media (max-width:480px){.room .credits>div{grid-template-columns:minmax(0,1fr);padding:6px 0}}
 .room .post-t+p{margin-top:9px}
+
+/* songs you can hear. the play sign sits on the cover, and only shows up when you're near it (or always, on phones) */
+.room .song{gap:11px;padding:5px 0}
+.room .song .words{flex:1;min-width:0;color:inherit;text-decoration:none}
+.room .song a.words:hover b{color:var(--pink)}
+.room .song button.art{position:relative;width:36px;height:36px;padding:0;cursor:pointer;overflow:visible}
+.room .song .art img{border-radius:2px}
+.room .song button.art::before{content:'';position:absolute;inset:-5px}
+.room .song .art i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(74,33,54,.5);color:#fff;border-radius:2px;opacity:0;transition:opacity .15s}
+.room .song .art svg{width:14px;height:14px;fill:currentColor;shape-rendering:crispEdges}
+.room .song:hover .art i,.room .song .art:focus-visible i,.room .song.on .art i,.room .song.loading .art i{opacity:1}
+.room .song.on b{color:var(--pink)!important}
+.room .song.loading .art svg{animation:wait .7s steps(2) infinite}
+@keyframes wait{50%{opacity:.3}}
+.room .np-keys button.np-play{position:relative;cursor:pointer;font:inherit}
+.room .np-keys button.np-play::before{content:'';position:absolute;inset:-15px -4px}
+.room .np-keys button.np-play:hover{filter:brightness(1.06);transform:translateY(1px)}
+.room .np.snip .np-disc{animation:npspin 3s linear infinite}
+@media (hover:none){.room .song .art i{opacity:1;background:rgba(74,33,54,.34)}}
+@media (prefers-reduced-motion:reduce){.room .song .art svg,.room .np.snip .np-disc{animation:none}}

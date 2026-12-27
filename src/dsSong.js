@@ -7,6 +7,7 @@ const QUIET = 0.15
 let ctx = null
 let want = null      // the song that should be on, or nothing
 let playing = null   // { name, src, gain }
+let hushed = false   // a snippet is playing, so this waits its turn
 let tape = {}        // the last song that got loaded: { name, sound }
 
 function open(name) {
@@ -30,7 +31,7 @@ function stop() {
 }
 
 async function check() {
-  const name = soundIsOn() && !document.hidden ? want : null
+  const name = soundIsOn() && !document.hidden && !hushed ? want : null
   if (!name) return stop()
   // browsers stay silent until someone has tapped something, so wait for that
   if (!ctx) {
@@ -42,7 +43,7 @@ async function check() {
   stop()
   const sound = await open(name)
   // they may have switched songs or turned it off while it was loading
-  if (!sound || playing || want !== name || !soundIsOn() || document.hidden) return
+  if (!sound || playing || want !== name || !soundIsOn() || document.hidden || hushed) return
   const src = ctx.createBufferSource()
   src.buffer = sound
   src.loop = true
@@ -52,6 +53,12 @@ async function check() {
   src.start(ctx.currentTime + 0.25)
   gain.gain.setTargetAtTime(QUIET, ctx.currentTime + 0.25, 0.2)
   playing = { name, src, gain }
+}
+
+export function hushSong(quiet) {
+  if (hushed === quiet) return
+  hushed = quiet
+  check()
 }
 
 const taps = ['click', 'keydown', 'touchend']

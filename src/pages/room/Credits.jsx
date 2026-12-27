@@ -17,6 +17,7 @@ const thanks = [
     <A to={`${oga}two-left-socks`}>two left socks</A> by congusbongus<br />
     <A to={`${oga}shop-theme`}>buy something!</A> by cleytonkauffman
   </>],
+  ['song snippets', <A key="a" to="https://www.deezer.com/">deezer</A>],
   ['ds stylus', <>cut from <A to={`${commons}Nintendo_DS_Rose.JPG`}>a photo by savant-fou</A>, <A to="https://creativecommons.org/licenses/by-sa/3.0/">cc by-sa 3.0</A></>],
   ['ds cartridges', <>cut out and colored in from <A to={`${commons}Nintendo_game_cards.jpg`}>a photo by derrick rossignol</A>, <A to="https://creativecommons.org/licenses/by-sa/4.0/">cc by-sa 4.0</A></>],
   ['color of the day', <><A to="https://github.com/druewilding/daily-color">daily-color</A>, with names from <A to="https://github.com/meodai/color-names">color-names</A></>],

@@ -75,7 +75,7 @@ export default async function handler(req, res) {
   }
 }
 
-async function getAccessToken() {
+export async function getAccessToken() {
   if (!process.env.SPOTIFY_REFRESH_TOKEN) {
     console.log('ERROR: SPOTIFY_REFRESH_TOKEN environment variable not found');
     return null;

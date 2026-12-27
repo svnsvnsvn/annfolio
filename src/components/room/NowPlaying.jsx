@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import spotifyService from '../../services/spotifyService'
+import { songId, useSnippet } from '../../snippet'
 
 // Little drawn icons for the player keys. Plain characters like ▶ and ♥ turn into
 // color emoji on phones and Macs, so the keys draw their own shapes instead.
 const Tri = ({ x = 0, flip }) => <path d={flip ? `M${x + 4} 0 L${x} 3 L${x + 4} 6 Z` : `M${x} 0 L${x + 4} 3 L${x} 6 Z`} />
 function Icon({ kind }) {
-  const w = kind === 'play' ? 4 : kind === 'heart' ? 7 : 8
+  const w = kind === 'play' ? 4 : kind === 'stop' ? 6 : kind === 'heart' ? 7 : 8
   return (
     <svg width={w} height="6" viewBox={`0 0 ${w} 6`} fill="currentColor" aria-hidden="true" shapeRendering="crispEdges">
       {kind === 'prev' && <><Tri flip /><Tri x={4} flip /></>}
       {kind === 'next' && <><Tri /><Tri x={4} /></>}
       {kind === 'play' && <Tri />}
+      {kind === 'stop' && <path d="M0 0h6v6H0z" />}
       {/* a pixel heart */}
       {kind === 'heart' && <path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" />}
     </svg>
@@ -20,6 +22,7 @@ function Icon({ kind }) {
 // The "now playing" box in the left column, live from Spotify.
 // Dressed up as a little 2000s MD player: spinning disc, LCD with a
 // scrolling title, bouncing EQ bars and a row of (mostly) pretend buttons.
+// Play is real: it plays a snippet of the song.
 function NowPlaying() {
   const [track, setTrack] = useState(null)
   const [loaded, setLoaded] = useState(false)
@@ -37,21 +40,24 @@ function NowPlaying() {
 
   const playing = !!(track && track.isPlaying)
   const url = track && track.spotifyUrl
+  const id = songId(url)
+  const snippet = useSnippet(id)
+  const hear = snippet.is === 'on' || snippet.is === 'loading'
   const lcdText = track
     ? `♪ ${track.name} ／ ${track.artist} ☆ ${track.album || ''} ♪`
     : loaded ? '♪ nothing on right now ( ˘ω˘ ) zzz ♪' : '♪ loading… ♪'
 
   return (
-    <div className={`np ${playing ? 'on' : ''}`}>
+    <div className={`np ${playing || snippet.is === 'on' ? 'on' : ''} ${snippet.is === 'on' ? 'snip' : ''}`}>
       <div className="np-hero">
         <img className="pic" src="/img/chiikawa-music.jpg" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
         <span className="np-sticker" role="img" aria-label={playing ? 'playing right now' : 'taking a break'}>{playing ? '再生中' : '休憩中'}</span>
-        {playing && <>
+        {(playing || snippet.is === 'on') && <>
           <i className="np-note n1">♪</i><i className="np-note n2">♫</i><i className="np-note n3">♪</i>
         </>}
       </div>
 
-      <div className="np-deck">
+      <div className="np-deck" {...snippet.hover}>
         <div className="np-top">
           {(() => {
             const disc = <>{track && track.albumArt && <img src={track.albumArt} alt="" />}<span className="np-hole" /></>
@@ -61,7 +67,7 @@ function NowPlaying() {
           })()}
           <div className="np-lcd">
             <div className="np-stat" aria-hidden="true">
-              <span>{playing ? '\u25B6\uFE0E PLAY' : track ? '\u25A0\uFE0E STOP' : '-- ---'}</span>
+              <span>{snippet.is === 'on' ? '\u25B6\uFE0E SNIPPET' : snippet.is === 'loading' ? 'LOADING' : snippet.is === 'none' ? 'NO SNIPPET' : playing ? '\u25B6\uFE0E PLAY' : track ? '\u25A0\uFE0E STOP' : '-- ---'}</span>
               <span className="np-eq" aria-hidden="true"><b /><b /><b /><b /><b /></span>
             </div>
             <div className="np-scroll" role="img" aria-label={track ? `${track.name} by ${track.artist}` : loaded ? 'nothing on right now' : 'loading'} title={track ? `${track.name} by ${track.artist}` : undefined}>
@@ -73,7 +79,9 @@ function NowPlaying() {
 
         <div className="np-keys">
           <span aria-hidden="true"><Icon kind="prev" /></span>
-          <span className="np-play" aria-hidden="true"><Icon kind="play" /></span>
+          {id
+            ? <button className="np-play" onClick={snippet.press} aria-label={hear ? 'stop the snippet' : 'play a snippet of this song'}><Icon kind={hear ? 'stop' : 'play'} /></button>
+            : <span className="np-play" aria-hidden="true"><Icon kind="play" /></span>}
           <span aria-hidden="true"><Icon kind="next" /></span>
           {url
             ? <a className="np-heart" href={url} target="_blank" rel="noreferrer" title="love it? find it on spotify" aria-label="find this song on spotify"><Icon kind="heart" /></a>
