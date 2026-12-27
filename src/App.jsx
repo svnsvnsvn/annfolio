@@ -13,7 +13,6 @@ import Contact from './pages/room/Contact'
 import Blog from './pages/room/Notes'
 import Life from './pages/room/Life'
 import Food, { FoodList } from './pages/room/Food'
-import Guestbook from './pages/room/Guestbook'
 import Credits from './pages/room/Credits'
 import NotFound from './pages/room/NotFound'
 import SkipLink from './components/SkipLink'
@@ -40,7 +39,6 @@ function CuteSite() {
         <Route path="/life" element={<Life />} />
         <Route path="/food" element={<FoodList />} />
         <Route path="/food/:slug" element={<Food />} />
-        <Route path="/guestbook" element={<Guestbook />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/desk" element={<Suspense fallback={null}><Desk /></Suspense>} />
         <Route path="*" element={<NotFound />} />
@@ -66,7 +64,7 @@ function SimpleSite() {
 // each page gets its own browser tab title, so tabs, history and bookmarks are easy to tell apart
 const pageNames = {
   '/about': 'about me', '/works': 'works', '/research': 'research', '/contact': 'say hi',
-  '/blog': 'blog', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook', '/credits': 'credits', '/desk': 'my drawer'
+  '/blog': 'blog', '/life': 'life outside of work', '/food': 'yummy eats', '/credits': 'credits', '/desk': 'my drawer'
 }
 
 function pageTitle(path, mode) {

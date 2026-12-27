@@ -59,7 +59,7 @@ export default function pages() {
         ['/about', 'about me', 'a little about me, seven.'],
         ['/works', 'works', 'things i\'ve made.'],
         ['/research', 'research', 'the research i\'ve worked on.'],
-        ['/life', 'life outside of work', 'what i\'m watching, playing and listening to.'],
+        ['/life', 'life outside of work', 'what i\'m watching and playing.'],
         ['/contact', 'say hi', 'come say hi.'],
         ['/credits', 'credits', 'the people whose things i used.'],
         ...works.map((w) => [`/works/${w.slug}`, w.name, short(w.desc)])

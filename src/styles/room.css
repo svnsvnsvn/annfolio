@@ -37,8 +37,6 @@
 .facts b{color:#93A86A;font-weight:700}
 .log div{padding:2px 0;border-bottom:1px dotted #E9D8C4}
 .log b{font-family:'Pixelify Sans',monospace;font-weight:400;color:#93A86A;margin-right:5px}
-.gb div{border-bottom:1px dotted #E9D8C4;padding:3px 0}
-.gb b{color:#93A86A;font-weight:700}
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 8px}
 .works a{display:block;font-size:10.5px;line-height:1.35}
 .works img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;margin-bottom:3px}
@@ -63,10 +61,7 @@
 .cov .poster{aspect-ratio:2/3;background:#EFE3CC;border:1px solid #CDBB9A;border-radius:3px;position:relative;margin-bottom:3px}
 .cov .poster .kind{position:absolute;left:4px;bottom:3px}
 .cov .open{font-size:10px}
-.song{display:flex;align-items:center;gap:8px;font-size:10.5px;line-height:1.35;padding:3px 0;border-bottom:1px dotted #E9D8C4}
-.song .art{width:30px;height:30px;flex:none;background:#F2D46B;border:1px solid #CDBB9A;border-radius:3px}
-.song b{display:block;font-weight:500}.song .when{margin-left:auto;white-space:nowrap}
-.room.dark .cov .poster,.room.dark .song .art{background:#1F2542;border-color:#4A5788}
+.room.dark .cov .poster{background:#1F2542;border-color:#4A5788}
 .sm{font-size:10px;color:#7A6B5B}
 .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .foods a{display:block;font-size:10.5px;line-height:1.35;cursor:pointer}
@@ -104,7 +99,7 @@
 .room.dark .strip{background:#262D50;border-color:#7F8FC2}
 .room.dark .modes{color:#B9C3DE}
 .room.dark .pic{background:#1F2542;border-color:#4A5788}
-.room.dark .log div,.room.dark .gb div{border-color:#3A4570}
+.room.dark .log div{border-color:#3A4570}
 .room.dark .muted,.room.dark .cap,.room.dark .works span{color:#B9C3DE!important}
 .room.dark .track{background:#1F2542;border-color:#4A5788}
 .room.dark .fph{background:#1F2542;border-color:#4A5788;color:#B9C3DE}
@@ -155,7 +150,6 @@
 .room .ban{position:relative;height:250px;background:#FFFBF4 url(/img/banner.jpg) right center/cover no-repeat}
 .room button.lk{background:none;border:0;padding:0;font:inherit;color:#B4537A;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:#E795AB;text-underline-offset:2px}
 .room.dark button.lk{color:#F2B8C9}
-.room .song .art img{width:100%;height:100%;object-fit:cover;display:block}
 /* now playing: a little MD player */
 
 .room .form label{display:block;font-size:10.5px;color:#7A6B5B;margin-top:6px}
@@ -216,8 +210,8 @@
 @media (prefers-reduced-motion:reduce){.room .mq,.room .blink,.room .past-big{animation:none}.room .past-row img{transition:none}}
 
 /* sage stays sage, but sage *text* uses a deeper shade so it's readable on cream (night mode already reads fine) */
-.room .facts b,.room .log b,.room .gb b,.room .pfacts b,.room .post-d,.room .cov .poster .kind{color:#647741}
-.room.dark .facts b,.room.dark .log b,.room.dark .gb b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:#93A86A}
+.room .facts b,.room .log b,.room .pfacts b,.room .post-d,.room .cov .poster .kind{color:#647741}
+.room.dark .facts b,.room.dark .log b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:#93A86A}
 /* mode toggles sit on the pinker strip, so they get a hair deeper pink */
 .room .strip button.lk{color:#AD4D73}
 .room.dark .strip button.lk{color:#F2B8C9}
@@ -241,7 +235,7 @@
 .room .strip{padding:2px 10px}
 /* a little bigger text on small screens */
 .room{font-size:13px}
-.room .sm,.room .cap,.room .crumb,.room .works a,.room .shelf .it,.room .shelf .it a,.room .shelf .it .muted,.room .cov,.room .cov .open,.room .cov .rate,.room .song,.room .foods a,.room .fph,.room .chars figcaption,.room .rec,.room .pfacts,.room .tags,.room .form label,.room .cal td,.room .cal th,.room .log .rss-row,.room .modes{font-size:11.5px}
+.room .sm,.room .cap,.room .crumb,.room .works a,.room .shelf .it,.room .shelf .it a,.room .shelf .it .muted,.room .cov,.room .cov .open,.room .cov .rate,.room .foods a,.room .fph,.room .chars figcaption,.room .rec,.room .pfacts,.room .tags,.room .form label,.room .cal td,.room .cal th,.room .log .rss-row,.room .modes{font-size:11.5px}
 .room .pdesc,.room .feel,.room .foot,.room .vis-note{font-size:11.5px!important}
 .room .shelf .sub,.room .fav .sub,.room .pfacts b{font-size:12.5px}
 }

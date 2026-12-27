@@ -26,7 +26,7 @@ const HAULS = {
   works: '.works img, .friends img'
 }
 // what gets knocked around when the big one goes
-const LOOSE = '.cols .box, .shelf-row .box, .peek > picture, .friends img, .works a, .chars figure, .blinkies img, .logo span'
+const LOOSE = '.cols .box, .pod, .shelf-row .box, .peek > picture, .friends img, .works a, .chars figure, .blinkies img, .logo span'
 // little bubbles pop high and big ones pop low, all on the same five notes (C D E G A)
 const NOTES = [-12, -9, -7, -5, -2, 0, 3, 5, 7, 10, 12]
 const noteFor = (r) => NOTES[clamp(Math.round((70 - r) / 5), 0, NOTES.length - 1)]

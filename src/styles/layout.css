@@ -48,7 +48,7 @@ background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelat
 .room .muted,.room .cap,.room .works span,.room .chars figcaption,.room .cal th,.room .sm,.room .crumb,.room .vis-note,
 .room.dark .muted,.room.dark .cap,.room.dark .works span,.room.dark .chars figcaption,.room.dark .cal th,.room.dark .sm,.room.dark .crumb,.room.dark .vis-note{color:var(--soft)!important}
 .room .dig,.room.dark .dig{background:var(--tint);color:var(--pink);border-color:var(--line)}
-.room .log div,.room .gb div,.room.dark .log div,.room.dark .gb div{border-color:var(--dots)}
+.room .log div,.room.dark .log div{border-color:var(--dots)}
 .room .feel,.room.dark .feel{margin-top:7px;border:1px solid var(--line)!important;border-radius:3px;background:var(--tint)!important;padding:4px 6px;text-align:left;font-size:10px}
 .room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
 
@@ -115,18 +115,16 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room.dark a,.room.dark button.lk,.room.dark .strip button.lk,.room.dark .sub,.room.dark .feel-t,.room.dark .past-cap b,.room.dark .past-row [aria-pressed=true] span,.room.dark .cov .rate,.room.dark .cal .sun{color:var(--pink)!important}
 .room.dark .cal .sat{color:#B4C6F2!important}
 .room.dark .post-t{color:var(--ink)}
-.room.dark .facts b,.room.dark .log b,.room.dark .gb b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:var(--leaf)}
+.room.dark .facts b,.room.dark .log b,.room.dark .pfacts b,.room.dark .post-d,.room.dark .cov .poster .kind{color:var(--leaf)}
 .room.dark .sub,.room.dark .pager{border-color:var(--dots)}
 .room.dark .wl-s,.room.dark .mcol span,.room.dark .shelf .muted,.room.dark .rec,.room.dark .log .rss-row,.room.dark .tags,.room.dark .kjp,.room.dark .form label{color:var(--soft)!important}
-.room.dark .track,.room.dark .fph,.room.dark .cov .poster,.room.dark .song .art,.room.dark .shelf-k .poster,.room.dark .cov .poster .kind{background:var(--tint);color:var(--soft)}
-.room.dark .track,.room.dark .fph,.room.dark .cov .poster,.room.dark .song .art{border-color:var(--line)}
+.room.dark .track,.room.dark .fph,.room.dark .cov .poster,.room.dark .shelf-k .poster,.room.dark .cov .poster .kind{background:var(--tint);color:var(--soft)}
+.room.dark .track,.room.dark .fph,.room.dark .cov .poster{border-color:var(--line)}
 .room.dark .form input,.room.dark .form textarea{background:var(--sheet);border-color:var(--line);color:var(--ink)}
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,var(--sheet) 8px 16px);text-shadow:0 0 3px var(--sheet),0 0 3px var(--sheet)}
 .room.dark .rss{color:var(--paper)!important}
 .room.dark .foot{color:#E9DCEE}
 .room.dark .foot>.muted{color:inherit!important}
-.room.dark .song{border-color:var(--dots)}
-.room.dark .song b,.room.dark .song b a{color:var(--ink)!important}
 .room.dark .today b{color:var(--pink)}
 .room.dark .logo{text-shadow:0 1px 5px rgba(38,45,85,.75)}
 
@@ -137,22 +135,6 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .credits dd{margin:0}
 @media (max-width:480px){.room .credits>div{grid-template-columns:minmax(0,1fr);padding:6px 0}}
 .room .post-t+p{margin-top:9px}
-
-/* songs you can hear. the play sign sits on the cover, and only shows up when you're near it (or always, on phones) */
-.room .song{gap:11px;padding:5px 0}
-.room .song .words{flex:1;min-width:0;color:inherit;text-decoration:none}
-.room .song a.words:hover b{color:var(--pink)}
-.room .song button.art{position:relative;width:36px;height:36px;padding:0;cursor:pointer;overflow:visible}
-.room .song .art img{border-radius:2px}
-.room .song button.art::before{content:'';position:absolute;inset:-5px}
-.room .song .art i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(74,33,54,.5);color:#fff;border-radius:2px;opacity:0;transition:opacity .15s}
-.room .song .art svg{width:14px;height:14px;fill:currentColor;shape-rendering:crispEdges}
-.room .song:hover .art i,.room .song .art:focus-visible i,.room .song.on .art i,.room .song.loading .art i{opacity:1}
-.room .song.on b{color:var(--pink)!important}
-.room .song.loading .art svg{animation:wait .7s steps(2) infinite}
-@keyframes wait{50%{opacity:.3}}
-@media (hover:none){.room .song .art i{opacity:1;background:rgba(74,33,54,.34)}}
-@media (prefers-reduced-motion:reduce){.room .song .art svg{animation:none}}
 
 /* blog posts */
 .post-p{white-space:pre-line;overflow-wrap:anywhere}
@@ -212,7 +194,9 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 @media (max-width:920px){.room .blog{grid-template-columns:minmax(0,1fr);gap:0}}
 
 /* my ipod. everything is sized off its width, so it works at any size */
-.room .pod{position:relative;container-type:inline-size;width:100%;max-width:236px;aspect-ratio:543/900;margin:2px auto 0;filter:drop-shadow(0 3px 3px rgba(90,40,70,.28))}
+.room .pod{position:relative;container-type:inline-size;width:100%;max-width:236px;aspect-ratio:543/900;margin:0 auto;filter:drop-shadow(0 1px 1px rgba(90,40,70,.35)) drop-shadow(0 7px 9px rgba(120,60,95,.26))}
+/* set down on the sheet by itself, no box */
+.room .np{padding:8px 7px 20px}
 .room .pod-body{display:block;width:100%;height:100%}
 .room .pod-screen{position:absolute;left:9.2%;top:5.25%;width:81.7%;height:37.05%;overflow:hidden;background:#fff;color:#111;font:700 6.6cqw/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;border-radius:1cqw}
 .room .pod-top{display:flex;align-items:center;gap:2.4cqw;height:14.6%;padding:0 2.4cqw;background:linear-gradient(#fff,#D3D8DE);box-shadow:0 1px 0 #9BA3AD;position:relative;z-index:1}
@@ -230,7 +214,7 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 /* leaning from where he sits, so the grass never moves */
 .room .pod-bear.sway{animation:sway 3s infinite}
 @keyframes sway{0%{transform:none;animation-timing-function:ease-out}25%{transform:skewX(4deg);animation-timing-function:ease-in-out}75%{transform:skewX(-4deg);animation-timing-function:ease-in}100%{transform:none}}
-.room .pod-song{display:flex;align-items:center;gap:3cqw;padding:0 3.4cqw}
+.room .pod-song{color:inherit;text-decoration:none;display:flex;align-items:center;gap:3cqw;padding:0 3.4cqw}
 .room .pod-song img{width:34cqw;height:34cqw;flex:none;object-fit:cover}
 .room .pod-song p{margin:0;min-width:0;font-weight:400;font-size:5.7cqw;line-height:1.25;color:#444;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:anywhere}
 .room .pod-song b{display:block;color:#111;margin-bottom:1.6cqw}
@@ -248,8 +232,8 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 @media (hover:hover){.room .pod-wheel .w-middle:hover{background:rgba(255,255,255,.22)}}
 .room .pod-wheel button:active{background:rgba(90,110,140,.24)}
 .room .pod-wheel button:focus-visible{outline:none;background:rgba(62,136,201,.34)}
-.room .pod-link{display:block;margin-top:9px;text-align:center;font-size:12px;color:var(--pink);text-decoration:none}
-.room .pod-link:hover{text-decoration:underline;text-underline-offset:3px}
 .room .pod .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.room.dark .pod{filter:drop-shadow(0 3px 4px rgba(10,5,30,.5)) brightness(.95)}
+.room.dark .pod{filter:brightness(.95) drop-shadow(0 1px 1px rgba(10,5,30,.6)) drop-shadow(0 7px 10px rgba(10,5,30,.45))}
+@media (hover:hover){.room .pod-song:hover b{color:#1A78C8}}
+.room .pod-song:focus-visible{outline:2px solid #1A78C8;outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.room .pod *{animation:none!important}}

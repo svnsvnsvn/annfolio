@@ -15,8 +15,9 @@ function inLine(track, recent) {
   })
 }
 
-// The "now playing" box: an iPod that works. MENU is the songs I played lately, the arrows skip
-// through them, play is a snippet of one, and the middle flips between the bear and the cover.
+// What I'm playing: an iPod that works. MENU is the songs I played lately, the arrows skip through
+// them, play is a snippet of one, and the middle flips between the bear and the cover.
+// The cover goes to the song on spotify.
 function NowPlaying() {
   const [track, setTrack] = useState(null)
   const [recent, setRecent] = useState([])
@@ -25,6 +26,7 @@ function NowPlaying() {
   const [screen, setScreen] = useState('bear') // bear, cover or songs
   const [row, setRow] = useState(0)
   const [sway, setSway] = useState(false)
+  const [touched, setTouched] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -98,10 +100,10 @@ function NowPlaying() {
             </div>
           )}
           {screen === 'cover' && song && (
-            <div className="pod-song">
+            <a className="pod-song" href={song.spotifyUrl} target="_blank" rel="noreferrer" aria-label={`${song.name} by ${song.artist}, on spotify`}>
               {song.albumArt && <img src={cover(song.albumArt)} alt="" />}
               <p><b>{song.name}</b>{song.artist}</p>
-            </div>
+            </a>
           )}
           {screen === 'songs' && (
             <ul className="pod-list" ref={list}>
@@ -111,16 +113,16 @@ function NowPlaying() {
             </ul>
           )}
         </div>
-        <div className="pod-wheel" role="group" aria-label="ipod buttons">
+        <div className="pod-wheel" role="group" aria-label="ipod buttons" onClick={() => setTouched(true)}>
           <button className="w-menu" onClick={menu} aria-label={screen === 'bear' ? 'menu, songs i played lately' : 'back'} />
           <button className="w-prev" onClick={() => skip(-1)} aria-label="newer song" />
           <button className="w-next" onClick={() => skip(1)} aria-label="older song" />
           <button className="w-play" onClick={() => (screen === 'songs' ? choose(row) : press())} disabled={!id} aria-label={hear ? 'stop the snippet' : 'play a snippet of this song'} />
           <button className="w-middle" onClick={middle} aria-label={screen === 'songs' ? 'play this song' : screen === 'bear' ? 'see the cover' : 'see the bear'} />
         </div>
-        <p className="sr" role="status">{screen === 'songs' ? songs[row] && `${songs[row].name} by ${songs[row].artist}` : song && `${song.name} by ${song.artist}`}</p>
+        {/* read out loud only once someone is using it, or every new song I play would interrupt them */}
+        <p className="sr" aria-live={touched ? 'polite' : 'off'}>{screen === 'songs' ? songs[row] && `${songs[row].name} by ${songs[row].artist}` : song && `${song.name} by ${song.artist}`}</p>
       </div>
-      {song && <a className="pod-link" href={song.spotifyUrl} target="_blank" rel="noreferrer">{live ? 'listening on spotify' : 'last played on spotify'}</a>}
     </div>
   )
 }

@@ -94,7 +94,7 @@ function RoomLayout({ children }) {
               </Box>
               </nav>
               {hasPlayer && <aside className="lrest" aria-label="now playing">
-              <Box title="now playing"><NowPlaying /></Box>
+              <NowPlaying />
               {home && <Calendar />}
               </aside>}
             </div>
