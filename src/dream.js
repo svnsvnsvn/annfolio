@@ -16,14 +16,14 @@ const smooth = (t) => t * t * (3 - 2 * t)
 const outBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2
 const either = () => Math.random() - 0.5
 
-// what the bubbles can take
+// what the bubbles can take. the calendar stays put
 const HAULS = {
   pictures: '.box .inner > img, .hello, .chars img, .ruffle, .pod',
   words: '.hi > span, .nav a',
-  days: '.cal td span:not(:empty), .cal th, .dig',
-  titles: '.logo span, .subname, .bar > span',
+  titles: '.logo span, .subname, .box:not(:has(.cal)) > .bar > span',
   blinkies: '.blinkies img, .imood, .peek > picture > img, .cotd button',
-  works: '.works img, .friends img'
+  works: '.works .pic',
+  friends: '.friends img'
 }
 // what gets knocked around when the big one goes
 const LOOSE = '.cols .box, .pod, .shelf-row .box, .peek > picture, .friends img, .works a, .chars figure, .blinkies img, .logo span'
@@ -261,7 +261,7 @@ export function dream(wrap) {
       const things = $$(HAULS[haul], room).map((el) => ({ el, r: measure(el) })).filter((o) => o.r.width > 0).sort((a, b) => off(a.r) - off(b.r))
       for (const { el, r } of things) {
         const bigger = isText(el) ? (phone ? 1.25 : 1.75) : 1
-        const R = clamp((Math.hypot(r.width, r.height) / 2 + 5) * bigger, haul === 'days' ? (phone ? 20 : 30) : 22, cap)
+        const R = clamp((Math.hypot(r.width, r.height) / 2 + 5) * bigger, 22, cap)
         if ((space -= 4 * R * R) < 0) break
         add(el, r, R)
       }
