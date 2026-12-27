@@ -8,7 +8,7 @@ function Guestbook() {
     <Box level={1} title="guestbook" innerClass="gb">
       <Crumb trail={[{ label: 'guestbook' }]} />
       <h2 className="post-t" style={{ padding: '3px 0' }}>the guestbook opens soon</h2>
-      <Wip>i&apos;m still building this one so it only lets the nice notes through. check back later <Kao>(｡•̀ᴗ-)✧</Kao></Wip>
+      <Wip>i&apos;m still building this one so it only lets the nice messages through. check back later <Kao>(｡•̀ᴗ-)✧</Kao></Wip>
     </Box>
   )
 }

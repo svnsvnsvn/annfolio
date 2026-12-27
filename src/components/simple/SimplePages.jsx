@@ -59,11 +59,11 @@ export function SimpleNote() {
   if (!n) return <SimpleMissing />
   return (
     <section>
-      <h2>note</h2>
+      <h2>blog</h2>
       <div className="row"><h3 style={{ fontWeight: 500 }}>{n.t}</h3><span className="muted">{n.d}</span></div>
       {n.body.map((p, k) => <p key={k}>{p}</p>)}
-      <p className="mn-sub">follow new notes by <a href="/feed.xml">rss</a></p>
-      <p><Link to="/#notes">back</Link></p>
+      <p className="mn-sub">follow new posts by <a href="/feed.xml">rss</a></p>
+      <p><Link to="/#blog">back</Link></p>
     </section>
   )
 }

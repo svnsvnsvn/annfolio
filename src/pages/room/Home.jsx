@@ -14,7 +14,7 @@ function Home() {
     <>
       <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue, a white cat, cheering with both arms up" style={{ width: 96, flex: 'none' }} />
-        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my notebook and my little corner of the web all in one. click around and stay a while <Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
+        <div style={{ paddingBottom: 4 }}>hi hi, welcome! this site is my portfolio, my blog and my little corner of the web all in one. click around and stay a while <Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
         {night
           ? <PixelGif key="night" name="good-night" className="hello" alt="a little white bear in a blue nightcap hugging a pillow, with a sign that says good night" width="130" height="94" />
           : <PixelGif key="day" name="hello" className="hello" alt="a pink bunny with a flowery sign that says hello" width="130" height="109" />}
@@ -43,10 +43,10 @@ function Home() {
 
       {/* notes and yummy eats show up here once their wip flag in site.js is off */}
       {!wip.notes && (
-        <Box title="notes + updates" innerClass="log">
+        <Box title="blog + updates" innerClass="log">
           <img className="pic r" src="/img/toro-worth-it.jpg" alt="Toro: is it really worth it?" style={{ width: 96 }} />
           {notes.slice(0, 4).map((n) => (
-            <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/notes/${n.slug}`}>read more »</Link></div>
+            <div key={n.slug}><b>{n.d}</b>{n.t} <Link className="open" to={`/blog/${n.slug}`}>read more »</Link></div>
           ))}
           <div style={{ clear: 'both', border: 0, padding: 0 }} />
         </Box>

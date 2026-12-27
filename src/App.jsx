@@ -34,8 +34,8 @@ function CuteSite() {
         <Route path="/projects" element={<Navigate to="/works" replace />} />
         <Route path="/research" element={<Research />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/notes" element={<NotesList />} />
-        <Route path="/notes/:slug" element={<Note />} />
+        <Route path="/blog" element={<NotesList />} />
+        <Route path="/blog/:slug" element={<Note />} />
         <Route path="/life" element={<Life />} />
         <Route path="/food" element={<FoodList />} />
         <Route path="/food/:slug" element={<Food />} />
@@ -52,7 +52,7 @@ function SimpleSite() {
     <SimpleLayout>
       <Routes>
         <Route path="/works/:slug" element={<SimpleWork />} />
-        <Route path="/notes/:slug" element={<SimpleNote />} />
+        <Route path="/blog/:slug" element={<SimpleNote />} />
         <Route path="/contact" element={<SimpleContact />} />
         {/* simple mode is a one-pager: every other address shows the home page */}
         <Route path="*" element={<SimpleHome />} />
@@ -64,7 +64,7 @@ function SimpleSite() {
 // each page gets its own browser tab title, so tabs, history and bookmarks are easy to tell apart
 const pageNames = {
   '/about': 'about me', '/works': 'works', '/research': 'research', '/contact': 'say hi',
-  '/notes': 'notes', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook', '/desk': 'my drawer'
+  '/blog': 'blog', '/life': 'life outside of work', '/food': 'yummy eats', '/guestbook': 'guestbook', '/desk': 'my drawer'
 }
 
 function pageTitle(path, mode) {

@@ -47,7 +47,7 @@ function SimpleLayout({ children }) {
             </span>
           </div>
           <nav aria-label="Sections">
-            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{!wip.notes && <Link to="/#notes">notes</Link>}<Link to="/contact">let&apos;s connect</Link>
+            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{!wip.notes && <Link to="/#blog">blog</Link>}<Link to="/contact">let&apos;s connect</Link>
           </nav>
         </header>
         <main id="main">{children}</main>

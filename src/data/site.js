@@ -101,11 +101,11 @@ export const NEW_NOTE_DAYS = 14
 export const notes = [
   {
     slug: 'site-makeover', d: '2026.12.12', simpleWhen: 'dec 2026',
-    simpleTitle: 'redoing my corner of the web', simpleSub: 'notes on the new site',
+    simpleTitle: 'redoing my corner of the web', simpleSub: 'about the new site',
     t: 'the site got a makeover! new layout, night mode and a simple mode',
     body: [
-      '(sample) this is where the whole note goes. a note reads like a little blog post: a few short paragraphs in your own words, with a picture or two if you like.',
-      '(sample) the homepage only shows one line per note, so this page is where the rest of the story lives.'
+      '(sample) this is where the whole post goes. a post reads like a little blog post: a few short paragraphs in your own words, with a picture or two if you like.',
+      '(sample) the homepage only shows one line per post, so this page is where the rest of the story lives.'
     ]
   }
 ]
@@ -153,7 +153,7 @@ export const simpleSections = [
   ] },
   { title: 'research', id: 'research', rows: research.map(r => ({ a: r.title, b: r.award || r.where, when: r.when || r.year, href: r.paper || r.link })) },
   { title: 'projects', id: 'projects', rows: works.map(w => ({ a: w.name === 'svn7svn' ? 'this website' : w.name, b: w.simple, when: w.tag, to: '/works/' + w.slug })) },
-  ...(wip.notes ? [] : [{ title: 'notes', id: 'notes', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/notes/' + n.slug })) }])
+  ...(wip.notes ? [] : [{ title: 'blog', id: 'blog', rows: notes.map(n => ({ a: n.simpleTitle, b: n.simpleSub, when: n.simpleWhen, to: '/blog/' + n.slug })) }])
 ]
 
 // the message form is paused (it got something inappropriate). set to true to turn it back on.

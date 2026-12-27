@@ -4,8 +4,8 @@
 import { notes, wip } from '../src/data/site.js'
 
 const SITE = 'https://svn7svn.com'
-const TITLE = 'svn7svn notes'
-const ABOUT = "Seven's notes from her little corner of the web."
+const TITLE = 'svn7svn'
+const ABOUT = "a totally cool and awesome website"
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -22,7 +22,7 @@ export function buildFeed(list = notes, underConstruction = wip.notes) {
   const items = underConstruction ? [] : list
   const newest = items.length ? toDate(items[0].d) : new Date()
   const body = items.map((n) => {
-    const url = `${SITE}/notes/${n.slug}`
+    const url = `${SITE}/blog/${n.slug}`
     const html = [
       n.pic ? `<p><img src="${SITE}${n.pic.src}" alt="${esc(n.pic.alt)}" /></p>` : '',
       ...n.body.map((p) => `<p>${esc(p)}</p>`)
@@ -40,7 +40,7 @@ export function buildFeed(list = notes, underConstruction = wip.notes) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${TITLE}</title>
-    <link>${SITE}/notes</link>
+    <link>${SITE}/blog</link>
     <description>${esc(ABOUT)}</description>
     <language>en</language>
     <lastBuildDate>${newest.toUTCString()}</lastBuildDate>

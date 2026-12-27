@@ -62,7 +62,7 @@ export default function pages() {
         ['/life', 'life outside of work', 'what i\'m watching, playing and listening to.'],
         ['/contact', 'say hi', 'come say hi.'],
         ...works.map((w) => [`/works/${w.slug}`, w.name, short(w.desc)]),
-        ...(wip.notes ? [] : [['/notes', 'notes', 'notes from seven.'], ...notes.map((n) => [`/notes/${n.slug}`, n.t || n.simpleTitle, n.simpleSub])])
+        ...(wip.notes ? [] : [['/blog', 'blog', 'posts from seven.'], ...notes.map((n) => [`/blog/${n.slug}`, n.t || n.simpleTitle, n.simpleSub])])
       ]
       for (const [path, name, desc] of list) write(`${path.slice(1)}/index.html`, { title: `${name} ♡ svn7svn`, desc, path })
 

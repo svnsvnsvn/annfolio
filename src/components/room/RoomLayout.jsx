@@ -80,7 +80,7 @@ function RoomLayout({ children }) {
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
               <Box title="personal" innerClass="nav">
-                {nav('/notes', 'notes', hasNewNote() && <span className="new blink">new!</span>)}
+                {nav('/blog', 'blog', hasNewNote() && <span className="new blink">new!</span>)}
                 {nav('/life', 'life outside of work')}
                 {nav('/food', 'yummy eats')}
                 {nav('/guestbook', 'guestbook')}
