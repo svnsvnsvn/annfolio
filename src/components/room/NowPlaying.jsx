@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import spotifyService from '../../services/spotifyService'
 import { songId, useSnippet } from '../../snippet'
+import { colorFor } from '../../data/colors'
+import { useToday } from '../../hooks/useToday'
 
 // spotify's covers come in a few sizes, and this swaps a tiny one for a medium one
 const cover = (url) => (url || '').replace('ab67616d00004851', 'ab67616d00001e02').replace('ab67616d0000b273', 'ab67616d00001e02')
@@ -17,8 +19,9 @@ function inLine(track, recent) {
 
 // What I'm playing: an iPod that works. MENU is the songs I played lately, the arrows skip through
 // them, play is a snippet of one, and the middle flips between the song and the bear.
-// The song goes to spotify.
+// The song goes to spotify. It's always the color of the day.
 function NowPlaying() {
+  const color = colorFor(useToday())
   const [track, setTrack] = useState(null)
   const [recent, setRecent] = useState([])
   const [loaded, setLoaded] = useState(false)
@@ -85,7 +88,9 @@ function NowPlaying() {
   return (
     <div className="np" {...snippet.hover}>
       <div className="pod">
-        <img className="pod-body" src="/img/pod/ipod.webp" width="543" height="900" alt="" />
+        {/* the picture is only the light and shadow, so the color shows through */}
+        <span className="pod-color" style={{ background: color }} aria-hidden="true" />
+        <img className="pod-body" src="/img/pod/shade.webp" width="472" height="782" alt="" />
         <div className="pod-screen">
           <div className="pod-top">
             <div className="pod-says">{says}</div>

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { sound } from '../../sounds'
+import { useToday } from '../../hooks/useToday'
 import Box from './Box'
 import { colorFor, friends, nameFor } from '../../data/colors'
 
 // click any color to copy its code
 function ColorOfTheDay() {
-  const [today, setToday] = useState(() => new Date())
+  const today = useToday()
   const hex = colorFor(today)
   const [name, setName] = useState('')
   const [copied, setCopied] = useState('')
@@ -15,19 +16,6 @@ function ColorOfTheDay() {
     nameFor(today).then((n) => alive && setName(n)).catch(() => {})
     return () => { alive = false }
   }, [today])
-
-  // phones keep a page open for days, so look at the date again whenever it's back on screen
-  useEffect(() => {
-    const look = () => setToday((was) => (was.toDateString() === new Date().toDateString() ? was : new Date()))
-    const tick = setInterval(look, 60000)
-    document.addEventListener('visibilitychange', look)
-    window.addEventListener('pageshow', look)
-    return () => {
-      clearInterval(tick)
-      document.removeEventListener('visibilitychange', look)
-      window.removeEventListener('pageshow', look)
-    }
-  }, [])
 
   const copy = (c) => navigator.clipboard?.writeText(c).then(() => {
     sound('pop')
