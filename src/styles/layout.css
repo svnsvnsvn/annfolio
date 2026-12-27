@@ -199,6 +199,7 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .pod::before{content:'';position:absolute;inset:1px;border-radius:11cqw;box-shadow:0 1px 2px rgba(90,40,70,.4),0 8px 12px rgba(120,60,95,.3)}
 /* set down on the sheet by itself, no box */
 .room .np{padding:8px 7px 20px}
+.room .pod-color{position:absolute;inset:0;-webkit-mask:url(/img/pod/shape.webp) 0 0/100% 100%;mask:url(/img/pod/shape.webp) 0 0/100% 100%}
 .room .pod-body{position:relative;display:block;width:100%;height:100%}
 .room .pod-screen{position:absolute;left:9.2%;top:5.25%;width:81.7%;height:37.05%;overflow:hidden;background:#fff;color:#111;font:700 6.6cqw/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;border-radius:1cqw}
 .room .pod-top{display:flex;align-items:center;gap:2.4cqw;height:14.6%;padding:0 2.4cqw;background:linear-gradient(#fff,#D3D8DE);box-shadow:0 1px 0 #9BA3AD;position:relative;z-index:1}
@@ -232,7 +233,6 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .pod-wheel button:focus-visible{outline:none;background:rgba(62,136,201,.34)}
 .room .pod .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .room.dark .pod::before{box-shadow:0 1px 2px rgba(10,5,30,.6),0 8px 13px rgba(10,5,30,.5)}
-.room.dark .pod-body{filter:brightness(.95)}
 .room .np a.pod-song,.room .np a.pod-song:hover{text-decoration:none!important}
 @media (hover:hover){.room .pod-song:hover b{color:#1A78C8}}
 .room .pod-song:focus-visible{outline:2px solid #1A78C8;outline-offset:-3px}
