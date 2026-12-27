@@ -69,12 +69,12 @@ export const works = [
     github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   },
   {
-    slug: 'ada', name: 'Ada', what: 'team doc assistant, senior capstone', img: '/img/work-ada.jpg',
-    alt: 'the Ada home page, off white with big serif letters that say the warm heart of your work. under it is a search box, and an answer that shows the two files it came from',
-    desc: 'Ada is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Ada answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
+    slug: 'posy', name: 'Posy', what: 'team doc assistant, senior capstone', img: '/img/work-posy.jpg',
+    alt: 'the Posy sign in page. a crayon drawing of a pink flower on a soft pink panel that says the warmest way to find what your team already knows, next to the sign in form',
+    desc: 'Posy is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Posy answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
     used: 'React, FastAPI, PostgreSQL with pgvector, Celery and Redis, Sentence Transformers, Docker',
     hi: 'It got me exposure to the whole shebang, the full build and the design pipeline.',
-    github: 'https://github.com/juSeniorCapstone/DigitalAssistant', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
+    github: 'https://github.com/svnsvnsvn/posy', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
     slug: 'svn7svn', name: 'svn7svn', what: 'the site you\'re on', img: '/img/work-svn7svn.jpg', night: '/img/work-svn7svn-night.jpg',
