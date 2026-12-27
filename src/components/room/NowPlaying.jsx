@@ -80,7 +80,7 @@ function NowPlaying() {
 
   const says = !song ? (loaded ? 'nothing on right now' : 'loading')
     : screen === 'songs' ? 'songs'
-      : snippet.is === 'none' ? 'no snippet for this one' : snippet.is === 'loading' ? 'loading' : screen === 'cover' ? (live ? 'now playing' : 'last played') : song.name
+      : snippet.is === 'none' ? 'no snippet' : screen === 'cover' ? (live ? 'now playing' : 'last played') : song.name
 
   return (
     <div className="np" {...snippet.hover}>
@@ -88,8 +88,8 @@ function NowPlaying() {
         <img className="pod-body" src="/img/pod/ipod.webp" width="543" height="900" alt="" />
         <div className="pod-screen">
           <div className="pod-top">
-            <div className="pod-says"><span key={says} className={says.length > 17 ? 'long' : undefined}>{says}{says.length > 17 && <i aria-hidden="true">{says}</i>}</span></div>
-            <svg className="pod-on" viewBox="0 0 8 8" aria-hidden="true">{music ? <path d="M1 0l7 4-7 4z" /> : <path d="M1 0h2v8H1zM5 0h2v8H5z" />}</svg>
+            <div className="pod-says"><span className={says.length > 17 ? 'long' : undefined}>{says}{says.length > 17 && <i aria-hidden="true">{says}</i>}</span></div>
+            <svg className={snippet.is === 'loading' ? 'pod-on wait' : 'pod-on'} viewBox="0 0 8 8" aria-hidden="true">{music ? <path d="M1 0l7 4-7 4z" /> : <path d="M1 0h2v8H1zM5 0h2v8H5z" />}</svg>
             <span className="pod-power" aria-hidden="true" />
           </div>
           {screen === 'bear' && (
@@ -97,6 +97,8 @@ function NowPlaying() {
               <img src="/img/pod/meadow.jpg" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
               {/* he finishes the sway he's in before he stops */}
               <img className={sway ? 'pod-bear sway' : 'pod-bear'} src="/img/pod/bear.webp" alt="" onAnimationIteration={() => { if (!music) setSway(false) }} />
+              {/* the middle button does this too, so keyboards skip it here */}
+              {song?.albumArt && <button className="pod-cd" tabIndex={-1} aria-hidden="true" onClick={middle}><img src={cover(song.albumArt)} alt="" /></button>}
             </div>
           )}
           {screen === 'cover' && song && (
