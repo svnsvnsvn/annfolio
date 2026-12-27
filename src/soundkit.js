@@ -1,5 +1,5 @@
 import { defineCue, play } from '@anaarsonist/ruido'
-import { knock, struck, thud, tick, tone } from '@anaarsonist/ruido/layers'
+import { click, fm, knock, noise, struck, thud, tick, tone } from '@anaarsonist/ruido/layers'
 import { reverb } from '@anaarsonist/ruido/effects'
 
 // a small bedroom with a lot of blankets in it
@@ -30,7 +30,7 @@ const cues = {
     knock(260, { decay: 0.022, peak: 0.12, offset: 0.03 }),
   ]),
   // a bubble: a short note that jumps up
-  pop: cue(1.45, [
+  pop: cue(0.95, [
     tone({ frequency: 420, glideTo: 880, glideTime: 0.045, attack: 0.003, decay: 0.07, peak: 0.16 }),
     struck({ frequency: 880, material: 'marimba', decay: 0.16, peak: 0.035, offset: 0.03, hardness: 0 }),
   ]),
@@ -55,6 +55,41 @@ const cues = {
     knock(262, { attack: 0.004, decay: 0.045, peak: 0.13 }),
     thud(190, { decay: 0.05, peak: 0.16 }),
   ], { minInterval: 0.05, vary: { pitch: 0.06, level: 0.15 } }),
+  // a cartridge going in: plastic sliding on plastic, then the spring catches it
+  cartIn: cue(1.15, [
+    noise({ color: 'pink', type: 'bandpass', frequency: 1300, glideTo: 2100, glideTime: 0.05, q: 1.1, attack: 0.012, decay: 0.05, peak: 0.2 }),
+    click(2100, { decay: 0.014, peak: 0.2, offset: 0.058 }),
+    knock(523.25, { decay: 0.035, peak: 0.2, offset: 0.06 }),
+  ]),
+  // and popping back out: the click comes first this time
+  cartOut: cue(1.4, [
+    click(1700, { decay: 0.012, peak: 0.18 }),
+    knock(392, { decay: 0.028, peak: 0.16 }),
+    noise({ color: 'pink', type: 'bandpass', frequency: 1900, glideTo: 1000, glideTime: 0.06, q: 1.1, attack: 0.01, decay: 0.06, peak: 0.16, offset: 0.02 }),
+  ]),
+  // no more cartridges that way: a rubber button with nowhere to go
+  bump: cue(0.6, [
+    knock(196, { attack: 0.004, decay: 0.05, peak: 0.2 }),
+    tick(900, { q: 1.2, decay: 0.01, peak: 0.12 }),
+  ]),
+  // the little tv changing the channel till it lands on something
+  tv: cue(1.3, [
+    click(1500, { decay: 0.012, peak: 0.16 }),
+    noise({ color: 'white', type: 'bandpass', frequency: 1900, q: 0.7, attack: 0.004, decay: 0.045, peak: 0.13, offset: 0.03 }),
+    noise({ color: 'white', type: 'bandpass', frequency: 2500, q: 0.7, attack: 0.004, decay: 0.04, peak: 0.1, offset: 0.1 }),
+    struck({ frequency: 1046.5, material: 'marimba', decay: 0.2, peak: 0.07, offset: 0.165, hardness: 0 }),
+  ]),
+  // the ds waking up and going to sleep: a slider switch and two notes out of a tiny speaker
+  dsOn: cue(1.6, [
+    click(2300, { decay: 0.01, peak: 0.16 }),
+    fm({ frequency: 784, ratio: 2, index: 0.9, indexTo: 0.1, attack: 0.004, decay: 0.16, peak: 0.07, offset: 0.09 }),
+    fm({ frequency: 1318.5, ratio: 2, index: 0.8, indexTo: 0.1, attack: 0.004, decay: 0.34, peak: 0.07, offset: 0.19 }),
+  ]),
+  dsOff: cue(1.35, [
+    click(1800, { decay: 0.01, peak: 0.16 }),
+    fm({ frequency: 784, ratio: 2, index: 0.7, indexTo: 0.1, attack: 0.005, decay: 0.12, peak: 0.06, offset: 0.07 }),
+    fm({ frequency: 523.25, ratio: 2, index: 0.5, indexTo: 0.05, attack: 0.006, decay: 0.22, peak: 0.07, offset: 0.16 }),
+  ]),
 }
 
 export const playSound = (name, how) => play(cues[name], how)

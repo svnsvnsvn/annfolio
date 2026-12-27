@@ -252,7 +252,7 @@ export function dream(wrap) {
 
     if (cat) {
       // he gets the best bubble and the rest come up empty
-      add(cat, cat.getBoundingClientRect(), phone ? 50 : 62)
+      add(cat, cat.getBoundingClientRect(), phone ? 32 : 38)
       for (let i = 1; i < (phone ? 16 : 30); i++) add(null, null, 14 + Math.random() ** 2 * 34)
     } else {
       // whatever is closest to the screen, until it's full enough

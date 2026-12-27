@@ -13,7 +13,7 @@ const FRAMES = {
 }
 const DIRS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne']
 
-export function neko({ sprite = '/img/pixels/neko.png', scale = 2, speed = 190, gap = 46, wakeAt = 90 } = {}) {
+export function neko({ sprite = '/img/pixels/neko.png', scale = 1, speed = 170, gap = 32, wakeAt = 70 } = {}) {
   const px = SIZE * scale
   const el = document.createElement('div')
   el.setAttribute('aria-hidden', 'true')

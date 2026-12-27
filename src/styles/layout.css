@@ -140,3 +140,10 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room.dark .song b,.room.dark .song b a{color:var(--ink)!important}
 .room.dark .today b,.room.dark .np-note{color:var(--pink)}
 .room.dark .logo{text-shadow:0 1px 5px rgba(38,45,85,.75)}
+
+/* credits: what it is, then who made it */
+.room .credits{margin:10px 4px 8px;font-size:13px;line-height:1.55}
+.room .credits>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0 14px;padding:5px 0}
+.room .credits dt{color:var(--soft)}
+.room .credits dd{margin:0}
+@media (max-width:480px){.room .credits>div{grid-template-columns:minmax(0,1fr);padding:6px 0}}

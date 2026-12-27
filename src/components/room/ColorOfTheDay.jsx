@@ -3,7 +3,7 @@ import { sound } from '../../sounds'
 import Box from './Box'
 import { colorFor, friends, nameFor } from '../../data/colors'
 
-// click any color to copy its code, hover to see where it comes from
+// click any color to copy its code
 function ColorOfTheDay() {
   const [today, setToday] = useState(() => new Date())
   const hex = colorFor(today)
@@ -39,10 +39,6 @@ function ColorOfTheDay() {
     <Box title="color of the day" innerClass="cotd">
       <div className="cotd-top">
         <button className="cotd-main" style={{ background: hex }} onClick={() => copy(hex)} aria-label={`copy ${name} ${hex}`} />
-        <div className="cotd-from">
-          <span>color from <a href="https://github.com/druewilding/daily-color" target="_blank" rel="noreferrer">daily-color</a></span>
-          <span>name from <a href="https://github.com/meodai/color-names" target="_blank" rel="noreferrer">color-names</a></span>
-        </div>
       </div>
       <b className="jp">{name || '\u00a0'}</b>
       <span className="cotd-hex" role="status">{copied ? `copied ${copied}` : hex}</span>

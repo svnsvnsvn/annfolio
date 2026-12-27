@@ -1,0 +1,37 @@
+import Box from '../../components/room/Box'
+import Crumb from '../../components/room/Crumb'
+
+const A = ({ to, children }) => <a href={to} target="_blank" rel="noreferrer">{children}</a>
+const oga = 'https://opengameart.org/content/'
+const commons = 'https://commons.wikimedia.org/wiki/File:'
+
+// everything on the site that somebody else made. add new things here instead of next to the thing.
+const thanks = [
+  ['pixel furniture and blinkies', <A key="a" to="https://artwork.neocities.org/">artwork</A>],
+  ['pixel bits', <A key="a" to="https://www.sweetcharm.net/">sweetcharm</A>],
+  ['the cat', <><A to="https://en.wikipedia.org/wiki/Neko_(software)">neko</A> by kenji gotoh</>],
+  ['button sounds', <>made with <A to="https://github.com/AnaArsonist/ruido">ruido</A></>],
+  ['ds music', <>
+    <A to={`${oga}cutie-pie`}>cutie pie</A> by francisleemusic, <A to="https://creativecommons.org/licenses/by/3.0/">cc by 3.0</A><br />
+    <A to={`${oga}blueberries`}>blueberries</A> by viktor kraus, shortened, <A to="https://creativecommons.org/licenses/by/3.0/">cc by 3.0</A><br />
+    <A to={`${oga}two-left-socks`}>two left socks</A> by congusbongus<br />
+    <A to={`${oga}shop-theme`}>buy something!</A> by cleytonkauffman
+  </>],
+  ['ds stylus', <>cut from <A to={`${commons}Nintendo_DS_Rose.JPG`}>a photo by savant-fou</A>, <A to="https://creativecommons.org/licenses/by-sa/3.0/">cc by-sa 3.0</A></>],
+  ['ds cartridges', <>cut out and colored in from <A to={`${commons}Nintendo_game_cards.jpg`}>a photo by derrick rossignol</A>, <A to="https://creativecommons.org/licenses/by-sa/4.0/">cc by-sa 4.0</A></>],
+  ['color of the day', <><A to="https://github.com/druewilding/daily-color">daily-color</A>, with names from <A to="https://github.com/meodai/color-names">color-names</A></>],
+  ['mood', <A key="a" to="https://www.imood.com/">imood</A>]
+]
+
+function Credits() {
+  return (
+    <Box level={1} title="credits">
+      <Crumb trail={[{ label: 'credits' }]} />
+      <dl className="credits">
+        {thanks.map(([what, who]) => <div key={what}><dt>{what}</dt><dd>{who}</dd></div>)}
+      </dl>
+    </Box>
+  )
+}
+
+export default Credits

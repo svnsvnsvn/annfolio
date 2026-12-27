@@ -8,6 +8,7 @@ const pictures = {
   movies: '#########|##.##.##.|#########|#.......#|#..#....#|#..##...#|#..#....#|#.......#|#########',
   shows: '..#...#..|...#.#...|#########|#.......#|#.......#|#.......#|#.......#|#########|.#.....#.',
   anime: '....#....|....#....|...###...|#########|.#######.|..#####..|..#####..|.##...##.|.#.....#.',
+  music: '...######|...######|...#....#|...#....#|...#....#|.###..###|####.####|####.####|.##...##.',
   misc: '...###...|...#.#...|...#.#...|####.####|#.......#|####.####|...#.#...|...#.#...|...###...'
 }
 
@@ -41,11 +42,12 @@ export function Hearts({ n }) {
 
 // its picture, or its name on some fabric when it doesn't have one
 export function Art({ thing }) {
+  if (thing.kind === 'music') return <span className="s-art fab-music"><Pix name="music" /></span>
   const pic = picOf(thing)
   return <span className={`s-art fab-${thing.kind}`}>{pic ? <img src={pic} alt="" draggable="false" style={posed(thing.look)} /> : <b>{thing.name || 'its name'}</b>}</span>
 }
 
-// the little furniture, from artwork.neocities.org (credited in the footer). it holds still for anyone who asked for less motion.
+// the little furniture, from artwork.neocities.org (credited on /credits). it holds still for anyone who asked for less motion.
 export const Gif = ({ name }) => (
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcSet={`/img/ds/${name}.png`} />

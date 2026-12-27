@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links, hasNewNote } from '../../data/site'
-import { setSound, sound, soundIsOn } from '../../sounds'
+import { onSoundChange, setSound, sound, soundIsOn } from '../../sounds'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
 import Calendar from './Calendar'
@@ -29,6 +29,8 @@ function RoomLayout({ children }) {
   const { theme, toggleTheme, toggleMode } = useTheme()
   const dark = theme === 'dark'
   const [noisy, setNoisy] = useState(soundIsOn)
+  // the music cartridge on the ds can turn sound on too
+  useEffect(() => onSoundChange(() => setNoisy(soundIsOn())), [])
   const { pathname } = useLocation()
   const flipLamp = () => {
     sound(dark ? 'lampOn' : 'lampOff')
@@ -36,7 +38,6 @@ function RoomLayout({ children }) {
   }
   const flipSound = () => {
     setSound(!noisy)
-    setNoisy(!noisy)
     sound('pop')
   }
   const home = pathname === '/'
@@ -129,7 +130,7 @@ function RoomLayout({ children }) {
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
               <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
             </div>
-            <span className="muted">© 2026 svn7svn, drawings by me<br />pixel bits from <a href="https://artwork.neocities.org/" target="_blank" rel="noreferrer">artwork</a> and <a href="https://www.sweetcharm.net/" target="_blank" rel="noreferrer">sweetcharm</a><br />the cat is <a href="https://en.wikipedia.org/wiki/Neko_(software)" target="_blank" rel="noreferrer">neko</a> by kenji gotoh<br />sounds made with <a href="https://github.com/AnaArsonist/ruido" target="_blank" rel="noreferrer">ruido</a></span>
+            <span className="muted">© 2026 svn7svn, drawings by me<br /><Link to="/credits">credits</Link></span>
           </footer>
         </div>
       </div>

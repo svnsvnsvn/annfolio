@@ -61,6 +61,7 @@ export default function pages() {
         ['/research', 'research', 'the research i\'ve worked on.'],
         ['/life', 'life outside of work', 'what i\'m watching, playing and listening to.'],
         ['/contact', 'say hi', 'come say hi.'],
+        ['/credits', 'credits', 'the people whose things i used.'],
         ...works.map((w) => [`/works/${w.slug}`, w.name, short(w.desc)]),
         ...(wip.notes ? [] : [['/blog', 'blog', 'posts from seven.'], ...notes.map((n) => [`/blog/${n.slug}`, n.t || n.simpleTitle, n.simpleSub])])
       ]

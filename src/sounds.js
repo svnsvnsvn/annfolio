@@ -9,9 +9,17 @@ if (on) load().catch(() => {})
 
 export const soundIsOn = () => on
 
+// for things that keep playing, like the ds music. returns a way to stop listening
+const listeners = new Set()
+export function onSoundChange(fn) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+
 export function setSound(next) {
   on = next
   try { localStorage.setItem('sound', on ? 'on' : 'off') } catch { /* private mode */ }
+  listeners.forEach((fn) => fn())
 }
 
 // the names are in soundkit.js

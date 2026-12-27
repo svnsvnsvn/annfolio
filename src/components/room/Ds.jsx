@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { onShelf, outLoud, shelves, spots } from '../../data/shelf'
-import { sound } from '../../sounds'
+import { setSound, sound, soundIsOn } from '../../sounds'
+import { cartridge, songs } from '../../data/songs'
+import { playSong } from '../../dsSong'
 import Kao from './Kao'
 import { Arrow, Art, Gif, Hearts, Pix } from './ShelfBits'
 
@@ -56,6 +58,17 @@ function Talk({ words }) {
 }
 
 function Card({ t }) {
+  if (t.by) {
+    return (
+      <div className="ds-card quiet">
+        <div className="ds-shot s-cut kind-music"><Art thing={t} /></div>
+        <div className="ds-facts">
+          <h2>{t.name}</h2>
+          <span className="ds-where">by {t.by}</span>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className={t.why ? 'ds-card' : 'ds-card quiet'}>
       <div className={`ds-shot s-cut kind-${t.kind}`}><Art thing={t} /></div>
@@ -82,7 +95,12 @@ function Ds({ things, broken, retry }) {
   const menu = useRef(null)
   const top = useRef(null)
 
+  // the music cartridge hides at the end of the first shelf
+  const [song, setSong] = useState(0)
+  useEffect(() => (on ? playSong(songs[song].file) : undefined), [on, song])
+
   const list = onShelf(things || [], shelf)
+  if (things && shelf === 'all') list.push(cartridge(song))
   const at = list.findIndex((t) => t.id === picked)
 
   // the picked cartridge stays in view
@@ -95,27 +113,41 @@ function Ds({ things, broken, retry }) {
     if (br.bottom > mr.bottom - 8) m.scrollTop += br.bottom - mr.bottom + 10
   }, [picked, shelf])
 
-  const pick = (k) => {
-    if (!list[k]) return
+  const pick = (k, noise = 'cartIn') => {
+    if (!list[k]) return sound('bump')
     setPicked(list[k].id)
     setTurned(false)
-    sound('pop')
+    sound(noise)
     // the tv goes away once it picks something, so keyboards follow it to the cartridge
     if ([menu, top].some((s) => s.current?.contains(document.activeElement))) menu.current.children[k]?.focus({ preventScroll: true })
   }
-  const awake = (fn) => () => (on ? fn() : setOn(true))
-  const home = () => setPicked(null)
+  const wake = () => {
+    setOn(true)
+    sound('dsOn')
+  }
+  const awake = (fn) => () => (on ? fn() : wake())
+  const home = () => {
+    if (picked) sound('cartOut')
+    setPicked(null)
+  }
   const turn = (d) => {
     setShelf(ring[(ring.indexOf(shelf) + d + ring.length) % ring.length])
     setTurned(true)
     if (menu.current) menu.current.scrollTop = 0
     sound('flip')
   }
-  const surprise = () => {
-    if (!list.length) return
-    let k = Math.floor(Math.random() * list.length)
-    if (k === at) k = (k + 1) % list.length
+  // tapping the music cartridge plays it, and tapping again skips to the next song
+  const tapMusic = (k) => {
+    if (!soundIsOn()) setSound(true)
+    else if (k === at) setSong((song + 1) % songs.length)
     pick(k)
+  }
+  const surprise = () => {
+    const many = list.filter((t) => !t.by).length
+    if (!many) return
+    let k = Math.floor(Math.random() * many)
+    if (k === at) k = (k + 1) % many
+    pick(k, 'tv')
   }
   const other = theme === 'dark' ? 'day' : 'night'
   const lamp = () => {
@@ -125,14 +157,16 @@ function Ds({ things, broken, retry }) {
   const step = (dir) => {
     setTilt(dir)
     setTimeout(() => setTilt(''), 130)
-    if (!on) return setOn(true)
+    if (!on) return wake()
     if (at < 0) return pick(0)
     const wide = getComputedStyle(menu.current).gridTemplateColumns.split(' ').length
     pick(at + { up: -wide, down: wide, left: -1, right: 1 }[dir])
   }
   const power = () => {
-    setOn(!on)
-    home()
+    if (!on) return wake()
+    setOn(false)
+    setPicked(null)
+    sound('dsOff')
   }
   const onKeyDown = (e) => {
     const dir = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }[e.key]
@@ -148,7 +182,7 @@ function Ds({ things, broken, retry }) {
   const t = list[at]
   const count = `${list.length} ${list.length === 1 ? 'thing' : 'things'}`
   const says = !on ? 'the ds is off'
-    : t && !turned ? outLoud(t)
+    : t && !turned ? (t.by ? `${t.name}, by ${t.by}` : outLoud(t))
       : things ? `${shelves[ring.indexOf(shelf)][1]} shelf, ${count}` : ''
 
   return (
@@ -166,7 +200,7 @@ function Ds({ things, broken, retry }) {
           </div>
           <div className="ds-menu" ref={menu}>
             {list.map((t, k) => (
-              <button className="ds-ic" key={t.id} aria-label={t.name} aria-pressed={k === at} onClick={() => pick(k)}>
+              <button className="ds-ic" key={t.id} aria-label={t.by ? `music, ${t.name}` : t.name} aria-pressed={k === at} onClick={() => (t.by ? tapMusic(k) : pick(k))}>
                 <span className={`cart kind-${t.kind}`}><Art thing={t} /></span>
               </button>
             ))}
@@ -187,8 +221,6 @@ function Ds({ things, broken, retry }) {
         {/* the camera in the hinge is my way in. it's locked, so finding it is fine. */}
         <button className="ds-key k-mine" tabIndex={-1} aria-hidden="true" onClick={() => navigate('/desk')} />
       </div>
-      <p className="ds-tip">tap a cartridge, or press x and it picks for you</p>
-      <p className="ds-thanks">the stylus is cut from <a href="https://commons.wikimedia.org/wiki/File:Nintendo_DS_Rose.JPG" target="_blank" rel="noreferrer">a photo by savant-fou</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">cc by-sa 3.0</a>. the cartridges are <a href="https://commons.wikimedia.org/wiki/File:Nintendo_game_cards.jpg" target="_blank" rel="noreferrer">a photo by derrick rossignol</a> that i cut out and colored in, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">cc by-sa 4.0</a></p>
     </div>
   )
 }

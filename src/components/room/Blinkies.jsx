@@ -1,6 +1,6 @@
 import PixelGif from './PixelGif'
 
-// file, what it says, height. all from artwork.neocities.org (credited in the footer)
+// file, what it says, height. all from artwork.neocities.org (credited on /credits)
 const all = [
   ['miffy', 'miffy is my friend', 38],
   ['rilakkuma', 'i love rilakkuma', 20],
