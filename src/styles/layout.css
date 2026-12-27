@@ -53,19 +53,10 @@ background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelat
 .room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
 
 /* the lights are off for the pictures too */
-.room.dark .works img,.room.dark .chars img,.room.dark .np-hero img,.room.dark .log img,.room.dark .blinkies img,.room.dark .friends img,.room.dark .inner>img,.room.dark .inner>picture img,.room.dark .cotd-top img,.room.dark .peek>picture img,.room.dark .ruffle::after{filter:brightness(.95)}
+.room.dark .works img,.room.dark .chars img,.room.dark .log img,.room.dark .blinkies img,.room.dark .friends img,.room.dark .inner>img,.room.dark .inner>picture img,.room.dark .cotd-top img,.room.dark .peek>picture img,.room.dark .ruffle::after{filter:brightness(.95)}
 .room.dark .works a:hover img{filter:none}
 
 /* now playing */
-.room .np-deck,.room.dark .np-deck{background:var(--bar);border-color:var(--line);border-radius:5px;box-shadow:none}
-.room.dark .np-deck::before,.room.dark .np-deck::after{display:none}
-.room .np-lcd,.room.dark .np-lcd{background:var(--paper);border-color:var(--line);box-shadow:none;color:var(--pink)}
-.room .np-eq b,.room.dark .np-eq b{background:var(--pink)}
-.room .np-disc,.room.dark .np-disc{border-color:var(--line);box-shadow:none}
-.room .np-keys>*,.room.dark .np-keys>*{background:var(--paper);border-color:var(--line);color:var(--pink);box-shadow:none}
-.room .np-foot,.room.dark .np-foot{color:var(--title);text-shadow:none}
-.room .np-sticker{box-shadow:none}
-.room.dark .np-sticker{filter:brightness(.88)}
 
 .room .cols{display:flex;gap:10px;padding-top:10px;align-items:flex-start}
 .room .lcol{width:180px!important;flex:none}
@@ -132,7 +123,6 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room.dark .form input,.room.dark .form textarea{background:var(--sheet);border-color:var(--line);color:var(--ink)}
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,var(--sheet) 8px 16px);text-shadow:0 0 3px var(--sheet),0 0 3px var(--sheet)}
 .room.dark .rss{color:var(--paper)!important}
-.room.dark .np-hole{background:var(--bar)}
 .room.dark .foot{color:#E9DCEE}
 .room.dark .foot>.muted{color:inherit!important}
 .room.dark .song{border-color:var(--dots)}
@@ -161,12 +151,8 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .song.on b{color:var(--pink)!important}
 .room .song.loading .art svg{animation:wait .7s steps(2) infinite}
 @keyframes wait{50%{opacity:.3}}
-.room .np-keys button.np-play{position:relative;cursor:pointer;font:inherit}
-.room .np-keys button.np-play::before{content:'';position:absolute;inset:-15px -4px}
-.room .np-keys button.np-play:hover{filter:brightness(1.06);transform:translateY(1px)}
-.room .np.snip .np-disc{animation:npspin 3s linear infinite}
 @media (hover:none){.room .song .art i{opacity:1;background:rgba(74,33,54,.34)}}
-@media (prefers-reduced-motion:reduce){.room .song .art svg,.room .np.snip .np-disc{animation:none}}
+@media (prefers-reduced-motion:reduce){.room .song .art svg{animation:none}}
 
 /* blog posts */
 .post-p{white-space:pre-line;overflow-wrap:anywhere}
@@ -224,3 +210,46 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 /* she wears black, so at night she gets a thin edge of moonlight */
 .room.dark .friends picture img{filter:drop-shadow(1px 0 0 #A591C6) drop-shadow(-1px 0 0 #A591C6)}
 @media (max-width:920px){.room .blog{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* my ipod. everything is sized off its width, so it works at any size */
+.room .pod{position:relative;container-type:inline-size;width:100%;max-width:236px;aspect-ratio:543/900;margin:2px auto 0;filter:drop-shadow(0 3px 3px rgba(90,40,70,.28))}
+.room .pod-body{display:block;width:100%;height:100%}
+.room .pod-screen{position:absolute;left:9.2%;top:5.25%;width:81.7%;height:37.05%;overflow:hidden;background:#fff;color:#111;font:700 6.6cqw/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;border-radius:1cqw}
+.room .pod-top{display:flex;align-items:center;gap:2.4cqw;height:14.6%;padding:0 2.4cqw;background:linear-gradient(#fff,#D3D8DE);box-shadow:0 1px 0 #9BA3AD;position:relative;z-index:1}
+.room .pod-says{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.room .pod-says span{display:inline-block}
+.room .pod-says .long{animation:podslide 11s linear 1.2s infinite}
+.room .pod-says i{font-style:normal;padding-left:12cqw}
+.room .pod-says .long:not(:hover){will-change:transform}
+@keyframes podslide{0%{transform:none}85%,100%{transform:translateX(calc(-50% - 6cqw))}}
+.room .pod-on{width:4.4cqw;height:4.4cqw;flex:none;fill:#3E88C9}
+.room .pod-power{flex:none;width:9cqw;height:4.8cqw;border:1px solid #6F7A70;border-radius:1px;background:linear-gradient(#C9F2A6,#63B83A 55%,#8FD763)}
+.room .pod-scene,.room .pod-song,.room .pod-list{position:absolute;left:0;right:0;top:14.6%;bottom:0}
+.room .pod-scene img{position:absolute;inset:0;width:100%;height:100%}
+.room .pod-bear{transform-origin:50% 82.6%}
+/* leaning from where he sits, so the grass never moves */
+.room .pod-bear.sway{animation:sway 3s infinite}
+@keyframes sway{0%{transform:none;animation-timing-function:ease-out}25%{transform:skewX(4deg);animation-timing-function:ease-in-out}75%{transform:skewX(-4deg);animation-timing-function:ease-in}100%{transform:none}}
+.room .pod-song{display:flex;align-items:center;gap:3cqw;padding:0 3.4cqw}
+.room .pod-song img{width:34cqw;height:34cqw;flex:none;object-fit:cover}
+.room .pod-song p{margin:0;min-width:0;font-weight:400;font-size:5.7cqw;line-height:1.25;color:#444;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:anywhere}
+.room .pod-song b{display:block;color:#111;margin-bottom:1.6cqw}
+.room .pod-list{list-style:none;margin:0;padding:0;overflow:hidden}
+.room .pod-list button{display:block;width:100%;height:10.45cqw;padding:0 3cqw;border:0;background:none;color:inherit;font:inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.room .pod-list .here{background:linear-gradient(#5DB4EC,#1A78C8);color:#fff}
+/* the real buttons sit on top of the ones in the photo */
+.room .pod-wheel{position:absolute;left:49.86%;top:70.58%;width:61.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+.room .pod-wheel button{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.room .w-menu{left:0;top:0;width:100%;height:50%;clip-path:polygon(0 0,100% 0,50% 100%)}
+.room .w-play{left:0;bottom:0;width:100%;height:50%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.room .w-prev{left:0;top:0;width:50%;height:100%;clip-path:polygon(0 0,100% 50%,0 100%)}
+.room .w-next{right:0;top:0;width:50%;height:100%;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.room .pod-wheel .w-middle{left:50%;top:50%;width:36.4%;height:36.4%;margin:-18.2% 0 0 -18.2%;border-radius:50%}
+@media (hover:hover){.room .pod-wheel .w-middle:hover{background:rgba(255,255,255,.22)}}
+.room .pod-wheel button:active{background:rgba(90,110,140,.24)}
+.room .pod-wheel button:focus-visible{outline:none;background:rgba(62,136,201,.34)}
+.room .pod-link{display:block;margin-top:9px;text-align:center;font-size:12px;color:var(--pink);text-decoration:none}
+.room .pod-link:hover{text-decoration:underline;text-underline-offset:3px}
+.room .pod .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.room.dark .pod{filter:drop-shadow(0 3px 4px rgba(10,5,30,.5)) brightness(.95)}
+@media (prefers-reduced-motion:reduce){.room .pod *{animation:none!important}}

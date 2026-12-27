@@ -18,12 +18,12 @@ const either = () => Math.random() - 0.5
 
 // what the bubbles can take
 const HAULS = {
-  pictures: '.box .inner > img, .hello, .chars img, .ruffle, .np-hero',
+  pictures: '.box .inner > img, .hello, .chars img, .ruffle, .pod',
   words: '.hi > span, .nav a',
   days: '.cal td span:not(:empty), .cal th, .dig',
   titles: '.logo span, .subname, .bar > span',
   blinkies: '.blinkies img, .imood, .peek > picture > img, .cotd button',
-  works: '.works img, .friends img, .np-disc, .np-keys > *'
+  works: '.works img, .friends img'
 }
 // what gets knocked around when the big one goes
 const LOOSE = '.cols .box, .shelf-row .box, .peek > picture, .friends img, .works a, .chars figure, .blinkies img, .logo span'
