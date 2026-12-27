@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 
 const layers = ['back', 'flowers', 'front'].map((n) => `/img/posy/${n}.webp`)
 
-// Posy's picture. Point at it and the flowers duck into the page, the answer gets highlighted,
-// then they pop back up. The still picture is always underneath, so nothing breaks if the layers don't load.
-// big is the one on Posy's own page. It plays by itself once on a phone since there's nothing to hover with.
+// Posy's picture. The flowers sway while you point at it. The still picture is always underneath,
+// so nothing breaks if the layers don't load.
+// big is the one on Posy's own page. It sways by itself once on a phone since there's nothing to hover with.
 function PosyPic({ src, alt, big }) {
   const box = useRef(null)
   const over = useRef(false)
@@ -25,7 +25,7 @@ function PosyPic({ src, alt, big }) {
     if (!ready) return undefined
     const el = box.current.closest('a') || box.current
     const enter = () => { over.current = true; setGo(true) }
-    const leave = () => { over.current = false; setGo((g) => (g === 'awake' ? false : g)) }
+    const leave = () => { over.current = false }
     const focus = () => { if (el.matches(':focus-visible')) enter() }
     const evs = [['pointerenter', enter], ['pointerleave', leave], ['focus', focus], ['blur', leave]]
     evs.forEach(([n, f]) => el.addEventListener(n, f))
@@ -38,18 +38,17 @@ function PosyPic({ src, alt, big }) {
     return () => { evs.forEach(([n, f]) => el.removeEventListener(n, f)); io?.disconnect() }
   }, [ready, big])
 
-  // let it finish even if the mouse already left. While it stays, the crayon keeps wiggling
-  const done = (e) => { if (e.animationName === 'posy-pop') setGo(over.current ? 'awake' : false) }
+  // finish the sway they're on so they never snap back
+  const done = () => { if (!over.current) setGo(false) }
 
   return (
-    <span ref={box} className={`pic posy-pic${big ? ' big' : ''}${go ? ' go' : ''}${go === 'awake' ? ' awake' : ''}`}>
+    <span ref={box} className={`pic posy-pic${big ? ' big' : ''}${go ? ' go' : ''}`}>
       <span className="posy-in">
         <img src={src} alt={alt} />
         {ready && (
           <span className="posy-layers" aria-hidden="true">
-            <i className="posy-well"><i className="posy-flowers" onAnimationEnd={done}><i /></i></i>
+            <i className="posy-well"><i className="posy-flowers" onAnimationIteration={done} /></i>
             <i className="posy-front" />
-            <i className="posy-mark" />
           </span>
         )}
       </span>
