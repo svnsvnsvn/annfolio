@@ -147,3 +147,4 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .credits dt{color:var(--soft)}
 .room .credits dd{margin:0}
 @media (max-width:480px){.room .credits>div{grid-template-columns:minmax(0,1fr);padding:6px 0}}
+.room .post-t+p{margin-top:9px}
