@@ -17,6 +17,7 @@ const thanks = [
     <A to={`${oga}two-left-socks`}>two left socks</A> by congusbongus<br />
     <A to={`${oga}shop-theme`}>buy something!</A> by cleytonkauffman
   </>],
+  ['little bears', <>an old pixel emoji set, artist unknown. found at <A to="http://cameliawonderland.blogspot.com/2013/09/cute-mini-blog-pixel-sets-kawaii-white.html">my wonderful world</A></>],
   ['pixel bayonetta', <>moving version of <A to="https://www.deviantart.com/thekrillmaster/art/Bayonetta-Sprite-581232887">a sprite by thekrillmaster</A>, <A to="https://creativecommons.org/licenses/by-nc-sa/3.0/">cc by-nc-sa 3.0</A></>],
   ['song snippets', <A key="a" to="https://www.deezer.com/">deezer</A>],
   ['ds stylus', <>cut from <A to={`${commons}Nintendo_DS_Rose.JPG`}>a photo by savant-fou</A>, <A to="https://creativecommons.org/licenses/by-sa/3.0/">cc by-sa 3.0</A></>],

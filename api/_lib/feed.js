@@ -1,4 +1,6 @@
 // The blog as RSS 2.0, so people can follow it in a reader app.
+import { links } from '../../src/data/site.js'
+
 const SITE = 'https://svn7svn.com'
 
 const esc = (s) => String(s)
@@ -16,14 +18,15 @@ export function feed(posts) {
     const url = `${SITE}/blog/${p.slug}`
     const html = [
       p.pic ? `<p><img src="${SITE}/api/blog?pic=${encodeURIComponent(p.pic)}" alt="${esc(p.alt)}" /></p>` : '',
-      ...p.words.split(/\n{2,}/).map((t) => `<p>${esc(t).replace(/\n/g, '<br />')}</p>`)
+      ...p.words.split(/\n{2,}/).map((t) => `<p>${esc(t).replace(/\n/g, '<br />')}</p>`),
+      `<p><a href="mailto:${links.email}?subject=${encodeURIComponent(`re: ${p.title}`)}">reply by email</a></p>`
     ].join('')
     return `    <item>
       <title>${esc(p.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${when(p.date)}</pubDate>
-      <description>${esc(html)}</description>
+${(p.tags || []).map((t) => `      <category>${esc(t)}</category>\n`).join('')}      <description>${esc(html)}</description>
     </item>
 `
   }).join('')

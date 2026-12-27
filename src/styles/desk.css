@@ -73,6 +73,8 @@
 .d-snap img{height:46px;max-width:80px;object-fit:cover;border-radius:6px}
 .d-snap .d-swap{display:flex;align-items:center;min-height:44px;padding:0 14px}
 .d-posts{margin-top:14px}
+.desk .f label>span{display:block;color:var(--soft);margin-bottom:4px}
+.d-used{margin-top:8px}
 .room .d-row.d-line{grid-template-columns:minmax(0,1fr);min-height:54px;padding:6px 10px}
 .room .d-paper .d-none{margin-top:14px}
 @media(max-width:720px){

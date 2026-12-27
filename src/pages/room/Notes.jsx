@@ -1,61 +1,66 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PostWords from '../../components/PostWords'
+import Bears from '../../components/room/Bears'
 import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
 import Kao from '../../components/room/Kao'
 import Wip from '../../components/room/Wip'
-import { dotted, postPic, usePosts } from '../../posts'
+import { byMonth, find, longDate, postPic, replyTo, usePosts } from '../../posts'
 import NotFound from './NotFound'
 
-const Oops = () => <p>the blog didn&apos;t load. <button className="lk" onClick={() => window.location.reload()}>try again</button></p>
-
-export function NotesList() {
-  const posts = usePosts()
-  const some = Array.isArray(posts) && posts.length > 0
+function Post({ p, one }) {
   return (
-    <Box level={1} title="blog" innerClass="log">
-      <Crumb trail={[{ label: 'blog' }]} />
-      {posts === null && <p>loading</p>}
-      {posts === 'oops' && <Oops />}
-      {posts?.length === 0 && <Wip>my blog is still being written. check back soon <Kao>(｡•̀ᴗ-)✧</Kao></Wip>}
-      {some && posts.map((p) => (
-        <div key={p.slug}><b>{dotted(p.date)}</b>{p.title} <Link className="open" to={`/blog/${p.slug}`} aria-label={`read ${p.title}`}>read more »</Link></div>
-      ))}
-      {some && (
-        <div className="rss-row">
-          {/* a plain link, not a router Link: the feed is a file, not a page of the app */}
-          <a className="rss" href="/feed.xml" title="follow my blog in a feed reader">rss</a> follow my blog in any feed reader
-        </div>
-      )}
-      <div style={{ clear: 'both', border: 0, padding: 0 }} />
+    <Box level={1} className="post" title={longDate(p.date)} says={`blog, ${longDate(p.date)}`}>
+      <Crumb trail={[one ? { label: 'blog', to: '/blog' } : { label: 'blog' }]} />
+      <h2 className="post-t"><Link to={`/blog/${p.slug}`}>{p.title}</Link></h2>
+      {p.pic && <img className="post-pic" src={postPic(p)} alt={p.alt} />}
+      <PostWords words={p.words} />
+      <p className="post-reply"><a href={replyTo(p)}>reply by email</a></p>
+      <Bears key={p.slug} post={p.slug} />
     </Box>
   )
 }
 
-function Note() {
+// every post there is, newest month first, with a search on top
+function AllPosts({ posts, open }) {
+  const [look, setLook] = useState('')
+  const found = find(posts, look)
+  return (
+    <Box title="all my posts" className="all-posts">
+      <input type="search" value={look} onChange={(e) => setLook(e.target.value)} placeholder="search" aria-label="search my posts" autoComplete="off" />
+      <p className="sr" role="status">{look.trim() && `${found.length} ${found.length === 1 ? 'post' : 'posts'}`}</p>
+      {byMonth(found).map(([month, list]) => (
+        <section key={month}>
+          <h3>{month}</h3>
+          <ul>{list.map((p) => <li key={p.slug}><Link to={`/blog/${p.slug}`} aria-current={p.slug === open ? 'page' : undefined}>{p.title}</Link></li>)}</ul>
+        </section>
+      ))}
+      {!found.length && <p>nothing about that yet</p>}
+      <p className="all-rss"><a className="rss" href="/feed.xml" title="follow my blog in a feed reader">rss</a></p>
+    </Box>
+  )
+}
+
+function Blog() {
   const { slug } = useParams()
   const posts = usePosts()
-  if (!Array.isArray(posts)) return <Box level={1} title="blog">{posts ? <Oops /> : <p>loading</p>}</Box>
-  const i = posts.findIndex((p) => p.slug === slug)
-  if (i < 0) return <NotFound />
-  const P = posts[i]
-  const older = posts[i + 1]
-  const newer = posts[i - 1]
-  return (
+  if (!Array.isArray(posts) || !posts.length) return (
     <Box level={1} title="blog">
-      <Crumb trail={[{ label: 'blog', to: '/blog' }, { label: dotted(P.date) }]} />
-      <h2 className="post-t">{P.title}</h2>
-      <div className="post-d">{dotted(P.date)}</div>
-      {P.pic && <img className="pic r post-pic" src={postPic(P)} alt={P.alt} />}
-      <PostWords words={P.words} />
-      <div style={{ clear: 'both' }} />
-      <div className="pager">
-        {older ? <Link to={`/blog/${older.slug}`}>« older post</Link> : <span />}
-        <Link to="/">back to home</Link>
-        {newer ? <Link to={`/blog/${newer.slug}`}>newer post »</Link> : <span />}
-      </div>
+      <Crumb trail={[{ label: 'blog' }]} />
+      {posts === null && <p>loading</p>}
+      {posts === 'oops' && <p>the blog didn&apos;t load. <button className="lk" onClick={() => window.location.reload()}>try again</button></p>}
+      {posts?.length === 0 && <Wip>my blog is still being written. check back soon <Kao>(｡•̀ᴗ-)✧</Kao></Wip>}
     </Box>
+  )
+  const p = slug ? posts.find((x) => x.slug === slug) : posts[0]
+  if (!p) return <NotFound />
+  return (
+    <div className="blog">
+      <Post p={p} one={Boolean(slug)} />
+      <AllPosts posts={posts} open={p.slug} />
+    </div>
   )
 }
 
-export default Note
+export default Blog

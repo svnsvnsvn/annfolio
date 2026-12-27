@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ask, shrink } from '../../deskService'
-import { dotted, forgetPosts, postPic } from '../../posts'
+import { allTags, dotted, forgetPosts, postPic } from '../../posts'
 
 const today = () => new Date().toLocaleDateString('en-CA')
-const blank = () => ({ title: '', words: '', date: today(), alt: '', hidden: false, pic: '', preview: '' })
+const blank = () => ({ title: '', words: '', date: today(), alt: '', tags: '', hidden: false, pic: '', preview: '' })
 
 // whatever's half written stays on this phone or computer until it's saved, so closing the page doesn't lose it
 const KEY = 'half-written-post'
@@ -13,7 +13,9 @@ const halfWritten = {
   drop: () => { try { localStorage.removeItem(KEY) } catch { /* same */ } }
 }
 
-function Write({ start, onSaved, onStop, onLocked }) {
+const split = (tags) => tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
+
+function Write({ start, used, onSaved, onStop, onLocked }) {
   const [p, setP] = useState(start)
   const [say, setSay] = useState('')
   const [busy, setBusy] = useState(false)
@@ -42,7 +44,7 @@ function Write({ start, onSaved, onStop, onLocked }) {
     setSay('saving')
     try {
       const { preview, ...post } = p
-      const { posts, saved } = await ask('post', { post, picture: preview ? preview.split(',')[1] : undefined, noPicture: !preview && !p.pic })
+      const { posts, saved } = await ask('post', { post: { ...post, tags: split(p.tags) }, picture: preview ? preview.split(',')[1] : undefined, noPicture: !preview && !p.pic })
       halfWritten.drop()
       forgetPosts()
       onSaved(posts, saved)
@@ -53,12 +55,18 @@ function Write({ start, onSaved, onStop, onLocked }) {
     }
   }
   const src = postPic(p)
+  const mine = split(p.tags)
+  const flip = (t) => set({ tags: (mine.includes(t) ? mine.filter((m) => m !== t) : [...mine, t]).join(', ') })
 
   return (
     <form className="d-post" onSubmit={save} onPaste={(e) => { const f = e.clipboardData.files[0]; if (f) { e.preventDefault(); picture(f) } }}
       onDragOver={(e) => e.preventDefault()} onDrop={(e) => { if (e.dataTransfer.files[0]) { e.preventDefault(); picture(e.dataTransfer.files[0]) } }}>
       <label className="f"><span>title</span><input type="text" ref={title} value={p.title} maxLength={120} autoComplete="off" onChange={(e) => set({ title: e.target.value })} /></label>
       <label className="f"><span>the post. leave an empty line to start a new paragraph</span><textarea ref={words} value={p.words} maxLength={40000} rows={13} onChange={(e) => set({ words: e.target.value })} /></label>
+      <div className="f">
+        <label><span>tags, with commas between them. they only help search and rss</span><input type="text" className="d-tagbox" value={p.tags} maxLength={200} autoComplete="off" autoCapitalize="none" onChange={(e) => set({ tags: e.target.value })} /></label>
+        {used.length > 0 && <div className="d-seg d-used" role="group" aria-label="tags you've used before">{used.map((t) => <button type="button" key={t} aria-pressed={mine.includes(t)} onClick={() => flip(t)}>{t}</button>)}</div>}
+      </div>
       <div className="d-pair">
         <label className="f"><span>date</span><input type="date" value={p.date} required onChange={(e) => set({ date: e.target.value })} /></label>
         <div className="f"><span>picture, only if you want</span>
@@ -78,11 +86,11 @@ function Write({ start, onSaved, onStop, onLocked }) {
   )
 }
 
-function Row({ p, onEdit, onRemove }) {
+function Row({ p, likes, onEdit, onRemove }) {
   const [sure, setSure] = useState(false)
   return (
     <li>
-      <button className="d-row d-line" onClick={onEdit}><span><b>{p.title}</b>{dotted(p.date)}{p.hidden && ', draft'}</span></button>
+      <button className="d-row d-line" onClick={onEdit}><span><b>{p.title}</b>{dotted(p.date)}{p.hidden && ', draft'}{likes > 0 && `, ${likes} ${likes === 1 ? 'bear' : 'bears'}`}</span></button>
       <button className="lk" aria-label={sure ? `really delete ${p.title}` : `delete ${p.title}`} onBlur={() => setSure(false)} onClick={() => (sure ? onRemove() : setSure(true))}>{sure ? 'for real?' : 'delete'}</button>
     </li>
   )
@@ -92,9 +100,10 @@ function DeskBlog({ onLocked }) {
   const [posts, setPosts] = useState(null)
   const [writing, setWriting] = useState(halfWritten.get)
   const [say, setSay] = useState('')
+  const [likes, setLikes] = useState({})
 
   const failed = (err) => (err.status === 401 ? onLocked() : setSay(err.message))
-  const load = () => { setSay(''); ask('posts').then((d) => setPosts(d.posts)).catch(failed) }
+  const load = () => { setSay(''); ask('posts').then((d) => { setPosts(d.posts); setLikes(d.likes) }).catch(failed) }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(load, [])
 
@@ -106,13 +115,13 @@ function DeskBlog({ onLocked }) {
     } catch (err) { failed(err) }
   }
 
-  if (writing) return <Write start={writing} onLocked={onLocked} onStop={() => setWriting(null)}
+  if (writing) return <Write start={writing} used={allTags(posts || [])} onLocked={onLocked} onStop={() => setWriting(null)}
     onSaved={(all, p) => { setPosts(all); setWriting(null); setSay(p.hidden ? `${p.title} is saved, just for you (˘ᵕ˘)` : `${p.title} is up! give the blog a few seconds (˶ᵔᵕᵔ˶)`) }} />
   return (
     <>
       <p className="d-say" role="status">{say}{posts === null && say && <> <button className="lk" onClick={load}>try again</button></>}</p>
       <button className="d-go" onClick={() => { setSay(''); setWriting(blank()) }}>write a post</button>
-      {posts?.length > 0 && <ul className="d-list d-posts">{posts.map((p) => <Row key={p.id} p={p} onEdit={() => setWriting({ ...blank(), ...p })} onRemove={() => remove(p)} />)}</ul>}
+      {posts?.length > 0 && <ul className="d-list d-posts">{posts.map((p) => <Row key={p.id} p={p} likes={likes[p.id]} onEdit={() => setWriting({ ...blank(), ...p, tags: (p.tags || []).join(', ') })} onRemove={() => remove(p)} />)}</ul>}
       {!posts?.length && <p className="d-none">{posts ? 'nothing here yet. drafts and posts both show up in this list.' : say ? '' : 'loading'}</p>}
     </>
   )

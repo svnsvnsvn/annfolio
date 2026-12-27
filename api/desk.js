@@ -2,7 +2,7 @@
 // Getting in: a passkey (Face ID or a fingerprint). Adding the first one also needs DESK_CODE.
 import { randomBytes } from 'node:crypto'
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from '@simplewebauthn/server'
-import { KINDS, SPOTS, changePosts, changeThings, dropPic, inOrder, isMe, isSetUp, keepChallenge, passkeys, readPosts, readThings, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
+import { KINDS, SPOTS, changePosts, changeThings, dropPic, inOrder, isMe, isSetUp, keepChallenge, likesKey, passkeys, readPosts, readThings, redis, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
 
 const no = (status, error) => Object.assign(new Error(error), { say: error, status })
 
@@ -41,7 +41,12 @@ function tidyPost(p) {
   if (!words && p.hidden !== true) throw no(400, "there's nothing written yet. keep it as a draft for now.")
   if (words.length > 40000) throw no(413, "that's too long for one post. try splitting it in two.")
   if (!DAY.test(p.date || '')) throw no(400, 'it needs a date')
-  return { title, words, date: p.date, alt: String(p.alt ?? '').trim().slice(0, 300), hidden: p.hidden === true }
+  return { title, words, date: p.date, alt: String(p.alt ?? '').trim().slice(0, 300), tags: tidyTags(p.tags), hidden: p.hidden === true }
+}
+
+function tidyTags(tags) {
+  const clean = (Array.isArray(tags) ? tags : []).map((t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 24).trim())
+  return [...new Set(clean.filter(Boolean))].slice(0, 6)
 }
 
 // the end of the post's address, made from its title
@@ -155,7 +160,9 @@ const mine = {
   },
 
   async posts() {
-    return { posts: inOrder(await readPosts()) }
+    const posts = inOrder(await readPosts())
+    const likes = posts.length ? await redis(...posts.map((p) => ['HLEN', likesKey(p.id)])).catch(() => []) : []
+    return { posts, likes: Object.fromEntries(posts.map((p, i) => [p.id, likes[i] || 0])) }
   },
 
   async post(_req, _res, { post, picture: data, noPicture }) {
@@ -190,6 +197,7 @@ const mine = {
       return all.filter((p) => p.id !== id)
     }, 'took a post down')
     if (gone?.pic) await dropPic(gone.pic, 'blog').catch(() => {})
+    if (gone) await redis(['DEL', likesKey(gone.id)]).catch(() => {})
     return { posts: inOrder(posts) }
   }
 }

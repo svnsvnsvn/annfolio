@@ -87,7 +87,6 @@ function RoomLayout({ children }) {
                 {nav('/blog', 'blog', isNew(posts) && <span className="new blink">new!</span>)}
                 {nav('/life', 'life outside of work')}
                 {nav('/food', 'yummy eats')}
-                {nav('/guestbook', 'guestbook')}
               </Box>
               <Box title="offsite" innerClass="nav">
                 <a href={links.github} target="_blank" rel="noreferrer">github</a>

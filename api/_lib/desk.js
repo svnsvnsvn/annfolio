@@ -50,12 +50,12 @@ export const same = (a, b) => {
 
 const sign = (text) => createHmac('sha256', `desk session ${process.env.DESK_CODE}`).update(text).digest('base64url')
 
-const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(/; */).filter(Boolean).map((c) => {
+export const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(/; */).filter(Boolean).map((c) => {
   const at = c.indexOf('=')
   return [c.slice(0, at), c.slice(at + 1)]
 }))
 
-const cookie = (name, value, seconds) => `${name}=${value}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${seconds}`
+export const cookie = (name, value, seconds) => `${name}=${value}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${seconds}`
 
 export function signIn(res) {
   const body = `${Date.now() + DAYS * 864e5}.${randomBytes(12).toString('base64url')}`
@@ -165,4 +165,7 @@ export const forEveryone = ({ id, name, kind, spot, hearts, why, pic, look, at }
 
 // newest first. two on the same day go by which was written last.
 export const inOrder = (posts) => [...posts].sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at)
-export const postForEveryone = ({ slug, title, date, words, pic, alt }) => ({ slug, title, date, words, pic, alt })
+export const postForEveryone = ({ slug, title, date, words, pic, alt, tags }) => ({ slug, title, date, words, pic, alt, tags: tags || [] })
+
+// who pressed which bear on a post. one spot per person, so pressing another one only moves it.
+export const likesKey = (id) => `blog:likes:${id}`

@@ -10,7 +10,7 @@ import About from './pages/room/About'
 import Work, { WorksList } from './pages/room/Works'
 import Research from './pages/room/Research'
 import Contact from './pages/room/Contact'
-import Note, { NotesList } from './pages/room/Notes'
+import Blog from './pages/room/Notes'
 import Life from './pages/room/Life'
 import Food, { FoodList } from './pages/room/Food'
 import Guestbook from './pages/room/Guestbook'
@@ -35,8 +35,8 @@ function CuteSite() {
         <Route path="/projects" element={<Navigate to="/works" replace />} />
         <Route path="/research" element={<Research />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/blog" element={<NotesList />} />
-        <Route path="/blog/:slug" element={<Note />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<Blog />} />
         <Route path="/life" element={<Life />} />
         <Route path="/food" element={<FoodList />} />
         <Route path="/food/:slug" element={<Food />} />

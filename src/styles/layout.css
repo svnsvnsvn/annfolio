@@ -170,9 +170,58 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 @media (prefers-reduced-motion:reduce){.room .song .art svg,.room .np.snip .np-disc{animation:none}}
 
 /* blog posts */
-.room .post-p{white-space:pre-line;overflow-wrap:anywhere}
-.mn .post-p{white-space:pre-line;overflow-wrap:anywhere}
-.room .post-pic{width:min(200px,45%);height:auto}
+.post-p{white-space:pre-line;overflow-wrap:anywhere}
+.room .post .inner{padding:12px 26px 0}
+.room .post .post-t{margin:16px 0 18px;font-size:27px;line-height:1.3;font-weight:400;overflow-wrap:anywhere}
+.room .post .post-t a{color:inherit;text-decoration:none}
+.room .post .post-t a:hover{color:var(--pink)}
+.room .post-pic{display:block;max-width:100%;max-height:460px;margin:0 0 20px;border-radius:4px}
+.room .post .post-p{max-width:64ch;margin:0 0 1.1em;font-size:15.5px;line-height:1.75}
+.room .post .post-reply{margin:22px 0 0;font-size:14px}
+.room .post .post-reply a{color:var(--pink);text-decoration:none}
+.room .post .post-reply a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* the post, and everything else I wrote beside it */
+.room .blog{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:10px;align-items:start}
+.room .all-posts .inner{position:relative;padding:12px 12px 10px}
+.room .all-posts input{display:block;box-sizing:border-box;width:100%;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--tint);color:var(--ink);font:inherit;font-size:14px}
+.room .all-posts input::placeholder{color:var(--soft);opacity:1}
+.room .all-posts input:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.room .all-posts h3{margin:16px 0 4px;font:400 12px/1.4 'Pixelify Sans',monospace;color:var(--leaf,#647741)}
+.room .all-posts ul{list-style:none;margin:0;padding:0}
+.room .all-posts li a{display:block;margin:0 -12px;padding:6px 12px;font-size:13.5px;line-height:1.4;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.room .all-posts li a:hover{background:var(--tint)}
+.room .all-posts li [aria-current]{font-weight:700;color:var(--pink)}
+.room .all-posts p{margin:12px 0 0;font-size:13px}
+.room .all-posts .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+/* the bears. the band is the same gingham as the top of the box, and they hide behind it */
+.room .bears{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;margin:0 -26px;padding:0 12px}
+.room .bears::before{content:'';position:absolute;inset:62px 0 0;border-top:1px solid var(--line);background:linear-gradient(var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(90deg,var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,var(--bar)}
+.room .bears button{position:relative;display:block;min-width:0;padding:0;border:0;background:none;color:var(--title);font:inherit;font-size:13px;line-height:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.room .bears button:disabled{cursor:default}
+.room .bears picture{display:block;height:62px;overflow:hidden}
+.room .bears img{display:block;margin:2px auto 0;image-rendering:pixelated;transform:translateY(14px);transition:transform .16s ease-out}
+.room .bears button:hover:not(:disabled) img{transform:translateY(8px)}
+.room .bears [aria-pressed=true] img,.room .bears [aria-pressed=true]:hover:not(:disabled) img{transform:none}
+.room .bears button>span{display:block;padding:11px 0 12px;text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo)}
+.room .bears b{margin-left:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.room .bears [aria-pressed=true]>span{font-weight:700}
+.room .bears button:focus-visible{outline:3px solid var(--heart,#E06A8E);outline-offset:-3px;border-radius:4px}
+.room .bears-say{margin:0;min-height:26px;padding-top:6px;color:var(--pink);font-size:13px}
+@media (max-width:720px){
+.room .blog{grid-template-columns:minmax(0,1fr);gap:0}
+.room .all-posts input{height:44px;font-size:16px}
+.room .all-posts li a{padding:11px 12px;font-size:15px}
+.room .post .inner{padding:10px 14px 0}
+.room .post .post-t{font-size:23px}
+.room .bears{margin:0 -14px;padding:0 4px}
+.room .bears button{font-size:12px}
+.room .bears b{margin-left:3px}
+}
+@media (max-width:350px){.room .bears img{width:40px;height:40px;margin-top:22px}}
+@media (prefers-reduced-motion:reduce){.room .bears img{transition:none}}
 
 /* she wears black, so at night she gets a thin edge of moonlight */
 .room.dark .friends picture img{filter:drop-shadow(1px 0 0 #A591C6) drop-shadow(-1px 0 0 #A591C6)}
+@media (max-width:920px){.room .blog{grid-template-columns:minmax(0,1fr);gap:0}}
