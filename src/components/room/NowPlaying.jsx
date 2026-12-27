@@ -42,19 +42,23 @@ function NowPlaying() {
   const url = track && track.spotifyUrl
   const id = songId(url)
   const snippet = useSnippet(id)
+  const music = playing || snippet.is === 'on'
+  const [sway, setSway] = useState(false)
+  useEffect(() => { if (music) setSway(true) }, [music])
   const hear = snippet.is === 'on' || snippet.is === 'loading'
   const lcdText = track
     ? `♪ ${track.name} ／ ${track.artist} ☆ ${track.album || ''} ♪`
     : loaded ? '♪ nothing on right now ( ˘ω˘ ) zzz ♪' : '♪ loading… ♪'
 
   return (
-    <div className={`np ${playing || snippet.is === 'on' ? 'on' : ''} ${snippet.is === 'on' ? 'snip' : ''}`}>
+    <div className={`np ${music ? 'on' : ''} ${snippet.is === 'on' ? 'snip' : ''}`}>
       <div className="np-hero">
-        <img className="pic" src="/img/chiikawa-music.jpg" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
+        <div className="pic np-meadow">
+          <img src="/img/chiikawa-meadow.jpg" width="360" height="317" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
+          {/* he finishes the sway he's in before he stops */}
+          <img className={sway ? 'np-bear sway' : 'np-bear'} src="/img/chiikawa.webp" alt="" onAnimationIteration={() => { if (!music) setSway(false) }} />
+        </div>
         <span className="np-sticker" role="img" aria-label={playing ? 'playing right now' : 'taking a break'}>{playing ? '再生中' : '休憩中'}</span>
-        {(playing || snippet.is === 'on') && <>
-          <i className="np-note n1">♪</i><i className="np-note n2">♫</i><i className="np-note n3">♪</i>
-        </>}
       </div>
 
       <div className="np-deck" {...snippet.hover}>

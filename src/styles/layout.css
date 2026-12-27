@@ -133,12 +133,11 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room.dark .wip{background:repeating-linear-gradient(-45deg,#C9A63A 0 8px,var(--sheet) 8px 16px);text-shadow:0 0 3px var(--sheet),0 0 3px var(--sheet)}
 .room.dark .rss{color:var(--paper)!important}
 .room.dark .np-hole{background:var(--bar)}
-.room.dark .np-note{text-shadow:1px 1px 0 var(--sheet)}
 .room.dark .foot{color:#E9DCEE}
 .room.dark .foot>.muted{color:inherit!important}
 .room.dark .song{border-color:var(--dots)}
 .room.dark .song b,.room.dark .song b a{color:var(--ink)!important}
-.room.dark .today b,.room.dark .np-note{color:var(--pink)}
+.room.dark .today b{color:var(--pink)}
 .room.dark .logo{text-shadow:0 1px 5px rgba(38,45,85,.75)}
 
 /* credits: what it is, then who made it */
