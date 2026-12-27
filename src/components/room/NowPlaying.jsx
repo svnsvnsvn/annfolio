@@ -26,6 +26,7 @@ function NowPlaying() {
   const [screen, setScreen] = useState('bear') // bear, cover or songs
   const [row, setRow] = useState(0)
   const [sway, setSway] = useState(false)
+  const near = useRef(false)
   const [touched, setTouched] = useState(false)
 
   useEffect(() => {
@@ -48,7 +49,6 @@ function NowPlaying() {
   const snippet = useSnippet(id)
   const hear = snippet.is === 'on' || snippet.is === 'loading'
   const music = live || snippet.is === 'on'
-  useEffect(() => { if (music) setSway(true) }, [music])
 
   // skipping while a snippet plays keeps the music going, like a real one
   const keepGoing = useRef(false)
@@ -84,7 +84,8 @@ function NowPlaying() {
 
   return (
     <div className="np" {...snippet.hover}>
-      <div className="pod">
+      {/* the bear sways while a mouse is on the ipod */}
+      <div className="pod" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { near.current = true; setSway(true) } }} onPointerLeave={() => { near.current = false }}>
         <img className="pod-body" src="/img/pod/ipod.webp" width="543" height="900" alt="" />
         <div className="pod-screen">
           <div className="pod-top">
@@ -96,7 +97,7 @@ function NowPlaying() {
             <div className="pod-scene">
               <img src="/img/pod/meadow.jpg" alt="a chubby white bear with earphones in and its eyes closed. it says: this is true music" />
               {/* he finishes the sway he's in before he stops */}
-              <img className={sway ? 'pod-bear sway' : 'pod-bear'} src="/img/pod/bear.webp" alt="" onAnimationIteration={() => { if (!music) setSway(false) }} />
+              <img className={sway ? 'pod-bear sway' : 'pod-bear'} src="/img/pod/bear.webp" alt="" onAnimationIteration={() => { if (!near.current) setSway(false) }} />
               {/* the middle button does this too, so keyboards skip it here */}
               {song?.albumArt && <button className="pod-cd" tabIndex={-1} aria-hidden="true" onClick={middle}><img src={cover(song.albumArt)} alt="" /></button>}
             </div>
