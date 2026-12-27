@@ -131,7 +131,7 @@ export const characters = [
   { img: '/img/maomao.jpg', name: 'maomao', alt: 'Maomao from The Apothecary Diaries in a green robe, looking surprised next to a smug calico cat' },
   { img: '/img/miffy.jpg', name: 'miffy', alt: 'Miffy in a pink dress with someone bowing down to her. it says i believe in miffy supremacy' },
   { img: '/img/angel.jpg', name: 'angel', alt: 'Angel Devil from Chainsaw Man in a black suit, with long orange hair, white wings and a halo' },
-  { img: '/img/hinata.jpg', name: 'hinata', alt: 'Hinata from Naruto, shyly peeking out from behind a pole' },
+  { img: '/img/bob-thunderbolts.jpg', name: 'bob', alt: 'Bob from Thunderbolts, smiling in green scrubs with his hair in his face' },
   { img: '/img/spongebob.jpg', name: 'spongebob', alt: 'SpongeBob posing with one hand behind his head, blushing with long eyelashes' }
 ]
 
