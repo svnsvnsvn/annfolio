@@ -1,0 +1,36 @@
+/* posy's picture. the layers are the same size as the still one so they line up exactly */
+.room .posy-pic{width:100%;aspect-ratio:4/3;margin-bottom:3px}
+.room .posy-pic.big{margin:4px 0 6px}
+.posy-in,.posy-layers{display:block;position:relative;overflow:hidden}
+.posy-in{height:100%}
+.room .posy-in img{display:block;width:100%;height:100%;margin:0}
+.posy-layers{position:absolute;inset:0;isolation:isolate;background:url(/img/posy/back.webp) 0 0/100% 100%}
+.posy-layers i{position:absolute;display:block}
+/* cut along the top of the wrap so the flowers never poke out the bottom */
+.posy-well{inset:0;mix-blend-mode:multiply;clip-path:polygon(0 0,100% 0,100% 46%,81.4% 46.5%,62% 62%,43.2% 76%,30% 60%,19% 39.6%,0 39%)}
+.posy-flowers{left:24.67%;top:2.11%;width:47.92%;height:95.56%;transform-origin:38% 100%}
+.posy-flowers i{inset:0;background:url(/img/posy/flowers.webp) 0 0/300% 100%}
+.posy-front{inset:0;background:url(/img/posy/front.webp) 0 0/100% 100%}
+.posy-mark{left:42.02%;top:93.39%;width:26.68%;height:4.02%;background:#F9E36F;mix-blend-mode:multiply;transform:rotate(-26deg);transform-origin:0 0}
+.go .posy-flowers{animation:posy-pop 1.35s linear both}
+.go .posy-mark{animation:posy-mark 1.35s linear both}
+.go .posy-flowers i{animation:posy-wiggle .48s step-end infinite}
+.awake .posy-flowers{animation:posy-sway 3.2s ease-in-out infinite}
+.awake .posy-mark{animation:none}
+@keyframes posy-pop{
+  0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.4)}
+  20%{transform:translateY(46%) scale(.5);animation-timing-function:linear}
+  56%{transform:translateY(46%) scale(.5);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  80%{transform:translateY(-1.2%) scale(1.035) rotate(-1.6deg);animation-timing-function:ease-in-out}
+  91%{transform:scale(.995) rotate(.6deg);animation-timing-function:ease-in-out}
+  100%{transform:none}
+}
+@keyframes posy-mark{
+  0%,18%{transform:rotate(-26deg) scaleX(0);animation-timing-function:cubic-bezier(.5,.1,.3,1)}
+  52%,100%{transform:rotate(-26deg)}
+}
+@keyframes posy-wiggle{0%{background-position:0 0}33.3%{background-position:50% 0}66.6%{background-position:100% 0}}
+@keyframes posy-sway{0%,100%{transform:none}25%{transform:rotate(-1.4deg)}75%{transform:rotate(1.4deg)}}
+.room.dark .works .posy-in{filter:brightness(.95)}
+.room.dark .works a:hover .posy-in,.room.dark .works .posy-in img{filter:none}
+@media (prefers-reduced-motion:reduce){.posy-layers{display:none}}

@@ -7,6 +7,7 @@ import Kao from '../../components/room/Kao'
 import Peek from '../../components/room/Peek'
 import PixelGif from '../../components/room/PixelGif'
 import { useTheme } from '../../context/hooks'
+import PosyPic from '../../components/room/PosyPic'
 import { works, foods, wip } from '../../data/site'
 import { dotted, usePosts } from '../../posts'
 import { FoodPhoto } from './Food'
@@ -33,6 +34,8 @@ function Home() {
           <Link key={w.slug} to={`/works/${w.slug}`}>
             {w.slug === 'gather'
               ? <GatherDemo little />
+              : w.slug === 'posy'
+                ? <PosyPic src={w.img} alt="" />
               : <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />}
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>

@@ -5,6 +5,7 @@ import { useTheme } from '../../context/hooks'
 import PastLives from '../../components/room/PastLives'
 import GatherDemo from '../../components/room/GatherDemo'
 import Slides from '../../components/room/Slides'
+import PosyPic from '../../components/room/PosyPic'
 import { works } from '../../data/site'
 import NotFound from './NotFound'
 
@@ -19,6 +20,8 @@ export function WorksList() {
           <Link key={w.slug} to={`/works/${w.slug}`}>
             {w.slug === 'gather'
               ? <GatherDemo little />
+              : w.slug === 'posy'
+                ? <PosyPic src={w.img} alt="" />
               : <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />}
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
@@ -40,6 +43,7 @@ function Work() {
       <Crumb trail={[{ label: 'works', to: '/works' }, { label: P.name }]} />
       {P.versions
         ? <PastLives versions={P.versions} name={P.name} />
+        : P.slug === 'posy' ? <PosyPic src={P.img} alt={P.alt} big />
         : P.slides ? <Slides key={P.slug} slug={P.slug} name={P.name} slides={P.slides} />
         : P.slug === 'gather' ? <GatherDemo live={P.live} />
         : <img className="pic" src={P.wide || P.img} alt={P.alt} style={{ width: '100%', margin: '4px 0 6px' }} />}

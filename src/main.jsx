@@ -12,6 +12,7 @@ import './styles/sleepy.css'
 import './styles/pixels.css'
 import './styles/layout.css'
 import './styles/ds.css'
+import './styles/posy.css'
 
 openFrontDoor()
 
