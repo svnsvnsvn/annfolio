@@ -53,3 +53,4 @@
 .gd-line{stroke-width:2.6}
 }
 @media (prefers-reduced-motion:reduce){.gd-trace *{animation:none}.gd-gloss{display:none}.gd .gd-thing img{transition:none}}
+.room.dark .works .gd-thing img{filter:none}

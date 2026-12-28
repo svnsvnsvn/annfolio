@@ -12,11 +12,11 @@ const siteNight = 'this site at night: a lace-trimmed page on navy gingham with 
 // thumb is an optional closer crop for the little pictures on home and works
 export const works = [
   {
-    slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg', thumb: '/img/thumb-snare.jpg',
-    alt: 'the home page of SNARE. it\'s black fading to deep purple with a glowing purple spider logo. the title says rental scam detection research platform, over a box for pasting a listing link and an analyze button',
-    desc: 'The Rental Listing Anomaly Detection Research Project. Developed a full stack ML system for detecting suspicious rental listings using an ensemble of Isolation Forest, DBSCAN, and Local Outlier Factor (LOF). Features web scraping, feature engineering (price ratios, geographic clustering, text analysis), and anomaly scoring for 2,100+ Florida listings.',
-    used: 'Python, Scikit-learn, FastAPI, React, Selenium, BeautifulSoup, SQLite',
-    hi: 'I liked taking it all the way from scraping real listings to a web app that flags the sketchy ones.',
+    slug: 'snare', name: 'SNARE', what: 'rental scam detector', img: '/img/work-snare.jpg', night: '/img/work-snare-night.jpg',
+    alt: 'the front page of SNARE. it asks is this rental ad a scam. a round fuzzy periwinkle spider sits in a web and peeks over a made up ad for $650 with her toes on its edge. threads mark the price and words like out of the country and mail you the keys, and it ends with don\'t send money',
+    desc: 'Paste a rental ad and SNARE marks the parts that sound like a scam and tells you why. It checks the words against the FTC\'s warning signs and the rent against real ads. When its server is running, three models also look for anything odd. I trained them on 5,692 Craigslist ads from 281 cities.',
+    used: 'Python, scikit-learn (Isolation Forest, DBSCAN, Local Outlier Factor), FastAPI, React, SQLite',
+    hi: 'I labeled 59 ads by hand without knowing which ones the models had picked. They were only a little better than picking at random. Wording that showed up in more than one ad was a much better clue, so now it checks for that too.',
     github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
   },
   {

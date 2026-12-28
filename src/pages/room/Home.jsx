@@ -8,6 +8,7 @@ import Peek from '../../components/room/Peek'
 import PixelGif from '../../components/room/PixelGif'
 import { useTheme } from '../../context/hooks'
 import PosyPic from '../../components/room/PosyPic'
+import SnarePic from '../../components/room/SnarePic'
 import { works, foods, wip } from '../../data/site'
 import { dotted, usePosts } from '../../posts'
 import { FoodPhoto } from './Food'
@@ -36,6 +37,8 @@ function Home() {
               ? <GatherDemo little />
               : w.slug === 'posy'
                 ? <PosyPic src={w.img} alt="" />
+              : w.slug === 'snare'
+                ? <SnarePic alt="" />
               : <img className="pic" src={(night && w.night) || w.thumb || w.img} alt="" />}
             <b>{w.name}</b><br /><span>{w.what}</span>
           </Link>
