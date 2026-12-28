@@ -9,7 +9,7 @@
 --puff:#FFFAFB;--clouds:url(/img/bed/clouds-day.png);--puffs:url(/img/bed/puffs-day.png);
 color:var(--ink)}
 .room.dark{
---blanket:#1D1D23;--sheet:#1E2860;--quilt:#35438A;--paper:#121838;--bar:#3F52A6;--puff:#3B4B95;--check:rgba(255,255,255,.055);--line:#4C5BA6;--barcheck:rgba(169,196,240,.2);--title:#FFE58F;--halo:#222F6E;--ink:#F4F3FE;--soft:#BCC2E6;--pink:#FFAFC8;--tint:#232F68;--dots:#3D4884;--leaf:#C9E08F;
+--blanket:#1D1D23;--sheet:#1E2860;--quilt:#35438A;--paper:#121838;--bar:#3F52A6;--puff:#3B4B95;--check:rgba(255,255,255,.055);--line:#4C5BA6;--barcheck:rgba(169,196,240,.2);--title:#FFE58F;--halo:#222F6E;--ink:#F4F3FE;--soft:#BCC2E6;--pink:#B9CBFF;--tint:#232F68;--dots:#3D4884;--leaf:#8FD3D6;
 --lace:url(/img/bed/lace-night.png);--trim:url(/img/bed/trim-night.png);--bow:url(/img/bed/bow-night.png);
 --clouds:url(/img/bed/clouds-night.png);--puffs:url(/img/bed/puffs-night.png);
 color:var(--ink)}
@@ -49,6 +49,11 @@ background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelat
 .room .log div,.room.dark .log div{border-color:var(--dots)}
 .room .feel,.room.dark .feel{margin-top:7px;border:1px solid var(--line)!important;border-radius:3px;background:var(--tint)!important;padding:4px 6px;text-align:left;font-size:10px}
 .room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
+
+/* a little butter yellow for the names and wherever you are */
+.room.dark .works b,.room.dark .nav a.on,.room.dark .myname{color:var(--title)}
+.room.dark a,.room.dark button.lk{text-decoration-color:currentColor}
+.room.dark .past-row [aria-pressed=true] img{border-color:var(--title);box-shadow:0 0 0 2px var(--title)}
 
 /* toro's little lines are black, so they get a pale edge at night */
 .room.dark .cloth-clouds>img:first-child{filter:drop-shadow(0 0 .7px #E9EDFF) drop-shadow(0 0 .7px #E9EDFF)!important}

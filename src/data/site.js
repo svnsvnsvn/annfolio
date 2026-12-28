@@ -7,7 +7,7 @@ export const wip = { food: true }
 
 // alt is what the picture looks like, for anyone who can't see it. if a picture changes, change its words too
 const siteDay = 'this site in cute mode: a lace-trimmed page on blue gingham with little pixel clouds. a rainbow runs across the banner, where a pixel Seven with long black pigtails sleeps on a white bunny. the boxes have pink gingham bars and tiny bows'
-const siteNight = 'this site at night: a lace-trimmed page on charcoal gingham with stars and little gray clouds. a rainbow runs across the dark banner, where a pixel Seven with long black pigtails sleeps on a white bunny. the boxes are navy with blue gingham bars and tiny yellow bows'
+const siteNight = 'this site at night: a silver lace-trimmed page on charcoal gingham with stars and little gray clouds. a rainbow runs across the dark banner, where a pixel Seven with long black pigtails sleeps on a white bunny. the boxes are navy with blue gingham bars and tiny yellow bows'
 
 // thumb is an optional closer crop for the little pictures on home and works
 export const works = [
