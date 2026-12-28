@@ -7,3 +7,25 @@
 .skip:not(:focus){width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
 /* headings only get focus so a screen reader knows where it is, so no ring around them */
 [tabindex="-1"]:focus{outline:0}
+
+/* fun words in posts. see looks.js */
+:root{--t-red:#C2334D;--t-orange:#B4530F;--t-yellow:#80680A;--t-green:#4B7A28;--t-blue:#2F6DB5;--t-purple:#7A52B8;--t-pink:#B8407A;--t-pen:#FDF0B8}
+.dark{--t-red:#FF9AA8;--t-orange:#FFB98A;--t-yellow:#F2D46B;--t-green:#B9D98C;--t-blue:#A9C4E4;--t-purple:#CDB4F5;--t-pink:#FFA9CF;--t-pen:#4E4318}
+.t-red{color:var(--t-red)}.t-orange{color:var(--t-orange)}.t-yellow{color:var(--t-yellow)}.t-green{color:var(--t-green)}.t-blue{color:var(--t-blue)}.t-purple{color:var(--t-purple)}.t-pink{color:var(--t-pink)}
+.t-rainbow{background:linear-gradient(90deg,var(--t-red),var(--t-orange),var(--t-yellow),var(--t-green),var(--t-blue),var(--t-purple));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:slice}
+.t-highlight{padding:.05em .2em;border-radius:3px;background-color:var(--t-pen);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-big{font-size:1.5em;line-height:1.3}.t-small{font-size:.8em}
+.t-bonefish{font-family:'Bonefish','Zen Maru Gothic',sans-serif;font-size:32px;line-height:.8;font-weight:400}
+/* a clear background can't follow letters that move or sit on a highlight, so there each letter gets its own color */
+.t-rainbow:is(.t-wavy,.t-shaky,.t-highlight){background-image:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.t-rainbow.t-highlight:not(.t-wavy,.t-shaky){color:var(--t-pink)}
+.t-rainbow .t-word>span{color:var(--t-red)}.t-rainbow .t-word>span:nth-child(6n+2){color:var(--t-orange)}.t-rainbow .t-word>span:nth-child(6n+3){color:var(--t-yellow)}.t-rainbow .t-word>span:nth-child(6n+4){color:var(--t-green)}.t-rainbow .t-word>span:nth-child(6n+5){color:var(--t-blue)}.t-rainbow .t-word>span:nth-child(6n+6){color:var(--t-purple)}
+.t-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t-word{display:inline-block;white-space:nowrap}
+.t-cut span:not(.t-word){display:inline-block}
+.t-wavy .t-cut span:not(.t-word){animation:t-wave 1.5s ease-in-out infinite;animation-delay:calc(var(--n)*.11s - 9s)}
+.t-shaky .t-cut span:not(.t-word){animation:t-shake .36s steps(2) infinite;animation-delay:calc(var(--n)*-.13s)}
+@keyframes t-wave{50%{transform:translateY(-.26em)}}
+@keyframes t-shake{0%{transform:translate(.5px,-.5px)}50%{transform:translate(-.5px,1px) rotate(-3deg)}100%{transform:translate(.5px,0) rotate(3deg)}}
+.t-wavy:hover .t-cut span,.t-shaky:hover .t-cut span{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.t-cut span{animation:none!important}.t-wavy .t-word>span:nth-child(even){transform:translateY(-.2em)}.t-shaky .t-word>span:nth-child(odd){transform:rotate(-6deg)}}

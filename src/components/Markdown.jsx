@@ -1,12 +1,30 @@
 import { createElement } from 'react'
 import { readPost } from '../markdown'
 
+// words that move get cut into letters. a screen reader gets them in one piece.
+function letters(kids) {
+  let n = 0
+  const cut = (text, k) => (
+    <span key={k}>
+      <span className="t-said">{text}</span>
+      <span className="t-cut" aria-hidden="true">
+        {text.split(/(\s+)/).map((word, w) => (/^\s*$/.test(word) ? word : <span key={w} className="t-word">{Array.from(word).map((c) => { n += 1; return <span key={n} style={{ '--n': n }}>{c}</span> })}</span>))}
+      </span>
+    </span>
+  )
+  return kids.map((kid, k) => (typeof kid === 'string' ? cut(kid, `t${k}`) : kid))
+}
+
 // counting up gives every piece its own key
 function Markdown({ words }) {
   let n = 0
   return readPost(words, (tag, props, kids) => {
-    const away = tag === 'a' && !props.href.startsWith('/') ? { target: '_blank', rel: 'noreferrer' } : {}
     n += 1
+    if (tag === 'look') {
+      const moves = props.names.includes('wavy') || props.names.includes('shaky')
+      return createElement('span', { key: n, className: props.names.map((name) => `t-${name}`).join(' ') }, ...(moves ? letters(kids) : kids))
+    }
+    const away = tag === 'a' && !props.href.startsWith('/') ? { target: '_blank', rel: 'noreferrer' } : {}
     return createElement(tag, { key: n, ...props, ...away }, ...(kids || []))
   })
 }

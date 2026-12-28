@@ -13,6 +13,8 @@ const esc = (s) => String(s)
 
 // readers are on their own site, so links to my pages need the whole address
 const tag = (name, props, kids) => {
+  // feed readers throw the fun stuff away, so it's only the words over there
+  if (name === 'look') return { html: props.names.includes('highlight') ? `<mark>${flat(kids)}</mark>` : flat(kids) }
   const more = props.href ? ` href="${esc(props.href.startsWith('/') ? SITE + props.href : props.href)}"` : props.start ? ` start="${props.start}"` : ''
   return { html: kids ? `<${name}${more}>${flat(kids)}</${name}>` : `<${name} />` }
 }

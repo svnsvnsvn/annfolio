@@ -1,7 +1,22 @@
 // Reads the markdown in my posts. The blog and the rss feed both use this, so they always say the same thing.
 // make(tag, props, kids) builds one piece, so it can come out as react or as plain html.
 // html typed into a post just shows up as words. nothing in here ever runs.
-import { lexer } from 'marked'
+import { Marked } from 'marked'
+import { lookAt } from './looks.js'
+
+const reader = new Marked({
+  gfm: true,
+  breaks: true,
+  extensions: [{
+    name: 'look',
+    level: 'inline',
+    start: (src) => { const at = src.indexOf('{'); return at < 0 ? undefined : at },
+    tokenizer(src) {
+      const look = lookAt(src)
+      return look ? { type: 'look', raw: look.raw, names: look.names, tokens: this.lexer.inlineTokens(look.words) } : undefined
+    }
+  }]
+})
 
 const safe = (href) => (/^(https?:\/\/|mailto:|\/(?!\/))/i.test(href || '') ? href : null)
 const bare = (href) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/^mailto:/, '').replace(/\/$/, '')
@@ -30,6 +45,7 @@ export function readPost(words, make) {
       case 'em': return /[a-z0-9]/i.test(t.text) ? make('em', {}, kids()) : t.raw
       case 'del': return t.raw.startsWith('~~') ? make('del', {}, kids()) : t.raw
       case 'codespan': return make('code', {}, [t.text])
+      case 'look': return make('look', { names: t.names }, kids())
       case 'br': return make('br', {}, null)
       case 'link': case 'image': {
         const href = safe(t.href)
@@ -43,5 +59,5 @@ export function readPost(words, make) {
       default: return t.raw
     }
   }
-  return all(lexer(words, { gfm: true, breaks: true }))
+  return all(reader.lexer(words))
 }

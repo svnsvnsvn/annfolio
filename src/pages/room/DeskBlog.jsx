@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PostWords from '../../components/PostWords'
+import Looks from '../../components/Looks'
 import { ask, shrink } from '../../deskService'
 import { dropHere, isEmpty, keepHere, newKey, send, sendWaiting, throwOut } from '../../halfWritten'
 import { allTags, dotted, forgetPosts, postPic } from '../../posts'
@@ -137,7 +138,8 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
       {src && <figure className="w-pic"><img src={src} alt="" />
         <input type="text" value={p.alt} maxLength={300} autoComplete="off" placeholder="what's in it, for people who can't see it" aria-label="what's in the picture, for people who can't see it" onChange={(e) => set({ alt: e.target.value })} /></figure>}
       {look && <PostWords words={p.words} />}
-      <div className="w-words" hidden={look}><Grow inner={words} value={p.words} maxLength={40000} placeholder="start anywhere. markdown works" aria-label="the post. an empty line starts a new paragraph" onChange={(e) => set({ words: e.target.value })} /></div>
+      {!look && <Looks page={words} onWords={(w) => set({ words: w })} />}
+      <div className="w-words" hidden={look}><Grow inner={words} value={p.words} maxLength={40000} placeholder="start anywhere" aria-label="the post. an empty line starts a new paragraph" onChange={(e) => set({ words: e.target.value })} /></div>
 
       <div className="w-bits">
         <label className="w-tags">tags<input type="text" value={p.tags} maxLength={200} autoComplete="off" autoCapitalize="none" placeholder="cooking, purdue" onChange={(e) => set({ tags: e.target.value })} /></label>
