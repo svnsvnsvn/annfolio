@@ -40,7 +40,12 @@
 .room.dark .cloth-bears{background:#3B3B49}
 @media (max-width:720px){
 .room .navs .cloth{--clear:linear-gradient(90deg,transparent 70%,#000 84%)}
-.room .cloth-deer{--at:right -52px top -10px}
-.room .cloth-sweets{--at:right -30px top -20px}
+/* one menu box, so one pattern down the side of it */
+.room .navs .cloth-deer{--at:right -56px top -2px}
+.room .navs .cloth-deer::before{top:32px;bottom:-66px;-webkit-mask:linear-gradient(90deg,transparent 76%,#000 84%);mask:linear-gradient(90deg,transparent 76%,#000 84%)}
+.room .navs .cloth-sweets,.room .navs .cloth-stripes,.room.dark .navs .cloth-stripes{background:none}
+.room .navs .cloth-sweets::before,.room .navs .cloth-stripes::before{display:none}
 .room .cloth-bears{--clear:linear-gradient(90deg,#000 30%,transparent 33% 63%,#000 65%)}
 }
+/* no room for the deer next to the words on the smallest phones */
+@media (max-width:365px){.room .navs .cloth-deer::before{display:none}}

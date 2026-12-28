@@ -229,7 +229,11 @@
 /* menus read as short wrapped rows instead of long lists */
 .room .navs .nav{display:flex;flex-wrap:wrap;column-gap:14px;padding:2px 6px}
 .room .navs .nav a{padding:5px 0;font-size:13px}
-.room .navs .box{margin-bottom:8px}
+/* and all three share one box, so hello comes sooner. the other two titles are still there for screen readers */
+.room .navs,.room.dark .navs{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px;padding-bottom:6px}
+.room .navs .box,.room.dark .navs .box{margin:0;border:0;border-radius:0;background:none;overflow:visible}
+.room .navs .nav{padding:0 9px}
+.room .navs .box+.box .bar{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 /* easier to tap */
 .room .strip button.lk{padding:6px 4px}
 .room .strip{padding:2px 10px}

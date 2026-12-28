@@ -61,14 +61,6 @@ export const works = [
     simple: 'decision helper prototype, FigBuild 2026', tag: 'figma'
   },
   {
-    slug: 'help-me-pick', name: 'Help Me Pick!', what: 'decision picker', img: '/img/work-hmp.jpg',
-    alt: 'the Help Me Pick app in creams and browns. a big spinning wheel with a heart for a pointer asks what should I have for dessert, with slices for cheesecake, pie, ice cream, fruit and cookies. the list of choices is next to it',
-    desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
-    used: 'React, Framer Motion, Figma',
-    hi: 'I liked implementing the spinning wheel.',
-    github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
-  },
-  {
     slug: 'posy', name: 'Posy', what: 'team doc assistant, senior capstone', img: '/img/work-posy.jpg',
     alt: 'the Posy home page. it says ask your team\'s documents on pink, with a big pink rose from the logo behind a chat where Posy answers a question and lists the file it used',
     desc: 'Posy is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Posy answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
@@ -90,6 +82,14 @@ export const works = [
       { img: '/img/past-terminal.jpg', night: '/img/past-terminal-night.jpg', when: 'aug 2025 to dec 2026', name: 'terminal era', note: 'rounder boxes, new fonts and a music button. it sat like this for over a year.', alt: 'the same plain page, now with rounder letters, the text inside a soft outlined card and a music button in the corner' },
       { img: '/img/work-svn7svn.jpg', night: '/img/work-svn7svn-night.jpg', when: 'dec 2026 to now', name: 'this one', note: 'the site you\'re on.', alt: siteDay, nightAlt: siteNight }
     ]
+  },
+  {
+    slug: 'help-me-pick', name: 'Help Me Pick!', what: 'decision picker', img: '/img/work-hmp.jpg',
+    alt: 'the Help Me Pick app in creams and browns. a big spinning wheel with a heart for a pointer asks what should I have for dessert, with slices for cheesecake, pie, ice cream, fruit and cookies. the list of choices is next to it',
+    desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
+    used: 'React, Framer Motion, Figma',
+    hi: 'I made this before AI, so I had to figure out how to make the wheel spin on my own.',
+    github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   }
 ]
 
