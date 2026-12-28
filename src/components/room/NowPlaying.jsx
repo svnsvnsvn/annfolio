@@ -107,9 +107,10 @@ function NowPlaying() {
             </div>
           )}
           {screen === 'song' && song && (
-            <a className="pod-song" href={song.spotifyUrl} target="_blank" rel="noreferrer" aria-label={`${song.name} by ${song.artist}, on spotify`}>
+            <a className="pod-song" href={song.spotifyUrl} target="_blank" rel="noreferrer">
               {song.albumArt && <img src={cover(song.albumArt)} alt="" />}
               <p><b><Slide>{song.name}</Slide></b><Slide>{song.artist}</Slide></p>
+              <span className="sr">on spotify</span>
             </a>
           )}
           {screen === 'songs' && (

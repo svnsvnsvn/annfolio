@@ -216,7 +216,7 @@
 .room .strip button.lk{color:#AD4D73}
 .room.dark .strip button.lk{color:#F2B8C9}
 /* links inside sentences and breadcrumbs get the same dotted underline as the hover, so they don't blend into the text */
-.room .inner p a,.room .crumb a,.room .log div>a,.room .tags .tl{text-decoration:underline dotted;text-decoration-color:#E795AB;text-underline-offset:2px}
+.room .inner p a,.room .crumb a,.room .credits .wordy a,.room .log div>a,.room .tags .tl{text-decoration:underline dotted;text-decoration-color:#E795AB;text-underline-offset:2px}
 
 /* phones: page content comes right after the menu; now playing and the side boxes follow it */
 @media (max-width:720px){

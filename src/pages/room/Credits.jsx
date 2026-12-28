@@ -36,7 +36,7 @@ function Credits() {
     <Box level={1} title="credits">
       <Crumb trail={[{ label: 'credits' }]} />
       <dl className="credits">
-        {thanks.map(([what, who]) => <div key={what}><dt>{what}</dt><dd>{who}</dd></div>)}
+        {thanks.map(([what, who]) => <div key={what}><dt>{what}</dt><dd className={who.type === A ? undefined : 'wordy'}>{who}</dd></div>)}
       </dl>
     </Box>
   )
