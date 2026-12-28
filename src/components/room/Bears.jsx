@@ -48,7 +48,7 @@ function Bears({ post }) {
         const n = likes?.counts[bear] || 0
         return (
           <button key={bear} aria-pressed={likes?.mine === bear} aria-label={n ? `${words}, ${n}` : words} disabled={!likes} onClick={() => press(bear)}>
-            <PixelGif name={`bear-${bear}`} alt="" width="60" height="60" />
+            <PixelGif name={`bear-${bear}`} alt="" width="40" height="40" />
             <span>{words}{n > 0 && <b>{n}</b>}</span>
           </button>
         )

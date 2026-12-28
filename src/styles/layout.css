@@ -190,14 +190,14 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 
 /* the bears. the band is the same gingham as the top of the box, and they hide behind it */
 .room .bears{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;margin:0 -26px;padding:0 12px}
-.room .bears::before{content:'';position:absolute;inset:62px 0 0;border-top:1px solid var(--line);background:linear-gradient(var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(90deg,var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,var(--bar)}
+.room .bears::before{content:'';position:absolute;inset:42px 0 0;border-top:1px solid var(--line);background:linear-gradient(var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(90deg,var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,var(--bar)}
 .room .bears button{position:relative;display:block;min-width:0;padding:0;border:0;background:none;color:var(--title);font:inherit;font-size:13px;line-height:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .room .bears button:disabled{cursor:default}
-.room .bears picture{display:block;height:62px;overflow:hidden}
-.room .bears img{display:block;margin:2px auto 0;image-rendering:pixelated;transform:translateY(14px);transition:transform .16s ease-out}
-.room .bears button:hover:not(:disabled) img{transform:translateY(8px)}
+.room .bears picture{display:block;height:42px;overflow:hidden}
+.room .bears img{display:block;margin:2px auto 0;image-rendering:pixelated;transform:translateY(9px);transition:transform .16s ease-out}
+.room .bears button:hover:not(:disabled) img{transform:translateY(5px)}
 .room .bears [aria-pressed=true] img,.room .bears [aria-pressed=true]:hover:not(:disabled) img{transform:none}
-.room .bears button>span{display:block;padding:11px 0 12px;text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo)}
+.room .bears button>span{display:block;padding:8px 0 9px;text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo)}
 .room .bears b{margin-left:6px;font-weight:700;font-variant-numeric:tabular-nums}
 .room .bears [aria-pressed=true]>span{font-weight:700}
 .room .bears button:focus-visible{outline:3px solid var(--heart,#E06A8E);outline-offset:-3px;border-radius:4px}
@@ -211,7 +211,6 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .bears button{font-size:12px}
 .room .bears b{margin-left:3px}
 }
-@media (max-width:350px){.room .bears img{width:40px;height:40px;margin-top:22px}}
 @media (prefers-reduced-motion:reduce){.room .bears img{transition:none}}
 
 /* she wears black, so at night she gets a thin edge of moonlight */
