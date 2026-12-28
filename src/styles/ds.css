@@ -1,8 +1,8 @@
 /* The pink ds on the life page. Its colors come from the site, plus a few of its own. */
 .room{--heart:#E0718F;--empty:#F0CBD6;--print:#B0688A;--lcd:#FBF6E9;--ds:url(/img/ds/ds-day.webp);--dst:url(/img/ds/ds-tall-day.webp);
 --m1:#F8E7AE;--m2:#FCF3D3;--s1:#CADDF3;--s2:#E3EEFA;--a1:#F6CBD7;--a2:#FCE5EC;--x1:#CBD8B1;--x2:#E2EAD1}
-.room.dark{--heart:#F593AF;--empty:#76608A;--print:#F2C4D8;--lcd:#2B2348;--ds:url(/img/ds/ds-night.webp);--dst:url(/img/ds/ds-tall-night.webp);
---m1:#64547C;--m2:#C2B07E;--s1:#465791;--s2:#5366A6;--a1:#83506F;--a2:#965F80;--x1:#596B4B;--x2:#697C59}
+.room.dark{--heart:#F593AF;--empty:#5566A8;--print:#F2C4D8;--lcd:#1A2250;--ds:url(/img/ds/ds-night.webp);--dst:url(/img/ds/ds-tall-night.webp);
+--m1:#6B6390;--m2:#C2B07E;--s1:#465791;--s2:#5366A6;--a1:#83506F;--a2:#965F80;--x1:#596B4B;--x2:#697C59}
 
 /* fabrics: a thing with no picture still gets something cute to wear */
 .kind-movies,.fab-movies{--c1:var(--m1);--c2:var(--m2)}.kind-shows,.fab-shows{--c1:var(--s1);--c2:var(--s2)}.kind-anime,.fab-anime{--c1:var(--a1);--c2:var(--a2)}.kind-misc,.fab-misc{--c1:var(--x1);--c2:var(--x2)}
@@ -60,11 +60,11 @@ background-image:linear-gradient(var(--barcheck) 50%,transparent 50%),linear-gra
 /* top screen, nothing picked: a room 186 little pixels wide. --u is one of them. */
 .ds-room{position:absolute;inset:0;overflow:hidden;font-size:13px;color:var(--title);
 background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*23) no-repeat,repeating-linear-gradient(90deg,var(--wall2) 0 calc(var(--u)*6),transparent calc(var(--u)*6) calc(var(--u)*12)),var(--wall);--wall:#FDEBF0;--wall2:#FBE1E8;--wood:#EFD3C6;--wood2:#F4DDD2;--sky:#BFDDF5;--frame:#fff}
-.dark .ds-room{--wall:#6B5686;--wall2:#645080;--wood:#5B4468;--wood2:#654D72;--sky:#2A3160;--frame:#CDB6DA}
+.dark .ds-room{--wall:#4A5AA6;--wall2:#43529B;--wood:#2F3B78;--wood2:#3A478A;--sky:#1A2250;--frame:#C3CDF0}
 .ds-room::before{content:'';position:absolute;left:0;right:0;bottom:calc(var(--u)*23);height:calc(var(--u)*3);background:var(--frame);border-bottom:calc(var(--u)) solid var(--wood)}
 .ds-window{position:absolute;left:calc(var(--u)*92);top:calc(var(--u)*12);width:calc(var(--u)*42);height:calc(var(--u)*36);border:calc(var(--u)*3) solid var(--frame);box-shadow:0 calc(var(--u)*2) 0 var(--wood);background:linear-gradient(var(--frame),var(--frame)) 50% 0/calc(var(--u)*2) 100% no-repeat,linear-gradient(var(--frame),var(--frame)) 0 50%/100% calc(var(--u)*2) no-repeat,var(--view),var(--sky)}
 .room{--view:radial-gradient(circle at 24% 86%,#fff 0 18%,transparent 19%),radial-gradient(circle at 46% 92%,#fff 0 22%,transparent 23%),radial-gradient(circle at 82% 30%,#fff 0 9%,transparent 10%),radial-gradient(circle at 70% 34%,#fff 0 7%,transparent 8%)}
-.room.dark{--view:radial-gradient(circle at 70% 20%,#2A3160 0 11%,transparent 12%),radial-gradient(circle at 76% 24%,#FBE7A6 0 14%,transparent 15%),radial-gradient(circle at 20% 26%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 34% 72%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 84% 80%,#FFF3CF 0 2.5%,transparent 3%)}
+.room.dark{--view:radial-gradient(circle at 70% 20%,#1A2250 0 11%,transparent 12%),radial-gradient(circle at 76% 24%,#FBE7A6 0 14%,transparent 15%),radial-gradient(circle at 20% 26%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 34% 72%,#FFF3CF 0 2.5%,transparent 3%),radial-gradient(circle at 84% 80%,#FFF3CF 0 2.5%,transparent 3%)}
 .ds-rug{position:absolute;left:calc(var(--u)*44);bottom:calc(var(--u)*3);width:calc(var(--u)*94);height:calc(var(--u)*13);border-radius:50%;background:#CFE0F4;box-shadow:inset 0 0 0 calc(var(--u)*2) #fff}
 .dark .ds-rug{background:#5A69A8;box-shadow:inset 0 0 0 calc(var(--u)*2) #8492CC}
 .room .ds-it{position:absolute;display:block;line-height:0;left:calc(var(--u)*var(--l));bottom:calc(var(--u)*var(--b));width:calc(var(--u)*var(--s))}
@@ -73,7 +73,7 @@ background:linear-gradient(var(--wood2),var(--wood2)) 0 100%/100% calc(var(--u)*
 .room button.ds-it:active{transform:translateY(calc(var(--u)*-3))}
 .room button.ds-it:focus-visible{outline:2px solid var(--heart);outline-offset:1px}
 /* at night the lamp is what lights the room */
-.dark .ds-dark{position:absolute;inset:0;background:radial-gradient(circle at 88% 42%,rgba(255,226,150,.34) 0,rgba(255,214,150,.12) 26%,rgba(36,24,70,.5) 62%);pointer-events:none}
+.dark .ds-dark{position:absolute;inset:0;background:radial-gradient(circle at 88% 42%,rgba(255,226,150,.34) 0,rgba(255,214,150,.12) 26%,rgba(14,18,56,.5) 62%);pointer-events:none}
 .ds-clock{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*6);background:var(--lcd);padding:6px 10px 7px;text-align:center;line-height:1.2;white-space:nowrap}
 .ds-clock b{display:block;font-weight:400;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 

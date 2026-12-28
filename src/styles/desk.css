@@ -1,6 +1,6 @@
 /* My drawer (/desk). Closed, it's the dresser from the ds with a lock on it. */
 .desk{--ring:#B9A6B4;--key:#F2D46B;--key2:#FBEBAE;--key3:#B98F2E;--on:#4A2136;font-size:14px;line-height:1.55}
-.dark .desk{--ring:#A694BC;--key:#EBCB74;--key2:#FFF0BF;--key3:#8D6B2C;--on:#33182C}
+.dark .desk{--ring:#93A2DC;--key:#EBCB74;--key2:#FFF0BF;--key3:#8D6B2C;--on:#33182C}
 .room .desk button,.room .desk input,.room .desk textarea{font-family:inherit;color:inherit}
 .room .desk button{cursor:pointer}
 .room .desk button:focus-visible,.room .desk input:focus-visible,.room .desk textarea:focus-visible,.d-pic label.cart:focus-within{outline:3px solid var(--heart);outline-offset:2px}
@@ -30,7 +30,7 @@
 /* the tabs are four little drawers, knobs and all */
 .d-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px;border-radius:9px;background:var(--a1);box-shadow:inset 0 0 0 2px var(--line)}
 .room .d-tabs button{min-height:54px;padding:7px 6px 20px;border:0;border-radius:6px;background:radial-gradient(circle at 50% calc(100% - 11px),var(--heart) 0 4px,transparent 4.6px),var(--a2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.3;transition:transform .12s,box-shadow .12s}
-.dark .d-tabs{background:#5F4675}.room.dark .d-tabs button{background:radial-gradient(circle at 50% calc(100% - 11px),var(--heart) 0 4px,transparent 4.6px),#765A8A}
+.dark .d-tabs{background:#2B3878}.room.dark .d-tabs button{background:radial-gradient(circle at 50% calc(100% - 11px),var(--heart) 0 4px,transparent 4.6px),#4557A8}
 .room .d-tabs [aria-pressed=true]{font-weight:700;background-color:var(--paper);transform:translateY(5px);box-shadow:0 5px 0 -1px var(--line),inset 0 0 0 2px var(--heart)}
 .d-paper{padding:18px 8px 10px;min-height:400px}
 .room .d-paper p{margin:0 0 10px}
