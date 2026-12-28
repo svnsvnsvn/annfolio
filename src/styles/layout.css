@@ -88,6 +88,15 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .foot>.muted{position:relative;display:block;text-align:center;line-height:1.7}
 .room .friends{position:absolute;left:0;right:0;top:18px;display:flex;align-items:flex-end;justify-content:center;gap:16px}
 .room .friends img{display:block;image-rendering:auto}
+.room .diva{position:relative;z-index:2;flex:none;width:40px;height:65px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.room .diva img{position:absolute;left:0;bottom:0;max-width:none}
+.room .diva.on img{left:-10px}
+.room .diva.left img{transform:scaleX(-1)}
+.room .diva:focus-visible{outline:2px dashed var(--heart,#E06A8E);outline-offset:4px;border-radius:4px}
+.room .flash{position:absolute;z-index:3;opacity:0;pointer-events:none;shape-rendering:crispEdges;transform:translate(-50%,0);animation:flash .32s steps(4) 2}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,0) scale(.5)}30%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0) scale(.5)}}
+.room .kiss{position:absolute;left:24px;bottom:50px;pointer-events:none;shape-rendering:crispEdges;animation:kiss 1.6s steps(20) both}
+@keyframes kiss{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:translate(6px,-3px)}70%{opacity:1}100%{opacity:0;transform:translate(26px,-26px) scale(1.4)}}
 
 @media (max-width:960px) and (min-width:721px){
 .room .page{width:auto!important;margin:0 12px}

@@ -19,10 +19,11 @@
 .room .cloth-berries{--tile:url(/img/tiles/strawberries.png);--size:75px;--at:4px 0;--day:.32;--night:.22}
 .room .cloth-berries::before{image-rendering:auto}
 .room .cloth-hearts{--tile:url(/img/tiles/hearts.png);--day:.7;--night:.16;--clear:linear-gradient(#000 40%,rgba(0,0,0,.25) 48%)}
-.room .cloth-cakes{--tile:url(/img/tiles/cakes.png);--at:center bottom -8px;--day:1;--night:.55;--clear:linear-gradient(90deg,#000 16%,transparent 27% 73%,#000 84%);background:#EDF4FD}
+.room .cloth-swatches{--tile:url(/img/tiles/swatches.png);--size:100% auto;--at:center bottom;--day:.5;--night:.2}
+.room .cloth-swatches::before{image-rendering:auto}
 .room .cloth-ribbons{--tile:url(/img/tiles/ribbons.png);--day:.9;--night:.4}
 .room .cloth-bears{--tile:url(/img/tiles/bears.png);--at:center 6px;--day:1;--night:.3;--clear:linear-gradient(90deg,#000 26%,transparent 31% 63%,#000 65%);background:#FDE3EC}
-.room.dark .cloth-graph,.room.dark .cloth-cakes,.room.dark .cloth-bears{background:none}
+.room.dark .cloth-graph,.room.dark .cloth-bears{background:none}
 @media (max-width:720px){
 .room .navs .cloth{--clear:linear-gradient(90deg,transparent 70%,#000 84%)}
 .room .cloth-deer{--at:right -52px top -10px}

@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links } from '../../data/site'
 import { isNew, usePosts } from '../../posts'
-import PixelGif from './PixelGif'
+import Diva from './Diva'
 import { onSoundChange, setSound, sound, soundIsOn } from '../../sounds'
 import Box from './Box'
 import NowPlaying from './NowPlaying'
@@ -131,7 +131,7 @@ function RoomLayout({ children }) {
               <img src="/img/punchy.png" alt="Punchy from Animal Crossing" width="34" />
               <img src="/img/bob.png" alt="Bob from Animal Crossing" width="40" />
               <img className="px" src="/toro_gifs/bits-8bits.gif" alt="pixel Toro" width="30" height="30" />
-              <PixelGif name="bayonetta" className="px" alt="pixel Bayonetta" width="40" height="65" />
+              <Diva />
             </div>
             <span className="muted">© 2026 svn7svn, drawings by me<br /><Link to="/credits">credits</Link></span>
           </footer>
