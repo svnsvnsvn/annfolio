@@ -20,7 +20,7 @@ function Home() {
   const posts = usePosts()
   return (
     <>
-      <Box level={1} title="welcome!" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+      <Box level={1} title="welcome!" cloth="clouds" innerStyle={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
         <img src="/img/toro-cheer.png" alt="Toro Inoue, a white cat, cheering with both arms up" style={{ width: 96, flex: 'none' }} />
         <div className="hi" style={{ paddingBottom: 4 }}>{hi.split(' ').map((w, i) => <Fragment key={i}><span>{w}</span> </Fragment>)}<Kao>(๑˃ᴗ˂)ﻭ</Kao></div>
         {night
@@ -29,7 +29,7 @@ function Home() {
       </Box>
 
       <Peek name="peekers" width="240" height="20">
-      <Box title="recent works" innerClass="works">
+      <Box title="recent works" innerClass="works" cloth="dots">
         {works.slice(0, 6).map((w) => (
           <Link key={w.slug} to={`/works/${w.slug}`}>
             {w.slug === 'gather'
@@ -45,7 +45,7 @@ function Home() {
       </Peek>
 
       <Peek name="puppies" width="83" height="20">
-      <Box title="research corner" innerClass="log">
+      <Box title="research corner" innerClass="log" cloth="graph">
         <img className="pic r" src="/img/spongebob-wave.gif" alt="SpongeBob waving" style={{ width: 110 }} />
         <div><b>2026</b>Florida work zone crash analysis: <a href="https://doi.org/10.1061/9780784486993.087" target="_blank" rel="noreferrer">published at CRC 2026</a>, plus a 1st place poster at the JU Research Symposium</div>
         <div style={{ border: 0 }}><b>2024</b>Adversarial evaluation of YOLO-P for self-driving (Mid-SURE)</div>

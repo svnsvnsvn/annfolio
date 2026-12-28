@@ -16,7 +16,7 @@ function Calendar() {
   const todayStyle = { display: 'inline-block', width: 15, height: 15, lineHeight: '15px', borderRadius: '50%', background: '#F2D46B', color: '#4A3340', fontWeight: 'bold' }
 
   return (
-    <Box title={`${y}年 ${m + 1}月`} says={now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}>
+    <Box title={`${y}年 ${m + 1}月`} says={now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} cloth="stars">
       <table className="cal" style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr>{names.map(([kanji, day, look]) => <th key={day} scope="col" className={look} aria-label={day}>{kanji}</th>)}</tr>

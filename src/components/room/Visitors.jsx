@@ -26,7 +26,7 @@ function Visitors() {
 
   const total = n ? String(n.total).padStart(6, '0').slice(-6) : '------'
   return (
-    <Box title="visitors" innerStyle={{ textAlign: 'center' }}>
+    <Box title="visitors" cloth="bears" innerStyle={{ textAlign: 'center' }}>
       <span role="img" aria-label={n ? `${n.total} visitors` : 'no count yet'}>{total.split('').map((d, i) => <span key={i} className="dig">{d}</span>)}</span>
       <div className="today" style={{ justifyContent: 'center', marginTop: 4 }}>
         <span><b>{n ? n.today : '-'}</b> today</span>

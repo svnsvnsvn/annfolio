@@ -8,6 +8,10 @@ const commons = 'https://commons.wikimedia.org/wiki/File:'
 // everything on the site that somebody else made. add new things here instead of next to the thing.
 const thanks = [
   ['pixel furniture and blinkies', <A key="a" to="https://artwork.neocities.org/">artwork</A>],
+  ['box patterns', <>
+    <A to="https://artwork.neocities.org/backgrounds.html">artwork</A><br />
+    the striped hearts are by <A to="https://mothcub.neocities.org/pixels/">mothcub</A>, turned pink
+  </>],
   ['pixel bits', <A key="a" to="https://www.sweetcharm.net/">sweetcharm</A>],
   ['the cat', <><A to="https://en.wikipedia.org/wiki/Neko_(software)">neko</A> by kenji gotoh</>],
   ['button sounds', <>made with <A to="https://github.com/AnaArsonist/ruido">ruido</A></>],

@@ -1,0 +1,31 @@
+/* a different little pattern in each box, never the same one twice. they clear out of the way where there are words.
+   the tiles are credited in Credits.jsx */
+.room .cloth{position:relative;z-index:0}
+.room .cloth:hover,.room .cloth:focus-within{z-index:1}
+.room .cloth::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:pixelated;background:var(--tile) var(--at,0 0)/var(--size,auto);opacity:var(--day,.5);-webkit-mask:var(--clear,none);mask:var(--clear,none)}
+.room.dark .cloth::before{opacity:var(--night,.2)}
+/* stretched boxes stay covered all the way down */
+.room .shelf-row .box,.room .even>main>.box:last-child,.room .even .lrest>.box:last-child{display:flex;flex-direction:column}
+.room .shelf-row .inner,.room .even>main>.box:last-child>.inner,.room .even .lrest>.box:last-child>.inner{flex:1}
+
+.room .navs .cloth{--clear:linear-gradient(90deg,transparent 30%,#000 62%)}
+.room .cloth-deer{--tile:url(/img/tiles/deer.png);--at:right -52px top 4px;--day:.85;--night:.5}
+.room .cloth-sweets{--tile:url(/img/tiles/sweets.png);--at:right -27px top 2px;--day:.85;--night:.5}
+.room .cloth-stripes{--tile:url(/img/tiles/stripehearts.png);--size:64px;--day:.3;--night:.17}
+.room .cloth-stars{--tile:url(/img/tiles/stars.png);--at:-4px 2px;--day:.42;--night:.17}
+.room .cloth-clouds{--tile:url(/img/tiles/clouds.png);--at:-6px 4px;--day:.7;--night:.26;--clear:linear-gradient(90deg,#000 18%,rgba(0,0,0,.22) 26% 70%,#000 78%)}
+.room .cloth-dots{--tile:url(/img/tiles/dots.png);--day:.5;--night:.2}
+.room .cloth-graph{--tile:url(/img/tiles/graph.png);--day:1;--night:.09;background:#F6EFFC}
+.room .cloth-berries{--tile:url(/img/tiles/strawberries.png);--size:75px;--at:4px 0;--day:.32;--night:.22}
+.room .cloth-berries::before{image-rendering:auto}
+.room .cloth-hearts{--tile:url(/img/tiles/hearts.png);--day:.7;--night:.16;--clear:linear-gradient(#000 40%,rgba(0,0,0,.25) 48%)}
+.room .cloth-cakes{--tile:url(/img/tiles/cakes.png);--at:center bottom -8px;--day:1;--night:.55;--clear:linear-gradient(90deg,#000 16%,transparent 27% 73%,#000 84%);background:#EDF4FD}
+.room .cloth-ribbons{--tile:url(/img/tiles/ribbons.png);--day:.9;--night:.4}
+.room .cloth-bears{--tile:url(/img/tiles/bears.png);--at:center 6px;--day:1;--night:.3;--clear:linear-gradient(90deg,#000 26%,transparent 31% 63%,#000 65%);background:#FDE3EC}
+.room.dark .cloth-graph,.room.dark .cloth-cakes,.room.dark .cloth-bears{background:none}
+@media (max-width:720px){
+.room .navs .cloth{--clear:linear-gradient(90deg,transparent 70%,#000 84%)}
+.room .cloth-deer{--at:right -52px top -10px}
+.room .cloth-sweets{--at:right -30px top -20px}
+.room .cloth-bears{--clear:linear-gradient(90deg,#000 30%,transparent 33% 63%,#000 65%)}
+}

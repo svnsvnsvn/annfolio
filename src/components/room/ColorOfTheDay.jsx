@@ -24,7 +24,7 @@ function ColorOfTheDay() {
   }).catch(() => {})
 
   return (
-    <Box title="color of the day" innerClass="cotd">
+    <Box title="color of the day" innerClass="cotd" cloth="cakes">
       <div className="cotd-top">
         <button className="cotd-main" style={{ background: hex }} onClick={() => copy(hex)} aria-label={`copy ${name} ${hex}`} />
       </div>

@@ -80,15 +80,15 @@ function RoomLayout({ children }) {
           <div className={home ? 'cols even' : 'cols'}>
             <div className="lcol" style={{ width: 170, flex: 'none' }}>
               <nav className="navs" aria-label="site menu">
-              <Box title="wander" innerClass="nav">
+              <Box title="wander" innerClass="nav" cloth="deer">
                 {nav('/', 'home')}{nav('/about', 'about me')}{nav('/works', 'works')}{nav('/research', 'research')}{nav('/contact', 'say hi')}
               </Box>
-              <Box title="personal" innerClass="nav">
+              <Box title="personal" innerClass="nav" cloth="sweets">
                 {nav('/blog', 'blog', isNew(posts) && <span className="new blink">new!</span>)}
                 {nav('/life', 'life outside of work')}
                 {nav('/food', 'yummy eats')}
               </Box>
-              <Box title="offsite" innerClass="nav">
+              <Box title="offsite" innerClass="nav" cloth="stripes">
                 <a href={links.github} target="_blank" rel="noreferrer">github</a>
                 <a href={links.linkedin} target="_blank" rel="noreferrer">linkedin</a>
               </Box>
@@ -102,7 +102,7 @@ function RoomLayout({ children }) {
             <main id="main" style={{ flex: 1, minWidth: 0 }}>{children}</main>
 
             {withMe && <aside className="rcol" aria-label="about seven" style={{ width: 180, flex: 'none' }}>
-              <Box title="profile" innerStyle={{ textAlign: 'center' }}>
+              <Box title="profile" cloth="hearts" innerStyle={{ textAlign: 'center' }}>
                 <div className="ruffle"><div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's drawing of herself: long brown and black twists half up in a bun with a white scrunchie, glasses, rosy cheeks and berry lipstick" /></div></div>
                 <b className="jp myname">seven</b>
                 <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. madeline cookie enjoyer</div>
@@ -120,7 +120,7 @@ function RoomLayout({ children }) {
           </div>
 
           {withMe && <div className="shelf-row">
-            <Box title="blinkies"><Blinkies /></Box>
+            <Box title="blinkies" cloth="ribbons"><Blinkies /></Box>
             <Peek name="sheep" width="230" height="20"><Visitors /></Peek>
           </div>}
 
