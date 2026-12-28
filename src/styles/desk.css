@@ -33,7 +33,7 @@
 .room .d-tabs button:hover{color:var(--pink)}
 .room .d-tabs [aria-pressed=true]{font-weight:700;color:var(--ink)}
 .d-paper{padding:10px 8px 10px}
-.room .d-paper p{margin:0 0 10px}
+.room .d-paper p:not(.words p){margin:0 0 10px}
 .d-write{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
 .d-pic{text-align:center;color:var(--soft);font-size:13px;position:sticky;top:12px}
 .d-pic .cart{display:block;aspect-ratio:33/35;cursor:pointer;margin-bottom:9px}
@@ -76,8 +76,10 @@
 .w-grow::after{content:attr(data-words);visibility:hidden;white-space:pre-wrap;overflow-wrap:anywhere;grid-area:1/1}
 .room .desk .w-grow textarea{grid-area:1/1;display:block;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;resize:none;overflow:hidden;overflow-wrap:anywhere;font:inherit;line-height:inherit;color:var(--ink);caret-color:var(--heart);outline:0}
 .w-page ::placeholder{color:var(--soft);opacity:.75}
-.w-title{margin:8px 0 18px;font-size:27px;line-height:1.3}
+.w-title{font-family:'Hachi Maru Pop',cursive;margin:8px 0 18px;font-size:27px;line-height:1.3}
 .w-words{max-width:64ch;font-size:15.5px;line-height:1.75}.w-words .w-grow{min-height:300px}
+.w-page .words{min-height:300px}
+.w-words[hidden]{display:none}
 .w-pic{margin:0 0 20px}.w-pic img{display:block;max-width:100%;max-height:460px;border-radius:4px}
 /* the little things at the end */
 .w-bits{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:22px 0 8px;font-size:13px;color:var(--soft)}
@@ -94,10 +96,9 @@
 .room .w-used button{min-height:36px;padding:0;border:0;background:none;font-size:13px;color:var(--soft)}.room .w-used button:hover{color:var(--pink)}
 /* the gingham at the end of every post. readers get bears here, I get the button */
 .w-band{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 14px;border-radius:4px;background:linear-gradient(var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,linear-gradient(90deg,var(--barcheck) 50%,transparent 50%) 0 0/12px 12px,var(--bar)}
-.w-band .lk,.w-kept{text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo)}
+.w-band .lk{text-shadow:1px 0 var(--halo),-1px 0 var(--halo),0 1px var(--halo),0 -1px var(--halo)}
 .room .desk .w-band .lk{color:var(--title);text-decoration:none}.room .desk .w-band .lk:hover{text-decoration:underline;text-underline-offset:3px}
-.w-kept{margin-left:auto;font-size:12.5px;color:var(--title)}
-.w-kept:empty{display:none}
+.w-kept{flex:none;font-size:13px;color:var(--soft)}
 .w-end{display:flex;align-items:center;gap:20px;min-height:44px;margin-top:4px}.w-end .d-say{flex:1}
 .room .desk .w-end .lk{color:var(--soft);font-weight:400;font-size:13px;text-decoration:none}.room .desk .w-end .lk:hover{color:var(--pink)}
 /* my posts, set like the list next to the blog */
@@ -117,7 +118,7 @@
 .room .w-list button{min-height:44px;padding:10px;font-size:15px}.w-list h2{margin-top:14px}
 .w-title{margin:4px 0 14px;font-size:23px}.w-words{font-size:16px}.w-words .w-grow{min-height:38vh}
 .room .desk .w-page input[type=text],.room .desk .w-page input[type=date]{font-size:16px}
-.w-band{margin:0 -8px}.w-kept{margin:0;flex-basis:100%}
+.w-band{margin:0 -8px}
 .l-room{--u:calc(100cqw/92)}.room .l-room .it-cactus{display:none}
 .l-room .it-dresser{--l:7}.l-room .it-toaster{--l:12}.room .l-room .l-lock{--l:22.5}.l-room .it-lamp{--l:57}.l-room .ds-rug{--l:0;left:calc(var(--u)*-6)}.l-room .ds-window{display:none}
 .d-paper{padding:16px 0 8px}

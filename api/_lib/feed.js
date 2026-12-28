@@ -1,5 +1,6 @@
 // The blog as RSS 2.0, so people can follow it in a reader app.
 import { links } from '../../src/data/site.js'
+import { readPost } from '../../src/markdown.js'
 
 const SITE = 'https://svn7svn.com'
 
@@ -10,6 +11,13 @@ const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
+// readers are on their own site, so links to my pages need the whole address
+const tag = (name, props, kids) => {
+  const more = props.href ? ` href="${esc(props.href.startsWith('/') ? SITE + props.href : props.href)}"` : props.start ? ` start="${props.start}"` : ''
+  return { html: kids ? `<${name}${more}>${flat(kids)}</${name}>` : `<${name} />` }
+}
+const flat = (kids) => kids.map((k) => k.html ?? esc(k)).join('')
+
 // feeds want an old fashioned date. noon UTC keeps the day right in almost every time zone.
 const when = (date) => new Date(`${date}T12:00:00Z`).toUTCString()
 
@@ -18,7 +26,7 @@ export function feed(posts) {
     const url = `${SITE}/blog/${p.slug}`
     const html = [
       p.pic ? `<p><img src="${SITE}/api/blog?pic=${encodeURIComponent(p.pic)}" alt="${esc(p.alt)}" /></p>` : '',
-      ...p.words.split(/\n{2,}/).map((t) => `<p>${esc(t).replace(/\n/g, '<br />')}</p>`),
+      flat(readPost(p.words, tag)),
       `<p><a href="mailto:${links.email}?subject=${encodeURIComponent(`re: ${p.title}`)}">reply by email</a></p>`
     ].join('')
     return `    <item>

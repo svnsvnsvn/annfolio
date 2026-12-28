@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PostWords from '../../components/PostWords'
 import { ask, shrink } from '../../deskService'
 import { dropHere, isEmpty, keepHere, newKey, send, sendWaiting, throwOut } from '../../halfWritten'
 import { allTags, dotted, forgetPosts, postPic } from '../../posts'
@@ -28,6 +29,7 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
   const [spot] = useState(() => ({ key: half?.key || newKey(), at: half?.at, wait: 0, going: null, latest: null, now: start }))
   const [say, setSay] = useState(note || '')
   const [busy, setBusy] = useState(false)
+  const [look, setLook] = useState(false)
   const title = useRef(null)
   const words = useRef(null)
   useEffect(() => { if (fresh) title.current.focus() }, [fresh])
@@ -69,6 +71,7 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
   const set = (more) => {
     const now = { ...spot.now, ...more }
     setP(now)
+    setSay('')
     spot.now = spot.latest = now
     keepHere(spot.key, now, spot.at)
     clearTimeout(spot.wait)
@@ -100,6 +103,7 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
     }
   }
   const save = async (hidden) => {
+    setLook(false)
     if (!p.title.trim()) { setSay('it needs a title first'); title.current.focus(); return }
     if (!p.words.trim() && !hidden) { setSay("there's nothing written yet"); words.current.focus(); return }
     setBusy(true)
@@ -132,7 +136,8 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); words.current.focus() } }} onChange={(e) => set({ title: e.target.value.replace(/\n/g, ' ') })} /></div>
       {src && <figure className="w-pic"><img src={src} alt="" />
         <input type="text" value={p.alt} maxLength={300} autoComplete="off" placeholder="what's in it, for people who can't see it" aria-label="what's in the picture, for people who can't see it" onChange={(e) => set({ alt: e.target.value })} /></figure>}
-      <div className="w-words"><Grow inner={words} value={p.words} maxLength={40000} placeholder="start anywhere" aria-label="the post. an empty line starts a new paragraph" onChange={(e) => set({ words: e.target.value })} /></div>
+      {look && <PostWords words={p.words} />}
+      <div className="w-words" hidden={look}><Grow inner={words} value={p.words} maxLength={40000} placeholder="start anywhere. markdown works" aria-label="the post. an empty line starts a new paragraph" onChange={(e) => set({ words: e.target.value })} /></div>
 
       <div className="w-bits">
         <label className="w-tags">tags<input type="text" value={p.tags} maxLength={200} autoComplete="off" autoCapitalize="none" placeholder="cooking, purdue" onChange={(e) => set({ tags: e.target.value })} /></label>
@@ -145,9 +150,10 @@ function Write({ start, half, note, used, fresh, leave, onKept, onSaved, onTosse
       <div className="w-band">
         <button className="d-go" disabled={busy}>{up ? 'save changes' : 'post it'}</button>
         <button type="button" className="lk" disabled={busy} onClick={() => save(true)}>{up ? 'take it off the blog' : 'save as a draft'}</button>
-        <span className="w-kept">{p.preview ? 'the picture goes up when you save' : kept}</span>
+        {p.words.trim() && <button type="button" className="lk" aria-pressed={look} onClick={() => setLook(!look)}>{look ? 'keep writing' : 'see how it looks'}</button>}
       </div>
       <div className="w-end">
+        {!say && <span className="w-kept">{p.preview ? 'the picture goes up when you save' : kept}</span>}
         <p className="d-say" role="status">{say}{note && say === note && up && <> <Link to={`/blog/${start.slug}`}>go see it</Link></>}</p>
         {start.id ? <>{changed && <Sure onYes={toss}>undo my changes</Sure>}<Sure onYes={() => { spot.latest = null; clearTimeout(spot.wait); onDelete(start, spot.key) }}>delete it</Sure></> : !isEmpty(p) && <Sure onYes={toss}>throw it out</Sure>}
       </div>

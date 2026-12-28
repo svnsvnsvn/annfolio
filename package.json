@@ -21,6 +21,7 @@
     "@simplewebauthn/server": "14.2.1",
     "@vercel/analytics": "^2.0.1",
     "daily-color": "^4.3.0",
+    "marked": "^18.4.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.0"
