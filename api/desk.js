@@ -2,7 +2,7 @@
 // Getting in: a passkey (Face ID or a fingerprint). Adding the first one also needs DESK_CODE.
 import { randomBytes } from 'node:crypto'
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from '@simplewebauthn/server'
-import { KINDS, SPOTS, changePosts, changeThings, dropPic, inOrder, isMe, isSetUp, keepChallenge, likesKey, passkeys, readPosts, readThings, redis, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
+import { KINDS, SPOTS, changePosts, changeThings, dropHalf, dropPic, inOrder, isMe, isSetUp, keepChallenge, keepHalf, likesKey, passkeys, readHalves, readPosts, readThings, redis, same, savePasskey, savePic, signIn, signOut, site, takeChallenge, tooMany } from './_lib/desk.js'
 
 const no = (status, error) => Object.assign(new Error(error), { say: error, status })
 
@@ -43,6 +43,15 @@ function tidyPost(p) {
   if (!DAY.test(p.date || '')) throw no(400, 'it needs a date')
   return { title, words, date: p.date, alt: String(p.alt ?? '').trim().slice(0, 300), tags: tidyTags(p.tags), hidden: p.hidden === true }
 }
+
+// half written is allowed to be missing anything
+const KEY = /^[a-z0-9]{12}$/
+const tidyHalf = (p) => ({
+  id: KEY.test(p?.id || '') ? p.id : undefined,
+  title: String(p?.title ?? '').slice(0, 120), words: String(p?.words ?? '').slice(0, 40000), tags: String(p?.tags ?? '').slice(0, 200),
+  alt: String(p?.alt ?? '').slice(0, 300), date: DAY.test(p?.date || '') ? p.date : '', hidden: p?.hidden === true,
+  pic: /^[\w-]+\.(jpg|png|webp)$/.test(p?.pic || '') ? p.pic : ''
+})
 
 function tidyTags(tags) {
   const clean = (Array.isArray(tags) ? tags : []).map((t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 24).trim())
@@ -160,12 +169,25 @@ const mine = {
   },
 
   async posts() {
-    const posts = inOrder(await readPosts())
+    const [all, halves] = await Promise.all([readPosts(), readHalves()])
+    const posts = inOrder(all)
     const likes = posts.length ? await redis(...posts.map((p) => ['HLEN', likesKey(p.id)])).catch(() => []) : []
-    return { posts, likes: Object.fromEntries(posts.map((p, i) => [p.id, likes[i] || 0])) }
+    return { posts, halves, likes: Object.fromEntries(posts.map((p, i) => [p.id, likes[i] || 0])) }
   },
 
-  async post(_req, _res, { post, picture: data, noPicture }) {
+  async half(_req, _res, { key, post, since }) {
+    if (!KEY.test(key || '')) throw no(400, 'nope')
+    const at = await keepHalf(key, tidyHalf(post), since)
+    if (!at) throw no(409, 'this one changed somewhere else')
+    return { at }
+  },
+
+  async unhalf(_req, _res, { key }) {
+    if (KEY.test(key || '')) await dropHalf(key)
+    return {}
+  },
+
+  async post(_req, _res, { post, picture: data, noPicture, half }) {
     const clean = tidyPost(post)
     const id = /^[a-z0-9]{12}$/.test(post.id || '') ? post.id : null
     let pic
@@ -187,6 +209,7 @@ const mine = {
       return was ? all.map((p) => (p.id === id ? saved : p)) : [saved, ...all]
     }, clean.hidden ? 'saved a draft' : id ? 'fixed up a post' : 'wrote a new post')
     if (old) await dropPic(old, 'blog').catch(() => {})
+    if (KEY.test(half || '')) await dropHalf(half).catch(() => {})
     return { posts: inOrder(posts), saved }
   },
 

@@ -169,3 +169,24 @@ export const postForEveryone = ({ slug, title, date, words, pic, alt, tags }) =>
 
 // who pressed which bear on a post. one spot per person, so pressing another one only moves it.
 export const likesKey = (id) => `blog:likes:${id}`
+
+// posts that aren't saved yet, kept as they're being written so any of my phones and computers can finish them
+const HALVES = 'desk:halves'
+export async function readHalves() {
+  const [all] = await redis(['HVALS', HALVES])
+  return (all || []).map((h) => JSON.parse(h)).sort((a, b) => b.at - a.at)
+}
+export const dropHalf = (key) => redis(['HDEL', HALVES, key])
+
+// since is the version this phone or computer last saw. if a newer one came from somewhere else, leave it alone.
+export async function keepHalf(key, p, since) {
+  const halves = await readHalves()
+  const was = halves.find((h) => h.key === key)
+  // the page can close before it hears back, then send the same words again. that's not a second copy.
+  if (was && JSON.stringify(was.p) === JSON.stringify(p)) return was.at
+  if (was && was.at !== since) return null
+  if (!was && halves.length >= 30) throw new Error('too many half written posts')
+  const at = Date.now()
+  await redis(['HSET', HALVES, key, JSON.stringify({ key, at, p })])
+  return at
+}
