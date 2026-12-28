@@ -1,25 +1,19 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { simpleSections, works, contactOpen } from '../../data/site'
-import { dotted, monthOf, postPic, usePosts } from '../../posts'
-import PostWords from '../PostWords'
 import { useTheme } from '../../context/hooks'
 import { ContactForm } from '../../pages/room/Contact'
 
 export function SimpleHome() {
   const { hash } = useLocation()
-  const posts = usePosts()
-  const sections = Array.isArray(posts) && posts.length
-    ? [...simpleSections, { title: 'blog', id: 'blog', rows: posts.map((p) => ({ a: p.title, when: monthOf(p.date), to: `/blog/${p.slug}` })) }]
-    : simpleSections
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
-  }, [hash, posts])
+  }, [hash])
 
   return (
     <>
       <p className="mn-sub">mscs candidate at purdue. ml and security at mitre. i build machine learning systems and keep them secure.</p>
-      {sections.map((sec) => (
+      {simpleSections.map((sec) => (
         <section key={sec.title} id={sec.id || sec.title.toLowerCase()}>
           <h2>{sec.title}</h2>
           {sec.rows.map((r, i) => (
@@ -56,24 +50,6 @@ export function SimpleWork() {
       {w.devpost && <p><a href={w.devpost} target="_blank" rel="noreferrer">see it on devpost</a></p>}
       {w.video && <p><a href={w.video} target="_blank" rel="noreferrer">watch the video</a></p>}
       <p><Link to="/#projects">back</Link></p>
-    </section>
-  )
-}
-
-export function SimpleNote() {
-  const { slug } = useParams()
-  const posts = usePosts()
-  if (posts === null) return <p className="mn-sub">loading</p>
-  const n = Array.isArray(posts) && posts.find((x) => x.slug === slug)
-  if (!n) return <SimpleMissing />
-  return (
-    <section>
-      <h2>blog</h2>
-      <div className="row"><h3 style={{ fontWeight: 500 }}>{n.title}</h3><span className="muted">{dotted(n.date)}</span></div>
-      {n.pic && <img className="shot" src={postPic(n)} alt={n.alt} />}
-      <PostWords words={n.words} />
-      <p className="mn-sub">follow new posts by <a href="/feed.xml">rss</a></p>
-      <p><Link to="/#blog">back</Link></p>
     </section>
   )
 }

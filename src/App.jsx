@@ -4,7 +4,7 @@ import { useTheme } from './context/hooks'
 import Neko from './components/Neko'
 import RoomLayout from './components/room/RoomLayout'
 import SimpleLayout from './components/simple/SimpleLayout'
-import { SimpleHome, SimpleWork, SimpleNote, SimpleContact } from './components/simple/SimplePages'
+import { SimpleHome, SimpleWork, SimpleContact } from './components/simple/SimplePages'
 import Home from './pages/room/Home'
 import About from './pages/room/About'
 import Work, { WorksList } from './pages/room/Works'
@@ -52,7 +52,7 @@ function SimpleSite() {
     <SimpleLayout>
       <Routes>
         <Route path="/works/:slug" element={<SimpleWork />} />
-        <Route path="/blog/:slug" element={<SimpleNote />} />
+        <Route path="/blog/*" element={<Navigate to="/" replace />} />
         <Route path="/contact" element={<SimpleContact />} />
         {/* simple mode is a one-pager: every other address shows the home page */}
         <Route path="*" element={<SimpleHome />} />

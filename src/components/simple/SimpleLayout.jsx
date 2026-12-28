@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links } from '../../data/site'
-import { usePosts } from '../../posts'
 import spotifyService from '../../services/spotifyService'
 
 // A one-line "listening to" note for the footer; hidden when nothing comes back
@@ -33,7 +32,6 @@ function Listening() {
 function SimpleLayout({ children }) {
   const { theme, toggleTheme, toggleMode } = useTheme()
   const dark = theme === 'dark'
-  const posts = usePosts()
   return (
     <div className={dark ? 'mn dark' : 'mn'}>
       <div className="wrap">
@@ -49,7 +47,7 @@ function SimpleLayout({ children }) {
             </span>
           </div>
           <nav aria-label="Sections">
-            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link>{Array.isArray(posts) && posts.length > 0 && <Link to="/#blog">blog</Link>}<Link to="/contact">let&apos;s connect</Link>
+            <Link to="/#work">work</Link><Link to="/#research">research</Link><Link to="/#projects">projects</Link><Link to="/contact">let&apos;s connect</Link>
           </nav>
         </header>
         <main id="main">{children}</main>

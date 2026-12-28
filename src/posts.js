@@ -50,7 +50,6 @@ export const byMonth = (posts) => {
 export const dotted = (date) => date.replaceAll('-', '.')
 export const longDate = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toLowerCase()
 export const replyTo = (p) => `mailto:${links.email}?subject=${encodeURIComponent(`re: ${p.title}`)}`
-export const monthOf = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toLowerCase()
 
 // the "new!" badge shows for two weeks after the newest post
 export const isNew = (posts) => Array.isArray(posts) && posts.length > 0 && Math.abs(Date.now() - new Date(`${posts[0].date}T12:00:00`)) < 14 * 864e5

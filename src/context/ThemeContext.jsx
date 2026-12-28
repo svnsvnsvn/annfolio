@@ -18,19 +18,17 @@ export function ThemeProvider({ children }) {
     return 'light'
   })
 
-  // cute mode (the homepage look) or simple mode (plain one-pager)
+  // cute mode (the homepage look) or simple mode (plain one-pager, my resume basically).
+  // the blog is only on the cute side, so a link to a post always opens there. it doesn't change what somebody picked.
   const [mode, setMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('viewMode') === 'simple' ? 'simple' : 'cute'
+      const blog = /^\/blog(\/|$)/.test(window.location.pathname)
+      return !blog && localStorage.getItem('viewMode') === 'simple' ? 'simple' : 'cute'
     }
     return 'cute'
   })
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
-
-  useEffect(() => {
-    localStorage.setItem('viewMode', mode)
-  }, [mode])
 
   useEffect(() => {
     const root = window.document.documentElement
@@ -46,7 +44,9 @@ export function ThemeProvider({ children }) {
   }
 
   const toggleMode = () => {
-    setMode(mode === 'cute' ? 'simple' : 'cute')
+    const newMode = mode === 'cute' ? 'simple' : 'cute'
+    setMode(newMode)
+    localStorage.setItem('viewMode', newMode)
   }
 
   const toggleCommandPalette = () => {

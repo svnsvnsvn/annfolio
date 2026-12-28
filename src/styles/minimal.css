@@ -1,8 +1,6 @@
 
 .mn{position:relative;overflow:hidden}
 .mn,.mn *{font-family:'Zen Maru Gothic',sans-serif}
-.mn .words :is(h3,h4){margin:1.4em 0 .3em;font-weight:700}
-.mn h1,.mn h2{font-family:'DM Mono',monospace!important}
 .mn .wrap{position:relative;z-index:1}
 .mn a{color:#4A3340;text-decoration-color:#E795AB;text-underline-offset:3px}.mn a:hover{color:#7A3D5C}
 .mn.dark{background:#1F2542!important;color:#EEF1FA!important}
