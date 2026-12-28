@@ -61,7 +61,7 @@ function RoomLayout({ children }) {
             <SleepyMe />
             <div style={{ position: 'absolute', left: 24, top: 22 }}>
               <Link to="/" style={{ textDecoration: 'none' }} aria-label="svn7svn home"><Logo /></Link>
-              <div className="jp tip subname" role="img" aria-label="seven's homepage, written in japanese" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, margin: '6px 0 0 3px' }}>セブンのホームページ</div>
+              <div className="tip subname" role="img" aria-label="seven's homepage, written in japanese" data-tip="seven's homepage" style={{ display: 'inline-block', fontSize: 15, margin: '6px 0 0 3px' }}>セブンのホームページ</div>
             </div>
           </div>
           <div className="strip">
@@ -73,7 +73,7 @@ function RoomLayout({ children }) {
           </div>
 
           <div className="ribbon">
-            <div className="mq pxf" aria-hidden="true">{marquee}{marquee}</div>
+            <div className="mq" aria-hidden="true">{marquee}{marquee}</div>
           </div>
           </header>
 

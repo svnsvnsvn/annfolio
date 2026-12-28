@@ -48,7 +48,7 @@ background-color:var(--bar);background-blend-mode:normal;image-rendering:pixelat
 .room .dig,.room.dark .dig{background:var(--tint);color:var(--pink);border-color:var(--line)}
 .room .log div,.room.dark .log div{border-color:var(--dots)}
 .room .feel,.room.dark .feel{margin-top:7px;border:1px solid var(--line)!important;border-radius:3px;background:var(--tint)!important;padding:4px 6px;text-align:left;font-size:10px}
-.room .myname{display:block;font-weight:400;font-size:15px;color:var(--pink);margin:2px 0 3px}
+.room .myname{display:block;font-weight:400;font-size:32px;line-height:1;color:var(--pink);margin:2px 0 3px}
 
 /* a little butter yellow for the names and wherever you are */
 .room.dark .works b,.room.dark .nav a.on,.room.dark .myname{color:var(--title)}
@@ -155,19 +155,19 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .words{overflow-wrap:anywhere}.words-wait{white-space:pre-line}
 .words :is(ul,ol){margin:0 0 1.1em;padding-left:1.5em}.words li{margin:0 0 .3em}.words li>:is(ul,ol){margin:.3em 0 0}
 .words blockquote{margin:0 0 1.1em;padding:0 1.6em;font-style:italic}
-.words code{font:.88em/1.6 'DM Mono',ui-monospace,Menlo,Consolas,monospace;padding:.12em .35em;border-radius:3px;background:var(--tint,rgba(128,128,128,.14))}
+.words code{font:.88em/1.6 ui-monospace,Menlo,Consolas,monospace;padding:.12em .35em;border-radius:3px;background:var(--tint,rgba(128,128,128,.14))}
 .words pre{margin:0 0 1.1em;padding:12px 14px;overflow-x:auto;border-radius:4px;background:var(--tint,rgba(128,128,128,.14))}.words pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}
 .words ul{list-style:disc}.words ol{list-style:decimal}.words li::marker{color:var(--pink,currentColor)}
 .words hr{height:auto;border:0;margin:1.6em 0;overflow:visible;text-align:center}.words hr::before{content:'♡'}
 .words table{display:block;overflow-x:auto;margin:0 0 1.1em;border-collapse:collapse}.words :is(th,td){padding:5px 16px 5px 0;text-align:left;vertical-align:top}
 .room .post .inner{padding:12px 26px 0}
-.room .post .post-t{margin:16px 0 18px;font-size:27px;line-height:1.3;font-weight:400;overflow-wrap:anywhere}
+.room .post .post-t{margin:14px 0 16px;font-size:32px;line-height:1;font-weight:400;overflow-wrap:anywhere}
 .room .post .post-t a{color:inherit;text-decoration:none}
 .room .post .post-t a:hover{color:var(--pink)}
 .room .post-pic{display:block;max-width:100%;max-height:460px;margin:0 0 20px;border-radius:4px}
 .room .words{max-width:64ch;font-size:15.5px;line-height:1.75}
 .room .words p{margin:0 0 1.1em}.room .words li>p{margin:0}
-.room .words h3,.room .words h4{margin:1.7em 0 .5em;font-size:19px;line-height:1.35;font-weight:700;color:var(--ink)}.room .words h4{font-size:16px}
+.room .words h3,.room .words h4{margin:28px 0 8px;font:400 32px/1 'Peanut Money','Zen Maru Gothic',sans-serif;color:var(--ink)}.room .words h4{font-size:24px}
 .room .words a{color:var(--pink);text-decoration:underline dotted;text-underline-offset:2px}
 .room .words hr{color:var(--pink)}
 .room .post .post-reply{margin:22px 0 0;font-size:14px}
@@ -180,7 +180,7 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .all-posts input{display:block;box-sizing:border-box;width:100%;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--tint);color:var(--ink);font:inherit;font-size:14px}
 .room .all-posts input::placeholder{color:var(--soft);opacity:1}
 .room .all-posts input:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
-.room .all-posts h3{margin:16px 0 4px;font:400 12px/1.4 'Pixelify Sans',monospace;color:var(--leaf,#647741)}
+.room .all-posts h3{margin:16px 0 4px;font:400 16px/1.2 'Peanut Money','Zen Maru Gothic',sans-serif;color:var(--leaf,#647741)}
 .room .all-posts ul{list-style:none;margin:0;padding:0}
 .room .all-posts li a{display:block;margin:0 -12px;padding:6px 12px;font-size:13.5px;line-height:1.4;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .room .all-posts li a:hover{background:var(--tint)}
@@ -207,7 +207,6 @@ background:var(--puffs) center top 34px/600px 108px repeat-x,linear-gradient(var
 .room .all-posts input{height:44px;font-size:16px}
 .room .all-posts li a{padding:11px 12px;font-size:15px}
 .room .post .inner{padding:10px 14px 0}
-.room .post .post-t{font-size:23px}
 .room .bears{margin:0 -14px;padding:0 4px}
 .room .bears button{font-size:12px}
 .room .bears b{margin-left:3px}

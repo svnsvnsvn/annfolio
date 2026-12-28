@@ -23,8 +23,8 @@
 @media (hover:hover){.room .cotd button:hover{transform:translateY(-2px)}}
 .room .cotd button:focus-visible{outline:2px dashed #AD4D73;outline-offset:2px}
 .room .cotd-main{flex:1;height:55px}
-.room .cotd b{display:block;font-weight:400;font-size:13px;color:var(--pink)}
-.room .cotd-hex{font-family:'DotGothic16',monospace;font-size:11px}
+.room .cotd b{display:block;font-weight:400;font-size:16px;color:var(--pink)}
+.room .cotd-hex{font-size:11px}
 .room .cotd-with{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:4px;font-size:10.5px;color:var(--soft)}
 .room .cotd-with button{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.room .cotd button{transition:none}}
