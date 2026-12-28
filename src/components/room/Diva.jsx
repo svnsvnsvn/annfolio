@@ -2,17 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import PixelGif from './PixelGif'
 
 // the footer is her runway. she walks it once when you get down there, and again whenever you tap her:
-// past everybody, a pose while the cameras go off, back again and a kiss
-const PACE = 32 / 0.7 // pixels a second, so her feet don't slide
+// past everybody, a pose while the cameras go off, back again and a few hearts from the gun
+const PACE = 24 / 0.64 // pixels a second, so her feet don't slide
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms) })
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 let walked = false
 
-const LOOKS = {
-  '': { name: 'bayonetta', width: 40, height: 65 },
-  walk: { name: 'bayonetta-strut', width: 60, height: 68 },
-  pose: { name: 'bayonetta-pose', width: 60, height: 68 }
-}
+const SHOT = 500 // her gun kicks once every half second
 
 function Diva() {
   const me = useRef(null)
@@ -21,7 +17,7 @@ function Diva() {
   const [look, setLook] = useState('')
   const [left, setLeft] = useState(false)
   const [flashes, setFlashes] = useState([])
-  const [kiss, setKiss] = useState(false)
+  const [shots, setShots] = useState(0)
 
   const go = useCallback(async () => {
     const el = me.current
@@ -32,38 +28,39 @@ function Diva() {
     const row = el.parentElement.getBoundingClientRect()
     const her = el.getBoundingClientRect()
     const friends = [...el.parentElement.querySelectorAll('img')].filter((i) => !el.contains(i)).map((i) => [i, i.getBoundingClientRect()])
-    const far = Math.round(her.left - Math.max(row.left + 8, friends[0][1].left - 50))
+    const far = Math.round(her.left - Math.max(row.left + 34, friends[0][1].left - 44))
     const time = far / PACE * 1000
 
     const walk = (from, to) => {
-      setLook('walk')
+      setLook('-strut')
       for (const [img, r] of friends) {
-        const at = Math.abs(r.left + r.width / 2 - (her.left + her.width / 2) + from) / PACE * 1000
+        const at = Math.abs(r.left + r.width / 2 - (her.left + 11) + from) / PACE * 1000
         img.animate([{ transform: 'none' }, { transform: 'translateY(-6px)' }, { transform: 'none' }], { delay: Math.max(0, at - 160), duration: 300, easing: 'steps(6)' })
       }
       return el.animate([{ transform: `translateX(${-from}px)` }, { transform: `translateX(${-to}px)` }], { duration: time, easing: `steps(${far})`, fill: 'forwards' }).finished
     }
 
     try {
-      for (const n of ['strut', 'pose']) new Image().src = `/img/pixels/bayonetta-${n}.gif`
+      for (const n of ['strut', 'pose', 'fire']) new Image().src = `/img/pixels/bayonetta-${n}.gif`
       setLeft(true)
       await walk(0, far)
       if (gone.current) return
-      setLook('pose')
+      setLook('-pose')
       setFlashes(friends.flatMap(([, r], i) => [0, 1].map((k) => ({ x: Math.round(r.left - row.left + r.width * (k ? 0.75 : 0.2)), y: Math.round(row.bottom - r.top - 4 + (i * 7 + k * 11) % 13), at: (i * 230 + k * 610) % 1250 }))))
       await wait(1900)
       setFlashes([])
       setLeft(false)
       await walk(far, 0)
       if (gone.current) return
-      setLook('pose')
-      await wait(700)
-      setKiss(true)
-      await wait(1700)
+      setLook('-fire')
+      setShots(3)
+      await wait(3 * SHOT - 60)
+      setLook('')
+      await wait(900)
     } catch { /* she was called off */ }
     if (gone.current) return
     el.getAnimations().forEach((a) => a.cancel())
-    setKiss(false)
+    setShots(0)
     setLook('')
     busy.current = false
   }, [])
@@ -89,14 +86,14 @@ function Diva() {
           <path fill="#FFF8E0" d="M5 4h1v1h1v1H6v1H5V6H4V5h1z" />
         </svg>
       ))}
-      <button ref={me} type="button" className={`diva${look && ' on'}${left ? ' left' : ''}`} onClick={go} aria-label="Bayonetta, send her down the runway">
-        <PixelGif {...LOOKS[look]} className="px" alt="" />
-        {kiss && (
-          <svg className="kiss" viewBox="0 0 9 8" width="18" height="16" aria-hidden="true">
+      <button ref={me} type="button" className={`diva${left ? ' left' : ''}`} onClick={go} aria-label="Bayonetta, send her down the runway">
+        <PixelGif name={`bayonetta${look}`} className="px" alt="" width="54" height="54" />
+        {Array.from({ length: shots }, (_, i) => (
+          <svg key={i} className="shot" style={{ animationDelay: `${i * SHOT + 250}ms` }} viewBox="0 0 9 8" width="14" height="12" aria-hidden="true">
             <path fill="#E06A8E" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" />
             <path fill="#FFD3E0" d="M2 1h1v1H2v1H1V2h1z" />
           </svg>
-        )}
+        ))}
       </button>
     </>
   )
