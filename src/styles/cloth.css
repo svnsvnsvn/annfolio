@@ -27,7 +27,7 @@
 /* the same patterns in deeper colors for night, so the white parts don't go gray */
 .room.dark .cloth-deer{--tile:url(/img/tiles/night/deer.png);--night:0.8}
 .room.dark .cloth-sweets{--tile:url(/img/tiles/night/sweets.png);--night:0.9}
-.room.dark .cloth-stripes{--tile:url(/img/tiles/night/stripehearts.png);--night:0.42}
+.room.dark .cloth-stripes{--tile:url(/img/tiles/night/stripehearts.png);--night:.62;background:#3B3B49}
 .room.dark .cloth-stars{--tile:url(/img/tiles/night/stars.png);--night:0.36}
 .room.dark .cloth-clouds{--tile:url(/img/tiles/night/clouds.png);--night:0.75}
 .room.dark .cloth-dots{--tile:url(/img/tiles/night/dots.png);--night:0.5}
@@ -37,8 +37,7 @@
 .room.dark .cloth-ribbons{--tile:url(/img/tiles/night/ribbons.png);--night:0.85}
 .room.dark .cloth-bears{--tile:url(/img/tiles/night/bears.png);--night:0.9}
 .room.dark .cloth-graph{background:#1B2658}
-.room.dark .cloth-bears{background:#4A1F58}
-.room.dark .cloth-stripes{background:#3A1B50}
+.room.dark .cloth-bears{background:#3B3B49}
 @media (max-width:720px){
 .room .navs .cloth{--clear:linear-gradient(90deg,transparent 70%,#000 84%)}
 .room .cloth-deer{--at:right -52px top -10px}

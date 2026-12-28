@@ -1,7 +1,7 @@
-/* The pink ds on the life page. Its colors come from the site, plus a few of its own. */
+/* The ds on the life page, pink by day and yellow at night. Its colors come from the site, plus a few of its own. */
 .room{--heart:#E0718F;--empty:#F0CBD6;--print:#B0688A;--lcd:#FBF6E9;--ds:url(/img/ds/ds-day.webp);--dst:url(/img/ds/ds-tall-day.webp);
 --m1:#F8E7AE;--m2:#FCF3D3;--s1:#CADDF3;--s2:#E3EEFA;--a1:#F6CBD7;--a2:#FCE5EC;--x1:#CBD8B1;--x2:#E2EAD1}
-.room.dark{--heart:#F593AF;--empty:#5566A8;--print:#F2C4D8;--lcd:#1A2250;--ds:url(/img/ds/ds-night.webp);--dst:url(/img/ds/ds-tall-night.webp);
+.room.dark{--heart:#F593AF;--empty:#5566A8;--print:#6E4A22;--lcd:#1A2250;--ds:url(/img/ds/ds-night.webp);--dst:url(/img/ds/ds-tall-night.webp);
 --m1:#6B6390;--m2:#C2B07E;--s1:#465791;--s2:#5366A6;--a1:#83506F;--a2:#965F80;--x1:#596B4B;--x2:#697C59}
 
 /* fabrics: a thing with no picture still gets something cute to wear */

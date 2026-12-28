@@ -82,7 +82,7 @@ function Card({ t }) {
   )
 }
 
-// A pink ds that works. Pick a cartridge on the bottom screen, read about it on the top one.
+// A ds that works, pink by day and yellow at night. Pick a cartridge on the bottom screen, read about it on the top one.
 // `things` is null while they load.
 function Ds({ things, broken, retry }) {
   const { toggleTheme, theme } = useTheme()
@@ -187,7 +187,7 @@ function Ds({ things, broken, retry }) {
 
   return (
     <div className="ds-fit">
-      <div className={on ? 'ds' : 'ds off'} role="group" aria-label="a pink ds with my shelves on it" onKeyDown={onKeyDown}>
+      <div className={on ? 'ds' : 'ds off'} role="group" aria-label="a ds with my shelves on it" onKeyDown={onKeyDown}>
         <p className="s-hush" role="status">{says}</p>
         <div className="ds-scr ds-top" ref={top} {...asleep}>
           {at < 0 ? <Room onLamp={lamp} onTv={surprise} other={other} /> : <Card key={picked} t={list[at]} />}
