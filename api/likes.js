@@ -4,16 +4,15 @@
 //
 // Whoever presses one gets a cookie with a random number in it, and that's all that's kept about them.
 import { randomBytes } from 'node:crypto'
-import { cookie, cookies, likesKey, readPosts, redis, site, tooMany } from './_lib/desk.js'
+import { cookie, cookies, glancePosts, likesKey, redis, site, tooMany } from './_lib/desk.js'
 
 const BEARS = ['love', 'yay', 'wow', 'haha', 'aw']
 const YEAR = 31536000
 
-// posts don't change often, so one look at them is good for a minute
-let seen = { at: 0, posts: [] }
+// posts don't change often, so one look at them is good for a minute. if it's not there it might be brand new, so look closer.
 async function idOf(slug) {
-  if (Date.now() - seen.at > 60000 || !seen.posts.some((p) => p.slug === slug && !p.hidden)) seen = { at: Date.now(), posts: await readPosts() }
-  return seen.posts.find((p) => p.slug === slug && !p.hidden)?.id
+  const find = (posts) => posts.find((p) => p.slug === slug && !p.hidden)?.id
+  return find(await glancePosts(60000)) || find(await glancePosts())
 }
 
 export default async function handler(req, res) {

@@ -145,6 +145,34 @@ export const changeThings = (change, message) => changeList('shelf/things.json',
 export const readPosts = async () => (await readList('blog/posts.json')).list
 export const changePosts = (change, message) => changeList('blog/posts.json', change, message)
 
+// for visitors: remember what was read for a little bit, so nobody can make me ask github over and over.
+// long is how old it can be. a look that didn't work only counts for five seconds.
+const BLINK = 5000
+const seen = {}
+function glance(path, long) {
+  const was = seen[path]
+  if (was && Date.now() - was.at < (was.broke ? BLINK : long)) return was.list
+  const now = { at: Date.now(), list: readList(path).then((r) => r.list) }
+  now.list.catch(() => { now.broke = true })
+  seen[path] = now
+  return now.list
+}
+export const glanceThings = (long = BLINK) => glance('shelf/things.json', long)
+export const glancePosts = (long = BLINK) => glance('blog/posts.json', long)
+
+// pictures never change once they're up, so the last few stay in memory
+const album = new Map()
+export async function glancePic(name, where = 'shelf') {
+  const spot = `${where}/${name}`
+  if (!album.has(spot)) {
+    const bytes = await readPic(name, where)
+    if (!bytes) return null
+    album.set(spot, bytes)
+    if (album.size > 30) album.delete(album.keys().next().value)
+  }
+  return album.get(spot)
+}
+
 // where is 'shelf' or 'blog'
 export const savePic = (name, bytes, where = 'shelf') => github(`${where}/pics/${name}`, { method: 'PUT', body: JSON.stringify({ message: 'new picture', content: bytes.toString('base64') }) })
 

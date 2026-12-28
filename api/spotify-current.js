@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   }
 
   // Rate limiting check (simple)
-  const userAgent = req.headers['user-agent'] || '';
+  const userAgent = (req.headers['user-agent'] || '').toLowerCase();
   if (userAgent.includes('bot') || userAgent.includes('crawler')) {
     return res.status(403).json({ error: 'Bots not allowed' });
   }
@@ -47,6 +47,7 @@ export default async function handler(req, res) {
     const recentCount = Math.min(parseInt(req.query?.recent, 10) || 0, 10);
     if (recentCount > 0) {
       const recent = await getRecentList(accessToken, recentCount);
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15');
       return res.status(200).json({
         recent,
         lastUpdated: new Date().toISOString()
@@ -61,6 +62,8 @@ export default async function handler(req, res) {
       currentTrack = await getRecentlyPlayed(accessToken);
     }
 
+    // everybody can share the same answer for 15 seconds
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15');
     return res.status(200).json({
       track: currentTrack,
       lastUpdated: new Date().toISOString()

@@ -1,21 +1,16 @@
 // Vercel serverless function for Spotify authentication
-// This handles the OAuth callback and stores your refresh token
+// This handles the OAuth callback and shows me the new refresh token, once, on the page. It's never written in the logs.
 //
 // To reconnect Spotify (one-time setup), open this link yourself. Never put the admin key in
 // front-end code: anything starting with VITE_ gets copied into the public JavaScript.
 //   https://accounts.spotify.com/authorize?client_id=<SPOTIFY_CLIENT_ID>&response_type=code
 //     &scope=user-read-currently-playing%20user-read-recently-played%20user-read-playback-state
 //     &show_dialog=true&redirect_uri=<url-encoded https://svn7svn.com/api/spotify-auth?key=<ADMIN_SECRET_KEY>>
+import { same } from './_lib/desk.js'
 
 export default async function handler(req, res) {
-  // Enable CORS
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
 
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -26,7 +21,7 @@ export default async function handler(req, res) {
   const expectedKey = process.env.ADMIN_SECRET_KEY;
 
   // no key set up means nobody gets in
-  if (!expectedKey || key !== expectedKey) {
+  if (!expectedKey || !same(key || '', expectedKey)) {
     return res.status(403).json({ 
       error: 'Unauthorized access',
       hint: 'Admin key required'
@@ -36,7 +31,7 @@ export default async function handler(req, res) {
   const { code, error } = req.query;
 
   if (error) {
-    return res.status(400).json({ error: `Spotify auth error: ${error}` });
+    return res.status(400).json({ error: 'Spotify said no' });
   }
 
   if (!code) {
@@ -66,18 +61,13 @@ export default async function handler(req, res) {
 
     const tokens = await tokenResponse.json();
 
-    // Log the refresh token for environment variables
-    console.log('🎯 SPOTIFY_REFRESH_TOKEN=' + tokens.refresh_token);
-    console.log('Add this to your Vercel environment variables and redeploy.');
+    if (!tokens.refresh_token) throw new Error('spotify sent no refresh token');
 
-    // Redirect to success page
-    return res.redirect('/?spotify=success');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.status(200).send(`spotify is connected.\n\nput this in vercel as SPOTIFY_REFRESH_TOKEN, redeploy, then close this page:\n\n${tokens.refresh_token}\n`);
 
   } catch (error) {
     console.error('Spotify auth error:', error.message);
-    return res.status(500).json({ 
-      error: 'Internal server error',
-      details: error.message 
-    });
+    return res.status(500).json({ error: 'Internal server error' });
   }
 }

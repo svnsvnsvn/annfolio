@@ -8,7 +8,10 @@
 //
 // Privacy: no IP address is stored. Each visit keeps only a one-way hash of
 // (day + IP + salt) for two days, so the same visitor isn't counted twice in a day.
-import { createHash } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
+
+// the secret part of the hash. never a word that's written in here, since anybody can read this file.
+const SALT = process.env.VISIT_SALT || process.env.DESK_CODE || randomBytes(16).toString('hex')
 
 const TIMEZONE = 'America/New_York'
 
@@ -47,8 +50,7 @@ export default async function handler(req, res) {
     let counted = false
     if (req.query?.hit && !isBot) {
       const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim()
-      const salt = process.env.VISIT_SALT || 'svn7svn'
-      const who = createHash('sha256').update(`${day}|${ip}|${salt}`).digest('hex').slice(0, 32)
+      const who = createHash('sha256').update(`${day}|${ip}|${SALT}`).digest('hex').slice(0, 32)
       // SET ... NX succeeds only the first time this visitor shows up today
       const first = await redis([['SET', `visits:seen:${day}:${who}`, '1', 'NX', 'EX', '172800']])
       if (first === null) return res.status(200).json({ today: null, total: null, ready: false })

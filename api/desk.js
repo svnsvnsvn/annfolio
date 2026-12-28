@@ -153,7 +153,10 @@ const mine = {
       old = pic && was?.pic
       Object.assign(saved, { at: was?.at || Date.now(), pic: pic || was?.pic || '' })
       return was ? all.map((t) => (t.id === id ? saved : t)) : [saved, ...all]
-    }, id ? 'fixed something on my shelf' : 'added something to my shelf')
+    }, id ? 'fixed something on my shelf' : 'added something to my shelf').catch(async (error) => {
+      if (pic) await dropPic(pic).catch(() => {})
+      throw error
+    })
     if (old) await dropPic(old).catch(() => {})
     return { things, saved }
   },
@@ -207,7 +210,10 @@ const mine = {
       const slug = was?.out ? was.slug : slugFor(clean.title, saved.id, new Set(all.filter((p) => p.id !== id).map((p) => p.slug)))
       Object.assign(saved, { slug, out, at: was?.at || Date.now(), pic: pic || (noPicture ? '' : was?.pic) || '' })
       return was ? all.map((p) => (p.id === id ? saved : p)) : [saved, ...all]
-    }, clean.hidden ? 'saved a draft' : id ? 'fixed up a post' : 'wrote a new post')
+    }, clean.hidden ? 'saved a draft' : id ? 'fixed up a post' : 'wrote a new post').catch(async (error) => {
+      if (pic) await dropPic(pic, 'blog').catch(() => {})
+      throw error
+    })
     if (old) await dropPic(old, 'blog').catch(() => {})
     if (KEY.test(half || '')) await dropHalf(half).catch(() => {})
     return { posts: inOrder(posts), saved }
