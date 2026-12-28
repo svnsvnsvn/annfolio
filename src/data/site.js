@@ -73,7 +73,7 @@ export const works = [
     alt: 'the Posy home page. it says ask your team\'s documents on pink, with a big pink rose from the logo behind a chat where Posy answers a question and lists the file it used',
     desc: 'Posy is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Posy answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
     used: 'React, FastAPI, PostgreSQL with pgvector, Celery and Redis, Sentence Transformers, Docker',
-    hi: 'It got me exposure to the whole shebang, the full build and the design pipeline.',
+    hi: 'It was really fun to build something from basically scratch and go through the whole software development cycle. We did the planning, the mockups, the testing, the scrums and the presenting, and we got to build a large language model and RAG into it ourselves. I liked going through the different iterations and seeing why a certain feature didn\'t work. It taught me a lot about being full stack. I also really enjoyed playing around with the way it looked and talking through the design choices.',
     github: 'https://github.com/svnsvnsvn/posy', simple: 'assistant that answers from a team\'s own documents, senior capstone', tag: 'fastapi'
   },
   {
