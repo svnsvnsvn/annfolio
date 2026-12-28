@@ -70,7 +70,7 @@ export const works = [
   },
   {
     slug: 'posy', name: 'Posy', what: 'team doc assistant, senior capstone', img: '/img/work-posy.jpg',
-    alt: 'pink flowers in crayon, drawn right on a page of a 1756 dictionary. next to them the entry for posy says a motto on a ring, a bunch of flowers. the second meaning is marked in yellow',
+    alt: 'the Posy home page. it says ask your team\'s documents on pink, with a big pink rose from the logo behind a chat where Posy answers a question and lists the file it used',
     desc: 'Posy is an internal assistant for a team\'s own documents, built as my senior capstone with two teammates. Teams upload files into shared workspaces and ask questions, and Posy answers from those documents instead of the open web. It also searches by keyword and by meaning, suggests where new files belong, catches duplicates, and keeps track of tasks and reminders.',
     used: 'React, FastAPI, PostgreSQL with pgvector, Celery and Redis, Sentence Transformers, Docker',
     hi: 'It got me exposure to the whole shebang, the full build and the design pipeline.',

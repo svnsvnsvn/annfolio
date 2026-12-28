@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-const layers = ['page', 'flowers'].map((n) => `/img/posy/${n}.webp`)
+const layers = ['flower.svg', 'front.webp'].map((n) => `/img/posy/${n}`)
 
-// Posy's picture. My flowers on the 1756 dictionary page that has the word posy on it. They sway while you point at it. The still picture is always underneath,
+// Posy's front page. The big rose from her logo sways while you point at it. The still picture is always underneath,
 // so nothing breaks if the layers don't load.
 // big is the one on Posy's own page. It sways by itself once on a phone since there's nothing to hover with.
 function PosyPic({ src, alt, big }) {
@@ -32,7 +32,7 @@ function PosyPic({ src, alt, big }) {
       t += dt
       lean += ((over || once ? 1 : 0) - lean) * (1 - Math.exp(-dt * 1.6))
       const still = !over && !once && lean < 0.01
-      stems.current.style.transform = still ? '' : `rotate(${(-1.8 * lean * Math.sin(t * 1.3)).toFixed(3)}deg)`
+      stems.current.style.transform = still ? '' : `rotate(${(-1.2 * lean * Math.sin(t * 1.3)).toFixed(3)}deg)`
       frame = still ? 0 : requestAnimationFrame(step)
       if (still) { t = 0; lean = 0 }
     }
@@ -58,6 +58,7 @@ function PosyPic({ src, alt, big }) {
         {ready && (
           <span className="posy-layers" aria-hidden="true">
             <i className="posy-flowers" ref={stems} />
+            <i className="posy-front" />
           </span>
         )}
       </span>

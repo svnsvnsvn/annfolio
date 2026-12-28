@@ -4,9 +4,10 @@
 .posy-in,.posy-layers{display:block;position:relative;overflow:hidden}
 .posy-in{height:100%}
 .room .posy-in img{display:block;width:100%;height:100%;margin:0}
-.posy-layers{position:absolute;inset:0;isolation:isolate;background:url(/img/posy/page.webp) 0 0/100% 100%}
+.posy-layers{position:absolute;inset:0;isolation:isolate;background:#ffd3e2}
 .posy-layers i{position:absolute;display:block}
-.posy-flowers{left:1.5%;top:2.5%;width:46.625%;height:95.833%;transform-origin:37% 100%;will-change:transform;background:url(/img/posy/flowers.webp) 0 0/100% 100%}
+.posy-flowers{left:44%;top:13%;width:68.084%;height:128%;transform-origin:10% 100%;will-change:transform;background:url(/img/posy/flower.svg) 0 0/100% 100%}
+.posy-front{inset:0;background:url(/img/posy/front.webp) 0 0/100% 100%}
 .room.dark .works .posy-in{filter:brightness(.95)}
 .room.dark .works a:hover .posy-in,.room.dark .works .posy-in img{filter:none}
 @media (prefers-reduced-motion:reduce){.posy-layers{display:none}}
