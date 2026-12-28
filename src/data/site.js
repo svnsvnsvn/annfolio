@@ -88,7 +88,7 @@ export const works = [
     alt: 'the Help Me Pick app in creams and browns. a big spinning wheel with a heart for a pointer asks what should I have for dessert, with slices for cheesecake, pie, ice cream, fruit and cookies. the list of choices is next to it',
     desc: 'Friends and I got tired of decision fatigue. So I made a tool to help us pick! Uses animated interactions and dynamic features to eliminate the stress of indecision.',
     used: 'React, Framer Motion, Figma',
-    hi: 'I made this before AI, so I had to figure out how to make the wheel spin on my own.',
+    hi: 'I figured out how to make the wheel spin all on my own.',
     github: 'https://github.com/svnsvnsvn/help-me-pick', simple: 'decision picker', tag: 'react'
   }
 ]
