@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-const layers = ['back', 'flowers', 'front'].map((n) => `/img/posy/${n}.webp`)
+const layers = ['page', 'flowers'].map((n) => `/img/posy/${n}.webp`)
 
-// Posy's picture. The flowers sway while you point at it. The still picture is always underneath,
+// Posy's picture. My flowers on the 1756 dictionary page that has the word posy on it. They sway while you point at it. The still picture is always underneath,
 // so nothing breaks if the layers don't load.
 // big is the one on Posy's own page. It sways by itself once on a phone since there's nothing to hover with.
 function PosyPic({ src, alt, big }) {
@@ -57,8 +57,7 @@ function PosyPic({ src, alt, big }) {
         <img src={src} alt={alt} />
         {ready && (
           <span className="posy-layers" aria-hidden="true">
-            <i className="posy-well"><i className="posy-flowers" ref={stems} /></i>
-            <i className="posy-front" />
+            <i className="posy-flowers" ref={stems} />
           </span>
         )}
       </span>
