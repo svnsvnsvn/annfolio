@@ -73,7 +73,7 @@ export const works = [
     alt: siteDay, nightAlt: siteNight,
     desc: 'a little corner of the web i made.',
     used: 'React, Vite, custom CSS, Spotify API, Vercel',
-    hi: 'I have fun making it, and it lets me look back on what I\'ve accomplished.',
+    hi: 'I was too young for GeoCities and nearly too young for Tumblr, but I remember playing with the HTML and CSS back then. Being able to say I have a portfolio that\'s heavily inspired by such a happy and formative time for me is so fun.',
     github: 'https://github.com/svnsvnsvn/annfolio', simple: 'the site you\'re on, drawings included', tag: 'react',
     // night is the same page in dark mode, shown when the visitor is in dark mode.
     // older versions of the site, oldest first. the newest one is the page's main picture
