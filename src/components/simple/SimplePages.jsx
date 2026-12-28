@@ -51,7 +51,7 @@ export function SimpleWork() {
       <img className="shot" src={(night && w.night) || w.wide || w.img} alt={(night && w.nightAlt) || w.alt} />
       <p>{w.desc}</p>
       <p className="mn-sub">used: {w.used}</p>
-      {w.live && <p><a href={w.live} target="_blank" rel="noreferrer">try it with your own photo</a></p>}
+      {w.live && <p><a href={w.live} target="_blank" rel="noreferrer">{w.tryIt}</a></p>}
       {w.github && <p><a href={w.github} target="_blank" rel="noreferrer">see the code on github</a></p>}
       {w.devpost && <p><a href={w.devpost} target="_blank" rel="noreferrer">see it on devpost</a></p>}
       {w.video && <p><a href={w.video} target="_blank" rel="noreferrer">watch the video</a></p>}

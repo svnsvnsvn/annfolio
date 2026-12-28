@@ -17,7 +17,7 @@ export const works = [
     desc: 'Paste a rental ad and SNARE marks the parts that sound like a scam and tells you why. It checks the words against the FTC\'s warning signs and the rent against real ads. When its server is running, three models also look for anything odd. I trained them on 5,692 Craigslist ads from 281 cities.',
     used: 'Python, scikit-learn (Isolation Forest, DBSCAN, Local Outlier Factor), FastAPI, React, SQLite',
     hi: 'I labeled 59 ads by hand without knowing which ones the models had picked. They were only a little better than picking at random. Wording that showed up in more than one ad was a much better clue, so now it checks for that too.',
-    github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
+    live: 'https://snare-bay.vercel.app', tryIt: 'check an ad yourself', github: 'https://github.com/svnsvnsvn/snare', simple: 'rental listing anomaly detection', tag: 'python'
   },
   {
     slug: 'gather', name: 'Gather', what: 'waste image classifier', img: '/img/work-gather.jpg',
@@ -25,7 +25,7 @@ export const works = [
     desc: 'Show it a photo of something you\'re about to throw out and it tells you what it is and which bin it goes in. It sorts photos into 12 kinds of waste with a MobileNetV2 I retrained on about 12,400 photos. The first dataset I tried had 60 categories, which was way too much for a first computer vision project.',
     used: 'TensorFlow, MobileNetV2, image classification',
     hi: 'It taught me to scope down and really learn the ML pipeline, from preparing the data to deploying the model.',
-    live: 'https://gather-ymwp.onrender.com', github: 'https://github.com/svnsvnsvn/gather', simple: 'waste image classifier', tag: 'tensorflow'
+    live: 'https://gather-ymwp.onrender.com', tryIt: 'try it with your own photo', github: 'https://github.com/svnsvnsvn/gather', simple: 'waste image classifier', tag: 'tensorflow'
   },
   {
     slug: 'cog', name: 'Cog', what: 'decision helper, FigBuild 2026', img: '/img/work-cog-wide.jpg',

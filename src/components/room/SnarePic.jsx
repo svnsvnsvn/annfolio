@@ -9,7 +9,7 @@ const eyes = {
 }
 
 // snare's front page. the spider's eyes are drawn on top of the picture so they can watch the mouse
-function SnarePic({ alt, big }) {
+function SnarePic({ alt, live, big }) {
   const night = useTheme().theme === 'dark'
   const look = useRef(null)
   const bead = useId()
@@ -37,6 +37,8 @@ function SnarePic({ alt, big }) {
         <radialGradient id={bead} cx=".36" cy=".3" r=".8"><stop offset="0" stopColor="#6d6d78" /><stop offset=".22" stopColor="#26262b" /><stop offset="1" stopColor="#060607" /></radialGradient>
         <g ref={look} className="snare-look"><g className="snare-eyes">{at.map(([x, y]) => <circle key={x} cx={x} cy={y} r={r} fill={`url(#${bead})`} />)}</g></g>
       </svg>
+      {/* the button in the picture works. there's a normal link under the page for everyone else */}
+      {live && <a className="snare-go" href={`${live}/#check`} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" />}
     </span>
   )
 }

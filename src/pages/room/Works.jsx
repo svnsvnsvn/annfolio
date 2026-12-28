@@ -48,7 +48,7 @@ function Work() {
         ? <PastLives versions={P.versions} name={P.name} />
         : P.slug === 'posy' ? <PosyPic src={P.img} alt={P.alt} big />
         : P.slides ? <Slides key={P.slug} slug={P.slug} name={P.name} slides={P.slides} />
-        : P.slug === 'snare' ? <SnarePic alt={P.alt} big />
+        : P.slug === 'snare' ? <SnarePic alt={P.alt} live={P.live} big />
         : P.slug === 'gather' ? <GatherDemo live={P.live} />
         : <img className="pic" src={P.wide || P.img} alt={P.alt} style={{ width: '100%', margin: '4px 0 6px' }} />}
       <h2 className="sub">what it is</h2><p>{P.desc}</p>
@@ -57,7 +57,7 @@ function Work() {
       {(P.live || P.github || P.devpost || P.video) && (
         <>
           <h2 className="sub">links</h2>
-          {P.live && <p><a href={P.live} target="_blank" rel="noreferrer">try it with your own photo »</a></p>}
+          {P.live && <p><a href={P.live} target="_blank" rel="noreferrer">{P.tryIt} »</a></p>}
           {P.github && <p><a href={P.github} target="_blank" rel="noreferrer">see the code on github »</a></p>}
           {P.devpost && <p><a href={P.devpost} target="_blank" rel="noreferrer">see it on devpost »</a></p>}
           {P.video && <p><a href={P.video} target="_blank" rel="noreferrer">watch the video »</a></p>}
