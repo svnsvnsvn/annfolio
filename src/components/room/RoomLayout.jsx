@@ -107,7 +107,7 @@ function RoomLayout({ children }) {
               <Box title="profile" cloth="hearts" innerStyle={{ textAlign: 'center' }}>
                 <div className="ruffle"><div className="pat"><img src="/img/portrait-scrunchie.png" alt="Seven's drawing of herself: long brown and black twists half up in a bun with a white scrunchie, glasses, rosy cheeks and berry lipstick" /></div></div>
                 <b className="jp myname">seven</b>
-                <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. madeline cookie enjoyer</div>
+                <div className="pdesc" style={{ fontSize: 10, lineHeight: 1.45, textAlign: 'left' }}>i&apos;m ann but i also go by my favorite number. webmaster of this site. Madeleine cookie enjoyer</div>
                 <div className="pfacts">
                   <b>now</b>MSCS candidate
                   <b>work</b>AI Software Engineer @ MITRE
