@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PostWords from '../../components/PostWords'
 import Bears from '../../components/room/Bears'
@@ -6,10 +6,11 @@ import Box from '../../components/room/Box'
 import Crumb from '../../components/room/Crumb'
 import Kao from '../../components/room/Kao'
 import Wip from '../../components/room/Wip'
-import { byMonth, find, longDate, postPic, replyTo, usePosts } from '../../posts'
+import { byMonth, find, longDate, markRead, postPic, replyTo, usePosts } from '../../posts'
 import NotFound from './NotFound'
 
 function Post({ p, one }) {
+  useEffect(() => { markRead(p.slug) }, [p.slug])
   return (
     <Box level={1} className="post" title={longDate(p.date)} says={`blog, ${longDate(p.date)}`}>
       <Crumb trail={[one ? { label: 'blog', to: '/blog' } : { label: 'blog' }]} />

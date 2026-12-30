@@ -51,5 +51,27 @@ export const dotted = (date) => date.replaceAll('-', '.')
 export const longDate = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toLowerCase()
 export const replyTo = (p) => `mailto:${links.email}?subject=${encodeURIComponent(`re: ${p.title}`)}`
 
-// the "new!" badge shows for two weeks after the newest post
-export const isNew = (posts) => Array.isArray(posts) && posts.length > 0 && Math.abs(Date.now() - new Date(`${posts[0].date}T12:00:00`)) < 14 * 864e5
+const READ_KEY = 'readPosts'
+const seen = new Set()
+try {
+  const saved = JSON.parse(localStorage.getItem(READ_KEY))
+  if (Array.isArray(saved)) saved.forEach((s) => seen.add(s))
+} catch { /* private mode */ }
+
+const readListeners = new Set()
+export function onReadChange(fn) {
+  readListeners.add(fn)
+  return () => readListeners.delete(fn)
+}
+
+export function markRead(slug) {
+  if (!slug || seen.has(slug)) return
+  seen.add(slug)
+  try { localStorage.setItem(READ_KEY, JSON.stringify([...seen])) } catch { /* private mode */ }
+  readListeners.forEach((fn) => fn())
+}
+
+// the "new!" badge shows for two weeks after the newest post, until you've read it
+export const isNew = (posts) => Array.isArray(posts) && posts.length > 0
+  && !seen.has(posts[0].slug)
+  && Math.abs(Date.now() - new Date(`${posts[0].date}T12:00:00`)) < 14 * 864e5

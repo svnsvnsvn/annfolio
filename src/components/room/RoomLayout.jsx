@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/hooks'
 import { links } from '../../data/site'
-import { isNew, usePosts } from '../../posts'
+import { isNew, onReadChange, usePosts } from '../../posts'
 import Diva from './Diva'
 import { onSoundChange, setSound, sound, soundIsOn } from '../../sounds'
 import Box from './Box'
@@ -34,6 +34,8 @@ function RoomLayout({ children }) {
   const [noisy, setNoisy] = useState(soundIsOn)
   // the music cartridge on the ds can turn sound on too
   useEffect(() => onSoundChange(() => setNoisy(soundIsOn())), [])
+  const [, setRead] = useState(0)
+  useEffect(() => onReadChange(() => setRead((n) => n + 1)), [])
   const { pathname } = useLocation()
   const flipLamp = () => {
     sound(dark ? 'lampOn' : 'lampOff')
